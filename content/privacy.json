@@ -1,0 +1,40 @@
+{
+  "title": "Privacy Policy – Password Generator Online",
+  "description": "Generated passwords and settings stay in your browser: nothing is stored or sent, and here is how to reach the owner with a question.",
+  "h1": "Privacy Policy",
+  "heroText": "Short version: the tool works entirely in your browser, and nothing you generate is stored or sent anywhere. The sections below say the same thing in detail.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-tool-handles",
+      "title": "What the tool handles",
+      "body": "The settings you choose and the password or passphrase produced stay in your browser. They are processed only to show you the result, and they are gone when you leave the page. There is no storage, no upload and no generation history."
+    },
+    {
+      "id": "processors",
+      "title": "Who else is involved",
+      "body": "No third party receives your settings or results, because no request that carries them ever leaves your browser. The pages themselves are served by the site's hosting provider, which sees ordinary web traffic as any website does."
+    },
+    {
+      "id": "retention",
+      "title": "How long anything is kept",
+      "body": "Nothing. There are no accounts and no server-side records of what you generated, so there is nothing held on you to access, export or delete."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to reach us",
+      "body": "Because nothing about you is collected, there is usually nothing to access or erase. If you have a question about this policy, write through the form on the [contact page](/contact/). The [terms of service](/terms/) set the rules for using the site, and the [cookie notice](/cookies/) explains what the pages set, which is nothing beyond what they need to work."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy – Password Generator Online",
+    "url": "https://site.example/privacy/"
+  }
+}

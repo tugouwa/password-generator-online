@@ -1,0 +1,123 @@
+{
+  "title": "Password Generator Online – Free Strong Random Passwords",
+  "description": "A free random password generator that runs in your browser. Choose the length and character sets, copy the result to the clipboard, no sign-up needed.",
+  "h1": "Random Password Generator Online",
+  "heroText": "This password generator online is free and runs entirely in your browser. Set the password length from 4 to 100, mix in upper and lower case letters, digits and special characters, and a fresh result is waiting the moment the page opens. Nothing is sent to a server: the password is made on your device with your browser's secure random source, and one tap copies it to the clipboard. Need one you can actually remember? [Generate a memorable passphrase instead.](/passphrase-generator/)",
+  "ctas": [
+    {
+      "label": "Generate a new password",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "One screen does the whole job. A password is already waiting when the page opens.",
+      "steps": [
+        {
+          "title": "Read the first result",
+          "body": "The first password is generated the moment the page opens, with a strength estimate beside it that updates as you change any setting."
+        },
+        {
+          "title": "Set the password length",
+          "body": "Pick anywhere from 4 to 100 characters. Longer is stronger, and the estimate shows what the extra characters buy you."
+        },
+        {
+          "title": "Choose the character sets",
+          "body": "Turn upper case, lower case, digits and special characters on or off. An option to exclude look-alike pairs such as l and 1 keeps a result easy to read out loud."
+        },
+        {
+          "title": "Copy to clipboard",
+          "body": "One tap copies the finished password so you can paste it straight into the sign-up form. Need only numbers? Leave digits as the only set for a PIN of the same length."
+        }
+      ]
+    },
+    {
+      "id": "what-makes-strong",
+      "title": "What makes a password strong",
+      "body": "A random password generator exists because people pick patterns: names, dates, a word with a digit on the end. Randomness and length are what an attacker cannot shortcut.",
+      "items": [
+        {
+          "title": "Length multiplies the work",
+          "body": "Each extra character multiplies the number of possible passwords. The strength estimate expresses this as entropy, a measure of how many guesses a result would take."
+        },
+        {
+          "title": "Random beats clever",
+          "body": "Substituting @ for a looks unpredictable but follows a rule crackers try first. True randomness has no rule to exploit."
+        },
+        {
+          "title": "Short can be too short",
+          "body": "The [Electronic Frontier Foundation](https://www.eff.org/dice) notes that computers are now fast enough to quickly guess passwords shorter than about ten characters, so length matters even for random ones."
+        },
+        {
+          "title": "The standard behind the estimate",
+          "body": "The estimate follows the same thinking as [NIST Special Publication 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html), the U.S. government's published standard for passwords."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Short answers to what people ask before trusting a page like this."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use it?",
+      "answer": "No. Generation happens on your device and there is nothing to sign up for: no account, no trial period and no cap on how many passwords you make. The tool asks for nothing from you, not even an email address, before it produces a result."
+    },
+    {
+      "question": "Are the passwords stored or sent anywhere?",
+      "answer": "No. Each password is produced by your browser's own cryptographic random source, and no network request ever carries the result. There is no history to leak, because nothing is written down anywhere. The [privacy policy](/privacy/) describes exactly what the page does and does not handle."
+    },
+    {
+      "question": "What if a website rejects my password?",
+      "answer": "Some sign-up forms cap the length or ban certain symbols. Shorten the password length or switch off special characters until the result fits the site's rules, and keep it as long as the site allows. If a result ever looks wrong, [tell us through the contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Password Generator Online",
+        "url": "https://site.example/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "A free random password and PIN generator that runs entirely in the visitor's browser, with an entropy-based strength estimate."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Generation happens on your device and there is nothing to sign up for: no account, no trial period and no cap on how many passwords you make."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the passwords stored or sent anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Each password is produced by your browser's own cryptographic random source, and no network request ever carries the result."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if a website rejects my password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shorten the password length or switch off special characters until the result fits the site's rules."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

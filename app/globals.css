@@ -1,0 +1,587 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* ══ Password Generator Online — the site's own stylesheet ═══════════════
+   The design's core palette, fonts and radii live in
+   components/native/recipe-styles.ts (the approved recipe). This sheet adds
+   the tokens the recipe and the layout kit read, and every look of the
+   chrome, the hero, the tool slab's internals, the sections and the forms.
+   Geometry stays the platform's (app/frame.css). Nothing here is layered,
+   so it wins over the kit's components layer on look alone. */
+
+:root {
+  --text-muted: #5b6b63; /* 4.9:1 on --background */
+  --on-accent: #ffffff;
+  --radius-control: var(--radius-small);
+  --accent-line: #6f857b; /* 3.5:1 on --background: input edges on light */
+  --slab-line: #2a5449; /* control edges on the dark slab */
+  --ok-ink: #0a6b49;
+  --warn-ink: #7a4e00;
+  --bad-ink: #9d3b2c;
+}
+
+/* ── Skip link ─────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+  background: var(--slab);
+  color: var(--on-slab);
+  padding: 0.7rem 1.25rem;
+  border-radius: 0 0 var(--radius-small) 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  left: 0;
+}
+
+/* ── Chrome: header ────────────────────────────────────────────────────── */
+.site-topbar > .ss-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs-s);
+  padding-block: var(--space-s);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-family: "Zilla Slab", Georgia, serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: -0.01em;
+  min-height: 44px;
+}
+.site-brand:hover {
+  color: var(--accent-deep);
+}
+.site-brand svg {
+  display: block;
+  flex: none;
+}
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3xs-2xs);
+}
+.site-nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 0.5rem 0.8rem;
+  border-radius: var(--radius-small);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.site-nav a:hover {
+  color: var(--accent-deep);
+  background: var(--surface);
+}
+.site-nav a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.site-nav a[aria-current="page"] {
+  color: var(--accent-deep);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* ── Hero: one compact h1 line, the slab, then the intro ───────────────── */
+.site-hero > .ss-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m-l);
+  padding-block: var(--space-m) 0;
+}
+.site-hero h1 {
+  font-size: var(--step-3);
+  margin-block: 0;
+}
+.ss-hero-intro {
+  color: var(--text-soft);
+  max-width: 62ch;
+  margin-block: 0;
+}
+.ss-hero-intro a {
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+/* ── The tool slab (recipe paints the dark panel; these are its parts) ─── */
+.ss-tool-body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: var(--ss-group);
+  padding: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.4rem) clamp(1.1rem, 2.4vw, 1.9rem);
+  align-items: start;
+}
+.ss-tool-part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  min-width: 0;
+}
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs-2xs);
+  min-width: 0;
+}
+.ss-field-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--on-slab-soft);
+}
+.ss-field-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-width: 0;
+}
+.seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  background: var(--slab-deep);
+  padding: 4px;
+  border-radius: calc(var(--radius-small) + 2px);
+}
+.seg button {
+  min-height: 44px;
+  border: none;
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--on-slab-soft);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.4rem 1rem;
+}
+.seg button:hover {
+  color: var(--on-slab);
+}
+.seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.seg button:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 1px;
+}
+/* Length: slider and its numeric readout are one control. */
+.ss-tool input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 10rem;
+  width: 100%;
+  height: 44px;
+  background: transparent;
+  cursor: pointer;
+  min-width: 0;
+}
+.ss-tool input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--slab-deep);
+  border: 1px solid var(--slab-line);
+}
+.ss-tool input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 7px;
+  background: var(--accent);
+  border: 2px solid var(--on-slab);
+}
+.ss-tool input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--slab-deep);
+  border: 1px solid var(--slab-line);
+}
+.ss-tool input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: var(--accent);
+  border: 2px solid var(--on-slab);
+}
+.ss-tool input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ss-tool input[type="number"] {
+  width: 5.5rem;
+  flex: none;
+  text-align: center;
+  background: var(--slab-deep);
+  border: 1px solid var(--slab-line);
+  border-radius: var(--radius-small);
+  color: var(--on-slab);
+  font: inherit;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 0;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.ss-tool input[type="number"]::-webkit-outer-spin-button,
+.ss-tool input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.ss-tool input[type="number"]:focus-visible,
+.ss-tool select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.ss-tool select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9c3b8' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.6rem;
+}
+/* The result: literal code at display size, its classes coloured. */
+.ss-result {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  min-height: 3.6em;
+}
+.ss-result code[data-tool-output] {
+  animation: ss-arrive 0.28s ease-out both;
+}
+@keyframes ss-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-result code[data-tool-output] {
+    animation: none;
+  }
+}
+.c-digit {
+  color: var(--tint);
+}
+.c-symbol {
+  color: var(--tint-warm);
+}
+.c-sep {
+  color: var(--on-slab-soft);
+}
+.verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1.4rem;
+  row-gap: 0.3rem;
+  color: var(--on-slab-soft);
+  font-size: 0.95rem;
+  margin: 0;
+}
+.verdict strong {
+  color: var(--on-slab);
+  font-weight: 600;
+}
+.ss-meter {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+.ss-meter i {
+  width: 14px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--slab-deep);
+}
+.ss-meter i.on {
+  background: var(--tint);
+}
+.ss-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-m);
+  min-width: 0;
+}
+.ss-refresh {
+  background: none;
+  border: none;
+  color: var(--on-slab-soft);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+}
+.ss-refresh:hover {
+  color: var(--on-slab);
+}
+.ss-refresh:focus-visible {
+  outline: 2px solid var(--tint);
+  outline-offset: 2px;
+}
+.ss-privacy-line {
+  margin: 0;
+  color: var(--on-slab-soft);
+  font-size: var(--step--1);
+  padding: 0 clamp(1.4rem, 3vw, 2.4rem) clamp(1.1rem, 2vw, 1.5rem);
+}
+.ss-tool .ss-error {
+  margin: 0 clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2vw, 1.4rem);
+}
+
+/* ── Sections under the tool ───────────────────────────────────────────── */
+.ss-split {
+  display: grid;
+  gap: var(--ss-group);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.ss-split > * {
+  min-width: 0;
+}
+@media (min-width: 920px) {
+  .ss-split {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+}
+.ss-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-m);
+}
+.ss-card h3 {
+  font-size: var(--step-0);
+  margin: 0 0 var(--space-3xs);
+  font-family: "Zilla Slab", Georgia, serif;
+}
+.ss-card p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* FAQ: tone-steped surfaces, no divider lines. */
+.faq-list {
+  display: grid;
+  gap: var(--space-s-m);
+  max-width: 56rem;
+}
+.faq-list details {
+  background: var(--surface);
+  border-radius: 12px;
+}
+.faq-list summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-s);
+  font-weight: 600;
+  padding: 0.9rem 1.25rem;
+  min-height: 44px;
+  font-family: "Zilla Slab", Georgia, serif;
+  font-size: 1.06rem;
+}
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+.faq-list summary::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid var(--text-soft);
+  border-bottom: 2px solid var(--text-soft);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+  flex: none;
+}
+.faq-list details[open] summary::after {
+  transform: rotate(225deg);
+}
+.faq-list summary:hover {
+  color: var(--accent-deep);
+}
+.faq-list summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: inherit;
+}
+.faq-list details > p {
+  margin: 0;
+  padding: 0 1.25rem 1.1rem;
+  color: var(--text-soft);
+  max-width: 68ch;
+}
+
+/* Closing band: one dark line and the tool's own verb. */
+.ss-actions {
+  background: var(--slab);
+  color: var(--on-slab);
+}
+.ss-actions > .ss-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-m);
+  padding-block: var(--space-l);
+}
+.ss-actions h2 {
+  font-size: var(--step-2);
+  margin: 0;
+  max-width: 24ch;
+}
+.ss-actions p {
+  margin: 0;
+  color: var(--on-slab-soft);
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+.site-footer {
+  background: var(--surface-alt);
+  padding-block: var(--space-l) var(--space-m);
+  margin-block-start: var(--ss-section);
+}
+.site-footer > .ss-container {
+  display: grid;
+  gap: var(--ss-group);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .site-footer > .ss-container {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.site-footer h2 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin: 0 0 var(--space-2xs);
+  color: var(--text);
+}
+.site-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3xs);
+  justify-items: start;
+}
+.site-footer a {
+  color: var(--text-soft);
+  text-decoration: none;
+  padding-block: 0.3rem;
+  display: inline-block;
+  min-height: 24px;
+}
+.site-footer a:hover {
+  color: var(--accent-deep);
+  text-decoration: underline;
+}
+.site-footer a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.site-footer-small {
+  color: var(--text-muted);
+  font-size: var(--step--1);
+  max-width: 72ch;
+  margin: 0;
+  padding-top: var(--space-s);
+  grid-column: 1 / -1;
+}
+
+/* ── Contact form ──────────────────────────────────────────────────────── */
+.ss-form {
+  display: grid;
+  gap: var(--space-m);
+  max-width: 36rem;
+}
+.ss-form label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: var(--space-3xs);
+}
+.ss-form .ss-input,
+.ss-form textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font: inherit;
+  min-height: 44px;
+  padding: 0.65rem 0.85rem;
+}
+.ss-form .ss-input::placeholder,
+.ss-form textarea::placeholder {
+  color: var(--text-muted);
+}
+.ss-form textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+.ss-form .ss-input:focus-visible,
+.ss-form textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+.ss-field-error {
+  color: var(--bad-ink);
+  font-size: 0.95rem;
+  margin: var(--space-3xs) 0 0;
+  min-height: 1.2em;
+}
+.ss-status-ok {
+  color: var(--ok-ink);
+}
+.ss-status-bad {
+  color: var(--bad-ink);
+}
+
+/* ── Phone: the slab folds to one column, nothing overflows ────────────── */
+@media (max-width: 880px) {
+  .ss-tool-body {
+    grid-template-columns: 1fr;
+    gap: var(--space-m-l);
+  }
+  .site-hero > .ss-container {
+    padding-block-start: var(--space-s);
+  }
+}
+@media (max-width: 480px) {
+  .ss-field--pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+  }
+  .ss-field--pair > .ss-field {
+    min-width: 0;
+  }
+}

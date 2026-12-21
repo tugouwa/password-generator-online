@@ -1,0 +1,59 @@
+{
+  "title": "Terms of Service – Password Generator Online",
+  "description": "The terms that govern your use of Password Generator Online: what the tool generates, who owns the result, and how the site limits its liability.",
+  "h1": "Terms of Service",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Generate a password now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "about-these-terms",
+      "title": "About these terms",
+      "body": "These terms apply whenever you use Password Generator Online. By using the site you accept them; if you do not, please stop using the site. The site is an independent project run by its owner, and these terms are the whole agreement between you and the site about the tool."
+    },
+    {
+      "id": "how-the-tool-works",
+      "title": "How the tool works",
+      "body": "Password Generator Online runs entirely in your browser. A strong password is produced locally with the browser's web crypto interface, a cryptographic random-number generator built into modern browsers, so the characters you receive are never sent to, stored on, or seen by the site. The passphrase tool draws words the same way from a public diceware-style word list, and the site never records the word count, separators or any other option you choose."
+    },
+    {
+      "id": "who-owns-the-output",
+      "title": "Who owns the output",
+      "body": "A password, PIN or passphrase you generate belongs to you. The site claims no ownership or licence over it. Because the result is computed on your device, the site cannot recover it: if you close the tab before copying it to your clipboard, it is gone, and no request can restore it."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "You may use the tool for any lawful purpose, including protecting your own accounts and devices. You may not use generated credentials to access accounts or systems you are not authorised to use, to break the law, or to interfere with the site or its hosting. The password strength and password entropy figures the tool shows are estimates of how hard a result is to guess, not a security audit of your accounts, and you remain responsible for how you store and use what you generate."
+    },
+    {
+      "id": "availability-and-changes",
+      "title": "Availability and changes",
+      "body": "The site is offered as is, free of charge, with no guarantee that it will be available at every moment or on every browser. The owner may change the tool, these terms or the site at any time; material changes will be reflected on this page. Continuing to use the site after a change means you accept the updated terms."
+    },
+    {
+      "id": "liability",
+      "title": "Limitation of liability",
+      "body": "To the fullest extent the law allows, the owner is not liable for any loss that follows from using the site, including a compromised account, lost data or lost access, however caused. Nothing here excludes liability that cannot be excluded by law."
+    },
+    {
+      "id": "contact-and-questions",
+      "title": "Questions",
+      "body": "If you have a question about these terms or a report about misuse, write through the message form on the contact page; a report goes straight to the person maintaining the tool. You may also want to read the privacy policy and generate a password."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Password Generator Online"
+    }
+  }
+}

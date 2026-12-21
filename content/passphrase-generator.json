@@ -1,0 +1,151 @@
+{
+  "title": "Passphrase Generator – Memorable Passwords Online",
+  "description": "Create a memorable password from random words. Pick 3–10 words, choose a separator, capitals and a digit; it runs in your browser and copies in one tap.",
+  "h1": "Passphrase Generator",
+  "heroText": "A passphrase generator that turns random words into a memorable password. Choose 3 to 10 words, pick how they join, and add capitals or a digit where a site's rules ask for one. Everything happens in your browser with nothing sent to a server, and a strength estimate updates as you choose. One tap copies it to the clipboard. [Want pure random characters instead? The random password generator is on the home page.](/)",
+  "ctas": [
+    {
+      "label": "Generate a passphrase",
+      "href": "/passphrase-generator/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Same one-screen job as the character tool, with words instead of symbols.",
+      "steps": [
+        {
+          "title": "Choose the word count",
+          "body": "Set 3 to 10 words. Four or five words make a passphrase that is quick to type and still hard to guess."
+        },
+        {
+          "title": "Shape it",
+          "body": "Pick the separator between the words, switch on capital letters, and add a single digit where a site's rules ask for one."
+        },
+        {
+          "title": "Check the estimate",
+          "body": "The strength estimate recalculates as the word count and options change, so you can see what each extra word adds."
+        },
+        {
+          "title": "Copy to clipboard",
+          "body": "One tap copies the passphrase, ready to paste into the form you came from. Nothing leaves your browser; the [privacy policy](/privacy/) has the details."
+        }
+      ]
+    },
+    {
+      "id": "wordlist-source",
+      "title": "Where the words come from",
+      "body": "The words come from a public list, not from this site's imagination.",
+      "items": [
+        {
+          "title": "The EFF long wordlist",
+          "body": "Passphrases are built from the [Electronic Frontier Foundation's](https://www.eff.org/dice) long wordlist, published for passphrase creation and chosen for memorability and strength."
+        },
+        {
+          "title": "Six words is the benchmark",
+          "body": "EFF recommends at least six words from a list of this size, and one of its own examples runs panoramic nectar precut smith banana handclap."
+        },
+        {
+          "title": "Nothing hidden",
+          "body": "Because the list is public, you can verify every word a passphrase draws from, and reproduce the same draw with dice if you want to check."
+        }
+      ]
+    },
+    {
+      "id": "why-words",
+      "title": "Why words beat symbols",
+      "body": "A passphrase gets its strength from length you can actually remember.",
+      "items": [
+        {
+          "title": "Six words, enormous space",
+          "body": "EFF calculates that a six-word passphrase from its long list is one of about 2⁷⁷ possibilities ([source](https://www.eff.org/dice)), a number brute force cannot realistically climb."
+        },
+        {
+          "title": "Easy to type by hand",
+          "body": "Words beat a sixteen-character symbol soup anywhere you type without a tool to paste from: a phone lock screen, full-disk encryption, a key you unlock often."
+        },
+        {
+          "title": "The official yardstick",
+          "body": "[NIST Special Publication 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html) is the U.S. government's published standard for passwords."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Passphrase questions",
+      "body": "What people ask before switching from random characters to words."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When is a passphrase better than a random password?",
+      "answer": "When you have to remember it or type it by hand. A passphrase suits a device lock screen, disk encryption or anything entered without a paste button; a random character string suits credentials you copy from a tool. The [home page tool](/) makes the character version if that is the job."
+    },
+    {
+      "question": "Can I actually remember six random words?",
+      "answer": "Usually, yes. Turn the words into a short scene in your head: EFF's own example ties panoramic, nectar, smith and the rest into one sentence about tasting an apple. A story is far easier to hold than a symbol string, and the pictures stay with you."
+    },
+    {
+      "question": "Is it safe to reuse a passphrase?",
+      "answer": "No. EFF's guidance is to use a passphrase for a single purpose and never for more than one account: if one site leaks it, everything it protects is at risk. Generate a fresh one for each important account, and treat a leaked one as burned."
+    },
+    {
+      "question": "Found a problem with a result?",
+      "answer": "Reports help fix it fast. Send the word count and options you chose, the result you got and the result you expected, through the [contact page](/contact/). The site is run by its owner, so a report goes straight to the person maintaining the tool."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Password Generator Online",
+        "alternateName": "Passphrase Generator",
+        "url": "https://site.example/passphrase-generator/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any modern browser",
+        "isAccessibleForFree": true,
+        "description": "A passphrase generator that builds a memorable password from a public word list, entirely in the visitor's browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When is a passphrase better than a random password?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When you have to remember it or type it by hand. A passphrase suits a device lock screen, disk encryption or anything entered without a paste button."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I actually remember six random words?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes. Turn the words into a short scene in your head; a story is far easier to hold than a symbol string."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it safe to reuse a passphrase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Use a passphrase for a single purpose and never for more than one account: if one site leaks it, everything it protects is at risk."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Found a problem with a result?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the word count and options you chose, the result you got and the result you expected, through the contact page."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

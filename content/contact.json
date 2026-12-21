@@ -1,0 +1,58 @@
+{
+  "title": "Contact Password Generator Online",
+  "description": "Questions about a result, a feature or your privacy? Write through the message form on this page.",
+  "h1": "Contact Password Generator Online",
+  "heroText": "This page carries a message form that reaches the owner of the site directly. Say what you were doing and what you expected, and the message lands with the person who maintains the tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Three kinds of message come in most often, and each has what to include so it can be acted on.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Send the settings you chose (length or word count and options) and the result you expected, so the problem can be reproduced."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Describe the job you were trying to finish. Requests are read and weighed against the tool's one-screen purpose."
+        },
+        {
+          "title": "A privacy question",
+          "body": "Ask what the page handles, or what happens to anything you entered. The privacy policy holds the short answer; the form is for what it does not cover."
+        }
+      ]
+    },
+    {
+      "id": "expectations",
+      "title": "What to expect",
+      "body": "This is an independent site run by its owner, with no support desk. Messages sent through the form reach that owner, and replies come when the owner next works on the site."
+    },
+    {
+      "id": "limits",
+      "title": "What this site cannot help with",
+      "body": "The tool makes passwords; some things it will never be able to do.",
+      "items": [
+        {
+          "title": "Account recovery",
+          "body": "Locked out of an account? Use that service's own recovery process. This site has no connection to it."
+        },
+        {
+          "title": "Past results",
+          "body": "Generated passwords are never stored, so a result you did not copy cannot be looked up again."
+        },
+        {
+          "title": "Judging passwords you already use",
+          "body": "The tool produces new ones; it does not evaluate or score ones you have elsewhere."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Password Generator Online",
+    "url": "https://site.example/contact/"
+  }
+}
