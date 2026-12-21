@@ -110,6 +110,7 @@
   color: var(--text-soft);
   max-width: 62ch;
   margin-block: 0;
+  margin-inline: auto;
 }
 .ss-hero-intro a {
   color: var(--accent-deep);
@@ -130,6 +131,25 @@
   gap: var(--space-m);
   min-width: 0;
 }
+/* The settings run as one column of pairs; a pair shares one row at every
+   width (option words are kept short so a phone cell still fits them). */
+.ss-tool-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-m);
+  align-content: start;
+}
+.ss-field--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-m);
+}
+/* The kit spans every field across its grid (frame.css); in a pair each
+   field keeps its own cell. */
+.ss-field--pair > .ss-field {
+  grid-column: auto;
+  min-width: 0;
+}
 .ss-field {
   display: flex;
   flex-direction: column;
@@ -146,6 +166,19 @@
   align-items: center;
   gap: var(--space-s);
   min-width: 0;
+}
+/* The tool's four fields run in their own 2x2 grid. The kit's field rules
+   span each field across the parent grid and centre it; here each field
+   fills its own cell, label above a control that fills the cell too. */
+.ss-tool .ss-tool-controls > .ss-field {
+  grid-column: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.ss-tool .ss-field-label,
+.ss-tool .ss-field-control {
+  width: 100%;
 }
 .seg {
   display: grid;
@@ -222,7 +255,7 @@
   outline-offset: 2px;
 }
 .ss-tool input[type="number"] {
-  width: 5.5rem;
+  width: 100%;
   flex: none;
   text-align: center;
   background: var(--slab-deep);
@@ -247,6 +280,7 @@
   outline-offset: 2px;
 }
 .ss-tool select {
+  width: 100%;
   appearance: none;
   -webkit-appearance: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a9c3b8' stroke-width='2'/%3E%3C/svg%3E");
@@ -287,6 +321,13 @@
 }
 .c-sep {
   color: var(--on-slab-soft);
+}
+/* A passphrase is words, not noise: it breaks at its separators (the <wbr />
+   after each one in GeneratorTool), never inside a word. The recipe sheet's
+   break-all stays right for random passwords. */
+[data-capability="passphrase-generator"] code[data-tool-output] {
+  word-break: normal;
+  overflow-wrap: normal;
 }
 .verdict {
   display: flex;
@@ -521,7 +562,9 @@
 .ss-form {
   display: grid;
   gap: var(--space-m);
+  width: 100%;
   max-width: 36rem;
+  margin-inline: auto;
 }
 .ss-form label {
   font-weight: 600;
@@ -576,13 +619,9 @@
   }
 }
 @media (max-width: 480px) {
-  .ss-field--pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .ss-tool-body {
     gap: var(--space-m);
-  }
-  .ss-field--pair > .ss-field {
-    min-width: 0;
+    padding: 1.2rem 1.1rem 0.9rem;
   }
 }
 
@@ -617,10 +656,8 @@ a.ss-primary {
 :where(.ss-faq-item) {
   border-block-end: none;
 }
-/* Legal pages: reading measure, not the full container width. */
-.ss-reading {
-  max-width: 74ch;
-}
+/* Legal pages read in the kit's measure column with its section rail
+   (frame.css reserves the rail beside 3+ consecutive reading sections). */
 
 /* Out-of-range guidance: an answer in the result slab, not an error state. */
 code[data-tool-output] .ss-hint {

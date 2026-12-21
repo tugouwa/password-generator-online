@@ -67,6 +67,7 @@ export function ContactForm({ strings: t }: { strings: UiStrings }) {
               id="contact-email"
               name="email"
               type="email"
+              className="ss-input"
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}

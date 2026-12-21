@@ -65,12 +65,13 @@ function Coloured({ value, mode, separator }: { value: string; mode: "password" 
               : /[a-zA-Z]/.test(char)
                 ? ""
                 : "c-symbol";
-        return cls ? (
-          <span key={index} className={cls}>
+        // A passphrase breaks only after a separator (see the CSS override);
+        // a password may break anywhere, so the extra opportunity is harmless.
+        return (
+          <span key={index} className={cls || undefined}>
             {char}
+            {mode === "passphrase" && char === separator ? <wbr /> : null}
           </span>
-        ) : (
-          <span key={index}>{char}</span>
         );
       })}
     </>
@@ -213,52 +214,56 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
     >
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part ss-tool-controls">
-          <ToolField id="pw-type" label={t.typeLabel}>
-            <select
-              id="pw-type"
-              data-tool-input="type"
-              value={type}
-              onChange={(event) => setType(event.target.value as PasswordType)}
-            >
-              <option value="password">{t.typePassword}</option>
-              <option value="pin">{t.typePin}</option>
-            </select>
-          </ToolField>
-          <ToolField id="pw-length" label={t.lengthLabel}>
-            <input
-              id="pw-length"
-              data-tool-input="length"
-              type="number"
-              inputMode="numeric"
-              min={PASSWORD_LIMITS.min}
-              max={PASSWORD_LIMITS.max}
-              step={1}
-              value={lengthText}
-              onChange={(event) => setLengthText(event.target.value)}
-            />
-          </ToolField>
-          <ToolField id="pw-symbols" label={t.symbolsLabel}>
-            <select
-              id="pw-symbols"
-              data-tool-input="symbols"
-              value={symbols}
-              onChange={(event) => setSymbols(event.target.value as SymbolsMode)}
-            >
-              <option value="include">{t.symbolsInclude}</option>
-              <option value="exclude">{t.symbolsExclude}</option>
-            </select>
-          </ToolField>
-          <ToolField id="pw-ambiguous" label={t.ambiguousLabel}>
-            <select
-              id="pw-ambiguous"
-              data-tool-input="ambiguous"
-              value={ambiguous}
-              onChange={(event) => setAmbiguous(event.target.value as AmbiguousMode)}
-            >
-              <option value="allow">{t.ambiguousAllow}</option>
-              <option value="avoid">{t.ambiguousAvoid}</option>
-            </select>
-          </ToolField>
+          <div className="ss-field--pair">
+            <ToolField id="pw-type" label={t.typeLabel}>
+              <select
+                id="pw-type"
+                data-tool-input="type"
+                value={type}
+                onChange={(event) => setType(event.target.value as PasswordType)}
+              >
+                <option value="password">{t.typePassword}</option>
+                <option value="pin">{t.typePin}</option>
+              </select>
+            </ToolField>
+            <ToolField id="pw-length" label={t.lengthLabel}>
+              <input
+                id="pw-length"
+                data-tool-input="length"
+                type="number"
+                inputMode="numeric"
+                min={PASSWORD_LIMITS.min}
+                max={PASSWORD_LIMITS.max}
+                step={1}
+                value={lengthText}
+                onChange={(event) => setLengthText(event.target.value)}
+              />
+            </ToolField>
+          </div>
+          <div className="ss-field--pair">
+            <ToolField id="pw-symbols" label={t.symbolsLabel}>
+              <select
+                id="pw-symbols"
+                data-tool-input="symbols"
+                value={symbols}
+                onChange={(event) => setSymbols(event.target.value as SymbolsMode)}
+              >
+                <option value="include">{t.symbolsInclude}</option>
+                <option value="exclude">{t.symbolsExclude}</option>
+              </select>
+            </ToolField>
+            <ToolField id="pw-ambiguous" label={t.ambiguousLabel}>
+              <select
+                id="pw-ambiguous"
+                data-tool-input="ambiguous"
+                value={ambiguous}
+                onChange={(event) => setAmbiguous(event.target.value as AmbiguousMode)}
+              >
+                <option value="allow">{t.ambiguousAllow}</option>
+                <option value="avoid">{t.ambiguousAvoid}</option>
+              </select>
+            </ToolField>
+          </div>
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
@@ -288,7 +293,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
 
 // ── Passphrase slab ─────────────────────────────────────────────────────────
 
-export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
+export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiStrings; id?: string }) {
   const [wordsText, setWordsText] = useState("4");
   const [separator, setSeparator] = useState<Separator>("-");
   const [cap, setCap] = useState<CapMode>("title");
@@ -314,7 +319,7 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
 
   return (
     <section
-      id="generator"
+      id={id}
       className="ss-tool site-tool"
       aria-label={t.passToolAria}
       data-capability="passphrase-generator"
@@ -323,54 +328,58 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
     >
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part ss-tool-controls">
-          <ToolField id="pp-words" label={t.wordsLabel}>
-            <input
-              id="pp-words"
-              data-tool-input="words"
-              type="number"
-              inputMode="numeric"
-              min={PASSPHRASE_LIMITS.min}
-              max={PASSPHRASE_LIMITS.max}
-              step={1}
-              value={wordsText}
-              onChange={(event) => setWordsText(event.target.value)}
-            />
-          </ToolField>
-          <ToolField id="pp-separator" label={t.separatorLabel}>
-            <select
-              id="pp-separator"
-              data-tool-input="separator"
-              value={separator}
-              onChange={(event) => setSeparator(event.target.value as Separator)}
-            >
-              <option value="-">{t.sepHyphen}</option>
-              <option value=".">{t.sepPeriod}</option>
-              <option value=" ">{t.sepSpace}</option>
-            </select>
-          </ToolField>
-          <ToolField id="pp-cap" label={t.capLabel}>
-            <select
-              id="pp-cap"
-              data-tool-input="capitalization"
-              value={cap}
-              onChange={(event) => setCap(event.target.value as CapMode)}
-            >
-              <option value="lower">{t.capLower}</option>
-              <option value="title">{t.capTitle}</option>
-              <option value="upper">{t.capUpper}</option>
-            </select>
-          </ToolField>
-          <ToolField id="pp-digit" label={t.digitLabel}>
-            <select
-              id="pp-digit"
-              data-tool-input="digit"
-              value={digit}
-              onChange={(event) => setDigit(event.target.value as DigitMode)}
-            >
-              <option value="none">{t.digitNone}</option>
-              <option value="append">{t.digitAppend}</option>
-            </select>
-          </ToolField>
+          <div className="ss-field--pair">
+            <ToolField id="pp-words" label={t.wordsLabel}>
+              <input
+                id="pp-words"
+                data-tool-input="words"
+                type="number"
+                inputMode="numeric"
+                min={PASSPHRASE_LIMITS.min}
+                max={PASSPHRASE_LIMITS.max}
+                step={1}
+                value={wordsText}
+                onChange={(event) => setWordsText(event.target.value)}
+              />
+            </ToolField>
+            <ToolField id="pp-separator" label={t.separatorLabel}>
+              <select
+                id="pp-separator"
+                data-tool-input="separator"
+                value={separator}
+                onChange={(event) => setSeparator(event.target.value as Separator)}
+              >
+                <option value="-">{t.sepHyphen}</option>
+                <option value=".">{t.sepPeriod}</option>
+                <option value=" ">{t.sepSpace}</option>
+              </select>
+            </ToolField>
+          </div>
+          <div className="ss-field--pair">
+            <ToolField id="pp-cap" label={t.capLabel}>
+              <select
+                id="pp-cap"
+                data-tool-input="capitalization"
+                value={cap}
+                onChange={(event) => setCap(event.target.value as CapMode)}
+              >
+                <option value="lower">{t.capLower}</option>
+                <option value="title">{t.capTitle}</option>
+                <option value="upper">{t.capUpper}</option>
+              </select>
+            </ToolField>
+            <ToolField id="pp-digit" label={t.digitLabel}>
+              <select
+                id="pp-digit"
+                data-tool-input="digit"
+                value={digit}
+                onChange={(event) => setDigit(event.target.value as DigitMode)}
+              >
+                <option value="none">{t.digitNone}</option>
+                <option value="append">{t.digitAppend}</option>
+              </select>
+            </ToolField>
+          </div>
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">

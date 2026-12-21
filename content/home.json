@@ -41,7 +41,7 @@
       "items": [
         {
           "title": "Length multiplies the work",
-          "body": "Every extra character multiplies the guesses by the alphabet size — about six and a half times per character with the full set. Going from 12 to 16 characters turns days into centuries."
+          "body": "Every extra character multiplies the guesses by the alphabet size — about six and a half times per character with the full set. Eight characters falls inside days at that pace; twelve sits past two hundred thousand years — that is what multiplying by six and a half, four times over, does."
         },
         {
           "title": "Random beats clever",
@@ -61,6 +61,11 @@
       "id": "faq",
       "title": "Frequently asked questions",
       "body": "Short answers to the questions people ask before trusting a browser tool with their logins."
+    },
+    {
+      "id": "passphrase",
+      "title": "Prefer words? The passphrase generator",
+      "body": "The same in-browser randomness can hand you a passphrase: three to ten words drawn from a public 7,776-word list, with the separator, capitalisation and trailing digit you choose. The slab underneath rates it with the same entropy maths as the password above — four words alone already rate Strong."
     }
   ],
   "faq": [
@@ -74,7 +79,7 @@
     },
     {
       "question": "What if a website rejects my password?",
-      "answer": "Two controls handle picky forms: set Symbols to Exclude to drop every punctuation character, or switch the Type to PIN for digits only. And if look-alike characters trip you up later, set Ambiguous characters to Avoid and the alphabet drops I, l, 1, O and 0."
+      "answer": "Two controls handle picky forms: choose No symbols under Symbols to drop every punctuation character, or switch the Type to PIN for digits only. And if look-alike characters trip you up later, choose Avoid them under Look-alikes and the alphabet drops I, l, 1, O and 0."
     }
   ],
   "schema": {
@@ -113,7 +118,7 @@
             "name": "What if a website rejects my password?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Shorten the password length or switch off special characters until the result fits the site's rules."
+              "text": "Choose No symbols under Symbols to drop every punctuation character, or switch the Type to PIN for digits only; if look-alike characters trip you up, choose Avoid them under Look-alikes."
             }
           }
         ]
