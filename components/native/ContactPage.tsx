@@ -20,7 +20,7 @@ export default function ContactPage({ content }: { content: { h1?: string; heroT
   const sections = (content.sections ?? []) as SectionLike[];
   return (
     <>
-      <SiteHeader path="/contact/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="ss-hero ss-lines" aria-labelledby="contact-page-title">
           <div className="ss-container">
@@ -47,7 +47,7 @@ export default function ContactPage({ content }: { content: { h1?: string; heroT
           );
         })}
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

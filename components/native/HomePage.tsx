@@ -37,7 +37,7 @@ export default function HomePage({ content }: { content: PageContent }) {
   const closing = content.ctas[0];
   return (
     <>
-      <SiteHeader path="/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PasswordTool strings={t} />
@@ -67,7 +67,7 @@ export default function HomePage({ content }: { content: PageContent }) {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

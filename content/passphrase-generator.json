@@ -14,86 +14,86 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Same one-screen job as the character tool, with words instead of symbols.",
+      "body": "Same one-screen job as the character tool, with words instead of characters. A passphrase is already waiting when the page opens — words drawn from the EFF's 7,776-word list and joined by the separator you pick — and every change re-rolls it live, with the entropy estimate moving underneath.",
       "steps": [
         {
           "title": "Choose the word count",
-          "body": "Set 3 to 10 words. Four or five words make a passphrase that is quick to type and still hard to guess."
+          "body": "Between 3 and 10 words. Four is a sensible floor for most accounts; six rates Strong on the same bands the character tool uses."
         },
         {
           "title": "Shape it",
-          "body": "Pick the separator between the words, switch on capital letters, and add a single digit where a site's rules ask for one."
+          "body": "Pick a separator (hyphen, period or space), a capitalisation (lower case, Title Case or UPPER CASE), and whether a random digit is appended to the end."
         },
         {
           "title": "Check the estimate",
-          "body": "The strength estimate recalculates as the word count and options change, so you can see what each extra word adds."
+          "body": "Each word carries about 12.9 bits of entropy, so the figure and the crack-time line beside the slab move as you change the count."
         },
         {
           "title": "Copy to clipboard",
-          "body": "One tap copies the passphrase, ready to paste into the form you came from. Nothing leaves your browser; the [privacy policy](/privacy/) has the details."
+          "body": "Copy puts the passphrase on your clipboard and New passphrase draws another set of words at once."
         }
       ]
     },
     {
       "id": "wordlist-source",
       "title": "Where the words come from",
-      "body": "The words come from a public list, not from this site's imagination.",
+      "body": "The words are not invented here: every passphrase is drawn from the Electronic Frontier Foundation's long wordlist, 7,776 short everyday words published free for exactly this purpose and chosen so they type easily and confuse no one.",
       "items": [
         {
           "title": "The EFF long wordlist",
-          "body": "Passphrases are built from the [Electronic Frontier Foundation's](https://www.eff.org/dice) long wordlist, published for passphrase creation and chosen for memorability and strength."
+          "body": "7,776 words, each worth about 12.9 bits of entropy because each is an equally likely pick — the figure the estimate on the slab is built from."
         },
         {
           "title": "Six words is the benchmark",
-          "body": "EFF recommends at least six words from a list of this size, and one of its own examples runs panoramic nectar precut smith banana handclap."
+          "body": "Six words give about 77 bits — Strong on the tool's bands, comparable to a 12-character random password drawn from the full character set."
         },
         {
           "title": "Nothing hidden",
-          "body": "Because the list is public, you can verify every word a passphrase draws from, and reproduce the same draw with dice if you want to check."
+          "body": "The wordlist is public, so an attacker knows it too. The strength comes from the random draw, not the secrecy: each word multiplies the possibilities by 7,776, and six words cover 7,776 to the power of six — the same space the 77-bit figure describes."
         }
       ]
     },
     {
       "id": "why-words",
-      "title": "Why words beat symbols",
-      "body": "A passphrase gets its strength from length you can actually remember.",
+      "title": "Why words instead of characters",
+      "body": "A passphrase answers the case a random password handles badly: strings you type by hand, read out to a colleague, or carry to a device with no password manager around.",
       "items": [
         {
           "title": "Six words, enormous space",
-          "body": "EFF calculates that a six-word passphrase from its long list is one of about 2⁷⁷ possibilities ([source](https://www.eff.org/dice)), a number brute force cannot realistically climb."
+          "body": "At 77 bits, brute-forcing six words costs the same as cracking a strong random password. The words only change what the string looks like, not how hard it is to break."
         },
         {
           "title": "Easy to type by hand",
-          "body": "Words beat a sixteen-character symbol soup anywhere you type without a tool to paste from: a phone lock screen, full-disk encryption, a key you unlock often."
+          "body": "Words survive a typo you can see and fix, and you can type them on a TV remote or a games console where a symbol-studded password is misery."
         },
         {
           "title": "The official yardstick",
-          "body": "[NIST Special Publication 800-63B](https://pages.nist.gov/800-63-3/sp800-63b.html) is the U.S. government's published standard for passwords."
+          "body": "Drawing words from a fixed list and counting them is the method Diceware guides and security recommendations describe. This tool does the drawing honestly and shows the maths beside every result."
         }
       ]
     },
     {
       "id": "faq",
-      "title": "Passphrase questions",
-      "body": "What people ask before switching from random characters to words."
+      "title": "Frequently asked questions",
+      "body": "What people ask before switching a login over to words."
     }
   ],
   "faq": [
     {
       "question": "When is a passphrase better than a random password?",
-      "answer": "When you have to remember it or type it by hand. A passphrase suits a device lock screen, disk encryption or anything entered without a paste button; a random character string suits credentials you copy from a tool. The [home page tool](/) makes the character version if that is the job."
+      "answer": "When you will type it by hand: a shared laptop, a console sign-in, a screen unlock. For accounts a password manager fills in, both are equally strong — six words and a 12-character random string carry comparable entropy."
     },
     {
       "question": "Can I actually remember six random words?",
-      "answer": "Usually, yes. Turn the words into a short scene in your head: EFF's own example ties panoramic, nectar, smith and the rest into one sentence about tasting an apple. A story is far easier to hold than a symbol string, and the pictures stay with you."
+      "answer": "Usually yes: the words are short and common, so the phrase reads like a sentence fragment. Memory aids work better when the shape stays simple — try hyphens with Title Case. And if six is too many, the estimate beside the result tells you where the floor is."
     },
     {
       "question": "Is it safe to reuse a passphrase?",
-      "answer": "No. EFF's guidance is to use a passphrase for a single purpose and never for more than one account: if one site leaks it, everything it protects is at risk. Generate a fresh one for each important account, and treat a leaked one as burned."
+      "answer": "No passphrase should be reused across important accounts, whatever its shape. A memorable one tempts reuse more, so keep it unique per account and let a password manager carry the ones you never type by hand."
     },
     {
       "question": "Found a problem with a result?",
-      "answer": "Reports help fix it fast. Send the word count and options you chose, the result you got and the result you expected, through the [contact page](/contact/). The site is run by its owner, so a report goes straight to the person maintaining the tool."
+      "answer": "Tell us on the contact page: whether it was the word list, the estimate or how a phrase rendered, with the settings you had chosen. Reports go straight to the maintainer."
     }
   ],
   "schema": {

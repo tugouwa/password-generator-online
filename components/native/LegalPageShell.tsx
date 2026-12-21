@@ -20,7 +20,7 @@ export function LegalPage({
   const cta = content.ctas[0];
   return (
     <>
-      <SiteHeader path={path} />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <section className="ss-hero ss-lines" aria-labelledby={`${domId}-page-title`}>
           <div className="ss-container">
@@ -50,7 +50,7 @@ export function LegalPage({
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }

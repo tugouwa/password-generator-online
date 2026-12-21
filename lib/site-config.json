@@ -196,6 +196,26 @@
   ],
   "navGroups": [],
   "navMore": [],
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Generators",
+      "links": [
+        { "label": "Password Generator", "href": "/" },
+        { "label": "Passphrase Generator", "href": "/passphrase-generator/" }
+      ]
+    },
+    {
+      "title": "About this site",
+      "links": [
+        { "label": "Contact", "href": "/contact/" },
+        { "label": "Privacy Policy", "href": "/privacy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookie Policy", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "footerNote": "Every password is generated in your browser and never leaves it — no sign-up, no tracking, nothing stored or sent.",
   "design": {
     "background": "#eef2ef",
     "surface": "#ffffff",

@@ -36,7 +36,7 @@ export default function PassphrasePage({ content }: { content: PageContent }) {
   const closing = content.ctas[0];
   return (
     <>
-      <SiteHeader path="/passphrase-generator/" />
+      <SiteHeader config={siteConfig} />
       <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PassphraseTool strings={t} />
@@ -65,7 +65,7 @@ export default function PassphrasePage({ content }: { content: PageContent }) {
           }
         />
       </main>
-      <SiteFooter />
+      <SiteFooter config={siteConfig} />
     </>
   );
 }
