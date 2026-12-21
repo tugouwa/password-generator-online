@@ -36,7 +36,9 @@ export function LegalPage({
         </section>
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
-            <p>{inline(section.body)}</p>
+            <article className="ss-reading">
+              <p>{inline(section.body)}</p>
+            </article>
           </Section>
         ))}
         <Closing

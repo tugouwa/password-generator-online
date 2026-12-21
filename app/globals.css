@@ -585,3 +585,49 @@
     min-width: 0;
   }
 }
+
+/* ── States the recipe does not cover ──────────────────────────────────── */
+/* An error is a sentence, not a readout: it renders inside the result's code
+   element on the slab, so it takes the text face and a light warm tone. */
+.ss-result .ss-error {
+  display: block;
+  margin: 0;
+  color: #f4b87a; /* 7.8:1 on the slab */
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+button {
+  cursor: pointer;
+}
+/* Closing bands and quiet actions set their call on an anchor, not a button. */
+a.ss-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+/* The frame kit draws hairline rules around the FAQ list; this system
+   separates content with space, not divider lines (no thin rules between
+   content sections). */
+.ss-faq {
+  border-block-start: none;
+  gap: var(--space-xs-s, 0.55rem);
+}
+:where(.ss-faq-item) {
+  border-block-end: none;
+}
+/* Legal pages: reading measure, not the full container width. */
+.ss-reading {
+  max-width: 74ch;
+}
+
+/* Out-of-range guidance: an answer in the result slab, not an error state. */
+code[data-tool-output] .ss-hint {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.55;
+  word-break: normal;
+  color: var(--on-slab-soft);
+}

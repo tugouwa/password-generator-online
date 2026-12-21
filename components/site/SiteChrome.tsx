@@ -27,10 +27,10 @@ export function SiteHeader({ path }: { path: string }) {
       </a>
       <header className="site-topbar" data-chrome="site">
         <SiteEvents />
-        <div className="site-topbar-row">
+        <div className="ss-container">
           <a className="site-brand" href="/">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={siteConfig.brandLogo} alt="" width={28} height={28} />
+            <img src={siteConfig.brandLogo ?? "/favicon.svg"} alt="" width={28} height={28} />
             <span className="site-brand-name">{siteConfig.brandName}</span>
           </a>
           <nav className="site-nav" aria-label={t.navAria}>
@@ -51,22 +51,20 @@ export function SiteFooter() {
   const groups = (siteConfig.footerGroups ?? []) as LinkGroup[];
   return (
     <footer className="site-footer" data-chrome="site">
-      <div className="site-footer-inner">
-        <div className="site-footer-cols">
-          {groups.map((group) => (
-            <div key={group.title} className="site-footer-col">
-              <h2 className="site-footer-title">{group.title}</h2>
-              <ul className="site-footer-links">
-                {group.links.map((link) => (
-                  <li key={link.href}>
-                    <a href={link.href}>{link.label}</a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-        <p className="site-footer-note">{siteConfig.footerNote}</p>
+      <div className="ss-container">
+        {groups.map((group) => (
+          <div key={group.title} className="site-footer-col">
+            <h2 className="site-footer-title">{group.title}</h2>
+            <ul className="site-footer-links">
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p className="site-footer-small">{siteConfig.footerNote}</p>
       </div>
     </footer>
   );

@@ -112,11 +112,15 @@ export function wordlistBits(): number {
 }
 
 function pickIndex(count: number): number {
-  const max = 256 - (256 % count);
-  const buf = new Uint8Array(1);
+  // Rejection sampling over a full 32-bit draw. A byte-sized draw cannot serve
+  // the 7,776-word EFF list: 256 % 7776 = 256, so a byte loop has no acceptable
+  // value and never returns (the passphrase page froze at hydration on it).
+  // 2^32 % count rejects fewer than count draws — a bias far below audible.
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / count) * count;
   for (;;) {
     globalThis.crypto.getRandomValues(buf);
-    if (buf[0] < max) return buf[0] % count;
+    if (buf[0] < limit) return buf[0] % count;
   }
 }
 

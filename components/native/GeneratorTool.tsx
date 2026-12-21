@@ -46,7 +46,7 @@ const STRENGTH_KEYS = {
 
 type Outcome =
   | { kind: "ok"; value: string; bits: number }
-  | { kind: "error"; message: string; code: string };
+  | { kind: "hint"; message: string };
 
 /** The result's characters, each wrapped so digits, symbols and separators read apart. */
 function Coloured({ value, mode, separator }: { value: string; mode: "password" | "passphrase"; separator?: string }) {
@@ -83,22 +83,16 @@ function Verdict({ t, bits }: { t: UiStrings; bits: number }) {
   const crack = crackBucket(crackSeconds(bits));
   const filled = band === "veryWeak" ? 1 : band === "weak" ? 2 : band === "fair" ? 3 : band === "strong" ? 4 : 5;
   return (
-    <div className="ss-verdict">
-      <p className="ss-verdict-line">
-        {formatMessage(t.verdictBits, { bits: String(Math.round(bits)) })}
-        <span aria-hidden="true"> · </span>
-        {t[CRACK_KEYS[crack]]}
-        <span aria-hidden="true"> · </span>
-        {t[STRENGTH_KEYS[band]]}
-      </p>
-      <div className="ss-meter" aria-hidden="true" data-filled={String(filled)}>
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-    </div>
+    <p className="verdict">
+      <strong>{formatMessage(t.verdictBits, { bits: String(Math.round(bits)) })}</strong>
+      <span>{t[CRACK_KEYS[crack]]}</span>
+      <span>{t[STRENGTH_KEYS[band]]}</span>
+      <span className="ss-meter" aria-hidden="true">
+        {Array.from({ length: 5 }, (_, index) => (
+          <i key={index} className={index < filled ? "on" : undefined} />
+        ))}
+      </span>
+    </p>
   );
 }
 
@@ -194,7 +188,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
   const regenerate = useCallback(() => {
     const n = Number(lengthText);
     if (!Number.isInteger(n) || n < PASSWORD_LIMITS.min || n > PASSWORD_LIMITS.max) {
-      setOutcome({ kind: "error", message: t.errorLength, code: "length_range" });
+      setOutcome({ kind: "hint", message: t.errorLength });
       return;
     }
     const result = generatePassword(type, n, symbols, ambiguous);
@@ -206,7 +200,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const state = outcome?.kind === "error" ? "error" : outcome ? "result" : "idle";
+  const state = outcome ? "result" : "idle";
 
   return (
     <section
@@ -216,7 +210,6 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
       data-capability="password-pin-generator"
       data-operation="tool-spec"
       data-state={state}
-      data-error={outcome?.kind === "error" ? outcome.code : undefined}
     >
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part ss-tool-controls">
@@ -270,10 +263,10 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
             <code data-tool-output>
-              {outcome?.kind === "error" ? (
-                <span className="ss-error">{outcome.message}</span>
-              ) : outcome ? (
+              {outcome?.kind === "ok" ? (
                 <Coloured value={outcome.value} mode="password" />
+              ) : outcome ? (
+                <span className="ss-hint">{outcome.message}</span>
               ) : null}
             </code>
           </p>
@@ -286,9 +279,9 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
             copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
             refreshLabel={type === "pin" ? t.refreshPin : t.refreshPassword}
           />
-          <p className="ss-privacy-line">{t.privacyLine}</p>
         </div>
       </div>
+      <p className="ss-privacy-line">{t.privacyLine}</p>
     </section>
   );
 }
@@ -305,7 +298,7 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
   const regenerate = useCallback(() => {
     const n = Number(wordsText);
     if (!Number.isInteger(n) || n < PASSPHRASE_LIMITS.min || n > PASSPHRASE_LIMITS.max) {
-      setOutcome({ kind: "error", message: t.errorWords, code: "words_range" });
+      setOutcome({ kind: "hint", message: t.errorWords });
       return;
     }
     const result = generatePassphrase(EFF_WORDS, n, separator, cap, digit);
@@ -317,7 +310,7 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const state = outcome?.kind === "error" ? "error" : outcome ? "result" : "idle";
+  const state = outcome ? "result" : "idle";
 
   return (
     <section
@@ -327,7 +320,6 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
       data-capability="passphrase-generator"
       data-operation="tool-spec"
       data-state={state}
-      data-error={outcome?.kind === "error" ? outcome.code : undefined}
     >
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part ss-tool-controls">
@@ -383,10 +375,10 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
             <code data-tool-output>
-              {outcome?.kind === "error" ? (
-                <span className="ss-error">{outcome.message}</span>
-              ) : outcome ? (
+              {outcome?.kind === "ok" ? (
                 <Coloured value={outcome.value} mode="passphrase" separator={separator} />
+              ) : outcome ? (
+                <span className="ss-hint">{outcome.message}</span>
               ) : null}
             </code>
           </p>
@@ -399,9 +391,9 @@ export function PassphraseTool({ strings: t }: { strings: UiStrings }) {
             copyLabel={t.copyPassphrase}
             refreshLabel={t.refreshPassphrase}
           />
-          <p className="ss-privacy-line">{t.privacyLine}</p>
         </div>
       </div>
+      <p className="ss-privacy-line">{t.privacyLine}</p>
     </section>
   );
 }

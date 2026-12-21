@@ -196,12 +196,124 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// ── The Worker's own API ────────────────────────────────────────────────────
+
+const API_JSON_HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+};
+
+const NO_STORE_HEADERS = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
+
+// Per-visitor rate limit for the contact store: on a preview QA key by that
+// key, otherwise by the visitor's address (owner-accounts.md). In-memory and
+// per-isolate: a soft limit that stops floods, never a hard gate.
+const contactRate = new Map();
+
+function rateLimited(bucket, limit, windowMs) {
+  const now = Date.now();
+  const hits = (contactRate.get(bucket) ?? []).filter((stamp) => now - stamp < windowMs);
+  hits.push(now);
+  contactRate.set(bucket, hits);
+  if (contactRate.size > 4000) {
+    for (const [key, stamps] of contactRate) {
+      if (!stamps.some((stamp) => now - stamp < windowMs)) contactRate.delete(key);
+      if (contactRate.size <= 2000) break;
+    }
+  }
+  return hits.length > limit;
+}
+
+function randomId(prefix) {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  let id = prefix;
+  for (const byte of bytes) id += byte.toString(16).padStart(2, "0");
+  return id;
+}
+
+// The contact form's store: a validated message lands in D1 as one row of
+// shipsite_contact_messages (the shape owner-accounts.md fixes). Errors keep
+// the visitor's text in the form and answer honestly.
+async function handleContactMessage(request, env) {
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_json" }), { status: 400, headers: API_JSON_HEADERS });
+  }
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const message = typeof body?.message === "string" ? body.message.trim() : "";
+  const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/contact/";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_email" }), { status: 400, headers: API_JSON_HEADERS });
+  }
+  if (message.length < 10 || message.length > 20000) {
+    return new Response(JSON.stringify({ ok: false, error: "invalid_message" }), { status: 400, headers: API_JSON_HEADERS });
+  }
+  const visit = request.headers.get("X-Shipsite-QA-Visit");
+  const address = request.headers.get("CF-Connecting-IP") ?? "unknown";
+  if (rateLimited(visit ? `visit:${visit}` : `address:${address}`, 5, 15 * 60 * 1000)) {
+    return new Response(JSON.stringify({ ok: false, error: "rate_limited" }), { status: 429, headers: API_JSON_HEADERS });
+  }
+  if (!env.DB) {
+    return new Response(JSON.stringify({ ok: false, error: "storage_unavailable" }), { status: 503, headers: API_JSON_HEADERS });
+  }
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+      .bind(randomId("msg_"), path, JSON.stringify({ email, message }), new Date().toISOString())
+      .run();
+  } catch (error) {
+    console.warn(`contact-store-failed:${error && error.message ? error.message : error}`);
+    return new Response(JSON.stringify({ ok: false, error: "storage_failed" }), { status: 503, headers: API_JSON_HEADERS });
+  }
+  return new Response(JSON.stringify({ ok: true }), { status: 200, headers: API_JSON_HEADERS });
+}
+
+// The measurement lane: the kit's page_view / task events, accepted and
+// stored without any session identifier (sid and attempt_id are stripped
+// even when a consented event carries them). Always answers 204 so a burst
+// of events can never break a page.
+async function handleSiteEvent(request, env) {
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
+  }
+  const name = typeof body?.name === "string" ? body.name.slice(0, 80) : "";
+  if (!name || !env.DB) return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
+  const path = typeof body?.path === "string" ? body.path.slice(0, 300) : "";
+  const props = body?.props && typeof body.props === "object" ? { ...body.props } : {};
+  delete props.sid;
+  delete props.attempt_id;
+  if (request.headers.get("X-Shipsite-Probe") === "1" || request.headers.get("X-Shipsite-QA-Visit")) props.probe = 1;
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (id, name, path, props, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(randomId("evt_"), name, path, JSON.stringify(props), new Date().toISOString())
+      .run();
+  } catch {
+    /* measurement never breaks a page */
+  }
+  return new Response(null, { status: 204, headers: NO_STORE_HEADERS });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const apiPath = new URL(request.url).pathname;
+    if (request.method === "POST") {
+      // The Worker's own API: the contact store and the aggregate events
+      // lane. A GET on an /api path falls through to the built pages, so a
+      // visitor who opens one sees the site's 404 page, not raw JSON.
+      if (apiPath === "/api/_site/contact") return handleContactMessage(request, env);
+      if (apiPath === "/api/_site/events") return handleSiteEvent(request, env);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
