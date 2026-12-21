@@ -131,8 +131,9 @@
   gap: var(--space-m);
   min-width: 0;
 }
-/* The settings run as one column of pairs; a pair shares one row at every
-   width (option words are kept short so a phone cell still fits them). */
+/* The settings run as one column of pairs; a pair shares one row down to
+   361px (option words are kept short so a phone cell still fits them),
+   and stacks below that, where a cell would be narrower than its options. */
 .ss-tool-controls {
   display: grid;
   grid-template-columns: 1fr;
@@ -149,6 +150,14 @@
 .ss-field--pair > .ss-field {
   grid-column: auto;
   min-width: 0;
+}
+/* Under 361px a pair cell would fall under 120px — narrower than the
+   longest option ("Title Case"), so the pair stacks and every control
+   gets the column's full width. */
+@media (max-width: 360px) {
+  .ss-field--pair {
+    grid-template-columns: 1fr;
+  }
 }
 .ss-field {
   display: flex;
@@ -621,7 +630,12 @@
 @media (max-width: 480px) {
   .ss-tool-body {
     gap: var(--space-m);
-    padding: 1.2rem 1.1rem 0.9rem;
+    padding: 1.2rem 0.8rem 0.9rem;
+  }
+  /* A phone pair cell is the tightest fit in the site: narrower gutters
+     here buy the longest option ("Title Case") its full width at 390. */
+  .ss-field--pair {
+    gap: 10px;
   }
 }
 

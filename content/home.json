@@ -79,7 +79,7 @@
     },
     {
       "question": "What if a website rejects my password?",
-      "answer": "Two controls handle picky forms: choose No symbols under Symbols to drop every punctuation character, or switch the Type to PIN for digits only. And if look-alike characters trip you up later, choose Avoid them under Look-alikes and the alphabet drops I, l, 1, O and 0."
+      "answer": "Two controls handle picky forms: choose Exclude under Symbols to drop every punctuation character, or switch the Type to PIN for digits only. And if look-alike characters trip you up later, choose Avoid under Look-alikes and the alphabet drops I, l, 1, O and 0."
     }
   ],
   "schema": {
@@ -118,7 +118,7 @@
             "name": "What if a website rejects my password?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose No symbols under Symbols to drop every punctuation character, or switch the Type to PIN for digits only; if look-alike characters trip you up, choose Avoid them under Look-alikes."
+              "text": "Choose Exclude under Symbols to drop every punctuation character, or switch the Type to PIN for digits only; if look-alike characters trip you up, choose Avoid under Look-alikes."
             }
           }
         ]
