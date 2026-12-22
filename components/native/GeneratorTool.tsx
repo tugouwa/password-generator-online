@@ -136,11 +136,13 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
  * the loop reads inputs → start → result at every width, and the phone order
  * matches the order of use. The accent fill belongs to the tool's primary
  * action — Copy, beside the result (P19: one accent-filled control) — so the
- * start control takes the kit's quiet text action. */
+ * start control takes the kit's quiet text action. data-jtbd-action marks it
+ * the action a tool harness presses to run the generator (it precedes the
+ * result in DOM order, so it stays the first match even while Copy waits). */
 function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
   return (
     <div className="ss-action">
-      <button type="button" className="ss-refresh" onClick={onStart}>
+      <button type="button" className="ss-refresh" data-jtbd-action="start" onClick={onStart}>
         {label}
       </button>
     </div>
