@@ -134,35 +134,48 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
 
 /** The tool's start control: it sits under the inputs, before the result, so
  * the loop reads inputs → start → result at every width, and the phone order
- * matches the order of use. It is the tool's one accent-filled primary (P19). */
+ * matches the order of use. The accent fill belongs to the tool's primary
+ * action — Copy, beside the result (P19: one accent-filled control) — so the
+ * start control takes the kit's quiet text action. */
 function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
   return (
     <div className="ss-action">
-      <button type="button" className="ss-primary primary" onClick={onStart}>
+      <button type="button" className="ss-refresh" onClick={onStart}>
         {label}
       </button>
     </div>
   );
 }
 
-/** The result's own row: copy and download are the quiet second actions that
- * stay beside the result (P6); the start control lives under the inputs. */
+/** The result's own row: Copy is the tool's primary action, the one
+ * accent-filled control, and it says so with disabled while there is nothing
+ * to copy yet (P6, P19). Download stays the quiet second action beside it;
+ * the start control lives under the inputs. */
 function ToolActions({
   t,
   copied,
+  ready,
   onCopy,
   copyLabel,
   download,
 }: {
   t: UiStrings;
   copied: boolean;
+  ready: boolean;
   onCopy: () => void;
   copyLabel: string;
   download?: { href: string | null; filename: string; onAttach: () => void };
 }) {
   return (
     <div className="capability-actions ss-result-actions">
-      <button type="button" className="ss-refresh" data-jtbd-action="copy" data-copied={copied ? "true" : undefined} onClick={onCopy}>
+      <button
+        type="button"
+        className="ss-primary"
+        data-jtbd-action="copy"
+        data-copied={copied ? "true" : undefined}
+        disabled={!ready}
+        onClick={onCopy}
+      >
         {copied ? t.copied : copyLabel}
       </button>
       {download ? (
@@ -320,6 +333,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
           <ToolActions
             t={t}
             copied={copied}
+            ready={outcome?.kind === "ok"}
             onCopy={copy}
             copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
             download={downloadHref ? { href: downloadHref, filename: "password.txt", onAttach: attachDownload } : undefined}
@@ -437,6 +451,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
           <ToolActions
             t={t}
             copied={copied}
+            ready={outcome?.kind === "ok"}
             onCopy={copy}
             copyLabel={t.copyPassphrase}
             download={downloadHref ? { href: downloadHref, filename: "passphrase.txt", onAttach: attachDownload } : undefined}

@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-- 2026-12-22 · Owner working-hours directive for 2026-12-22: no work between 14:00–18:00 Asia/Shanghai; resume after 18:00 — owner's words: "下午两点到六点不要工作。 晚上六点以后你再开始工作" — why: Owner set quiet hours today; automation must pause 14:00–18:00 and resume after 18:00 (from dijiang:turn_66635cfb3c474ceb8527)
+- 2026-12-22 · No work from 14:00 to 18:00 (owner local time); owner explicitly asked to pause all automatic retries, releases and deploys in that window and resume only after 18:00. — owner's words: "下午两点到六点不要工作。 晚上六点以后你再开始工作" — why: Owner set quiet hours today; automation must pause 14:00–18:00 and resume after 18:00 [seen 2×] (from dijiang:turn_ad1c698d309e4d788c22)
 
 ## Never do
 _(none yet)_
