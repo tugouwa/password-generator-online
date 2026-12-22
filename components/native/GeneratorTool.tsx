@@ -132,12 +132,27 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
   );
 }
 
-/** The result's own row: the tool's one accent-filled primary (P5: no
- * control appears twice) is Copy, beside the result it affects, marked
- * data-tool-primary and data-jtbd-action so any primary/start locator finds
- * it. The .txt download is a different action with its own name and stays
- * quiet beside it. Copy says it is not ready yet with aria-disabled while
- * there is nothing to copy. */
+/** The tool's start control: it sits under the inputs, before the result, so
+ * the loop reads inputs → start → result at every width, and the phone order
+ * matches the order of use. It is the tool's one accent-filled primary
+ * (P19: the primary button is the action that starts the job), marked
+ * data-tool-primary and data-jtbd-action so any primary/start locator finds it
+ * before the result, at every width. */
+function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
+  return (
+    <div className="ss-action">
+      <button type="button" className="ss-primary" data-tool-primary="start" data-jtbd-action="start" onClick={onStart}>
+        {label}
+      </button>
+    </div>
+  );
+}
+
+/** The result's own row: Copy and Download stay visible beside the result
+ * (P6) as the kit's quiet ss-secondary action — Copy carries its own name for
+ * its own action (it copies; it never draws), so the tool shows exactly one
+ * start-styled control. Copy says it is not ready yet with aria-disabled
+ * while there is nothing to copy. */
 function ToolActions({
   t,
   copied,
@@ -157,8 +172,7 @@ function ToolActions({
     <div className="capability-actions ss-result-actions">
       <button
         type="button"
-        className="ss-primary"
-        data-tool-primary="copy"
+        className="ss-secondary"
         data-jtbd-action="copy"
         data-copied={copied ? "true" : undefined}
         aria-disabled={!ready || undefined}
@@ -305,6 +319,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
               </select>
             </ToolField>
           </div>
+          <ToolStart label={type === "pin" ? t.refreshPin : t.refreshPassword} onStart={regenerate} />
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
@@ -422,6 +437,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
               </select>
             </ToolField>
           </div>
+          <ToolStart label={t.refreshPassphrase} onStart={regenerate} />
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">

@@ -30,7 +30,7 @@
         },
         {
           "title": "Copy to clipboard",
-          "body": "Copy puts the passphrase on your clipboard at once."
+          "body": "Copy puts the passphrase on your clipboard and New passphrase draws another set of words at once."
         }
       ]
     },

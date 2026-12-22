@@ -108,6 +108,8 @@ async function runDesktop(browser) {
   ok("home shows a strength band", /strong|weak|fair/i.test(verdict), verdict.replace(/\s+/g, " ").slice(0, 90));
 
   // Length: 4 to 100.
+  const pwStart = page.locator('[data-capability="password-pin-generator"] button[data-jtbd-action="start"]');
+  ok("password slab has exactly one start button", (await pwStart.count()) === 1, `${await pwStart.count()} start`);
   await page.fill("#pw-length", "20");
   await waitPassword(page, 20);
   txt = await resultText(page);
@@ -122,7 +124,7 @@ async function runDesktop(browser) {
   ok("PIN mode draws digits only", /^[0-9]+$/.test(txt), txt.slice(0, 24));
   verdict = await verdictText(page);
   ok("PIN verdict 66 bits (20 x log2 10)", verdict.includes("66 bits of entropy"), verdict.replace(/\s+/g, " ").slice(0, 90));
-  ok("PIN copy button says Copy PIN", (await page.locator('[data-capability="password-pin-generator"] button.ss-primary').innerText()) === "Copy PIN", "Copy PIN");
+  ok("PIN copy button says Copy PIN", (await page.locator('[data-capability="password-pin-generator"] button.ss-secondary').innerText()) === "Copy PIN", "Copy PIN");
 
   // Back to a password without symbols.
   await page.selectOption("#pw-type", { label: "Password" });
@@ -143,7 +145,7 @@ async function runDesktop(browser) {
 
   // Copy and regenerate.
   const password = txt;
-  const copyBtn = page.locator('[data-capability="password-pin-generator"] button.ss-primary');
+  const copyBtn = page.locator('[data-capability="password-pin-generator"] button.ss-secondary');
   await copyBtn.click();
   await page.waitForTimeout(150);
   ok("copy button answers Copied", (await copyBtn.innerText()) === "Copied", await copyBtn.innerText());
@@ -158,8 +160,10 @@ async function runDesktop(browser) {
   txt = await resultText(page);
   ok("changing the input draws a different password", txt !== password && txt.length === 24, `len ${txt.length}`);
 
-  // Out-of-range length shows the hint, then recovers.
+  // Out-of-range length shows the hint, then recovers. The sample presses
+  // the start button, so the pressed path itself carries the hint.
   await page.fill("#pw-length", "2");
+  await pwStart.click();
   await page.waitForFunction(() => !!document.querySelector('[data-capability="password-pin-generator"] .ss-hint'), null, { timeout: 8000 });
   const hint = await page.locator('[data-capability="password-pin-generator"] .ss-hint').innerText();
   ok("length 2 shows the range hint", hint.includes("between 4 and 100"), hint);
@@ -174,7 +178,8 @@ async function runDesktop(browser) {
     ["#pw-symbols", "symbols select"],
     ["#pw-ambiguous", "look-alikes select"],
     ['[data-capability="password-pin-generator"] code[data-tool-output]', "result"],
-    ['[data-capability="password-pin-generator"] button.ss-primary', "copy button"],
+    ['[data-capability="password-pin-generator"] button.ss-primary', "start button"],
+    ['[data-capability="password-pin-generator"] button.ss-secondary', "copy button"],
   ]) {
     await firstScreenHolds(page, sel, label);
   }
@@ -193,9 +198,9 @@ async function runDesktop(browser) {
   await page.fill("#pp-words", "6");
   await waitPassphrase(page, 6);
   ok("home passphrase regenerates at 6 words", (await resultText(page, "passphrase-generator")).replace(/\d$/, "").split("-").length === 6, "6 words");
-  await homePass.locator("button.ss-primary").click();
+  await homePass.locator("button.ss-secondary").click();
   await page.waitForTimeout(120);
-  ok("home passphrase copy answers Copied", (await homePass.locator("button.ss-primary").innerText()) === "Copied", await homePass.locator("button.ss-primary").innerText());
+  ok("home passphrase copy answers Copied", (await homePass.locator("button.ss-secondary").innerText()) === "Copied", await homePass.locator("button.ss-secondary").innerText());
 
   // ── /passphrase-generator/ — the passphrase tool ───────────────────────
   await page.goto(`${BASE}/passphrase-generator/`, { waitUntil: "load" });
@@ -241,7 +246,7 @@ async function runDesktop(browser) {
   txt = await resultText(page, "passphrase-generator");
   ok("Title Case + hyphen + one digit again", /^([A-Z][a-z]+-){6}[A-Z][a-z]+\d$/.test(txt), txt.slice(0, 40));
   const passphrase = txt;
-  const pCopy = page.locator('[data-capability="passphrase-generator"] button.ss-primary');
+  const pCopy = page.locator('[data-capability="passphrase-generator"] button.ss-secondary');
   await pCopy.click();
   await page.waitForTimeout(150);
   ok("passphrase copy answers Copied", (await pCopy.innerText()) === "Copied", await pCopy.innerText());
@@ -256,6 +261,9 @@ async function runDesktop(browser) {
   ok("changing the input draws a different passphrase", txt !== passphrase && txt.replace(/\d$/, "").split("-").length === 9, "9 words");
 
   await page.fill("#pp-words", "2");
+  const ppStart = page.locator('[data-capability="passphrase-generator"] button[data-jtbd-action="start"]');
+  ok("passphrase slab has exactly one start button", (await ppStart.count()) === 1, `${await ppStart.count()} start`);
+  await ppStart.click();
   await page.waitForFunction(() => !!document.querySelector('[data-capability="passphrase-generator"] .ss-hint'), null, { timeout: 8000 });
   const phint = await page.locator('[data-capability="passphrase-generator"] .ss-hint').innerText();
   ok("2 words shows the range hint", phint.includes("between 3 and 10"), phint);
@@ -269,7 +277,8 @@ async function runDesktop(browser) {
     ["#pp-cap", "capitalisation select"],
     ["#pp-digit", "digit select"],
     ['[data-capability="passphrase-generator"] code[data-tool-output]', "result"],
-    ['[data-capability="passphrase-generator"] button.ss-primary', "copy button"],
+    ['[data-capability="passphrase-generator"] button.ss-primary', "start button"],
+    ['[data-capability="passphrase-generator"] button.ss-secondary', "copy button"],
   ]) {
     await firstScreenHolds(page, sel, label);
   }
