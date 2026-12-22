@@ -62,9 +62,9 @@ const primary = {
   resultAriaPassphrase: "Generated passphrase",
   copyPassphrase: "Copy passphrase",
   refreshPassphrase: "New passphrase",
-  downloadTxt: "Download .txt",
+  downloadTxt: "Export .txt",
   passphraseLine:
-    "Copy puts it on your clipboard, and Download saves the passphrase as a plain .txt file on this device.",
+    "Copy puts it on your clipboard, and Export saves the passphrase as a plain .txt file on this device.",
   errorWords: "Choose between 3 and 10 words.",
   strengthLabel: "Strength",
   meterAriaTemplate: "Strength: {label}",
