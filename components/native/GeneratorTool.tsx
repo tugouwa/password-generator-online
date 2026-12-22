@@ -132,32 +132,38 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
   );
 }
 
-/** The copy / refresh row: the primary is the copy, the refresh and the
- * download are the quiet second actions. */
+/** The tool's start control: it sits under the inputs, before the result, so
+ * the loop reads inputs → start → result at every width, and the phone order
+ * matches the order of use. It is the tool's one accent-filled primary (P19). */
+function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
+  return (
+    <div className="ss-action">
+      <button type="button" className="ss-primary primary" onClick={onStart}>
+        {label}
+      </button>
+    </div>
+  );
+}
+
+/** The result's own row: copy and download are the quiet second actions that
+ * stay beside the result (P6); the start control lives under the inputs. */
 function ToolActions({
   t,
   copied,
   onCopy,
-  onRefresh,
   copyLabel,
-  refreshLabel,
   download,
 }: {
   t: UiStrings;
   copied: boolean;
   onCopy: () => void;
-  onRefresh: () => void;
   copyLabel: string;
-  refreshLabel: string;
   download?: { href: string | null; filename: string; onAttach: () => void };
 }) {
   return (
     <div className="capability-actions ss-result-actions">
-      <button type="button" className="ss-primary primary" data-jtbd-action="copy" data-copied={copied ? "true" : undefined} onClick={onCopy}>
+      <button type="button" className="ss-refresh" data-jtbd-action="copy" data-copied={copied ? "true" : undefined} onClick={onCopy}>
         {copied ? t.copied : copyLabel}
-      </button>
-      <button type="button" className="ss-refresh" onClick={onRefresh}>
-        {refreshLabel}
       </button>
       {download ? (
         <a className="ss-refresh" href={download.href ?? "#"} download={download.filename} data-shipsite-export="txt" onClick={download.onAttach}>
@@ -298,6 +304,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
               </select>
             </ToolField>
           </div>
+          <ToolStart label={type === "pin" ? t.refreshPin : t.refreshPassword} onStart={regenerate} />
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
@@ -314,9 +321,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
             t={t}
             copied={copied}
             onCopy={copy}
-            onRefresh={regenerate}
             copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
-            refreshLabel={type === "pin" ? t.refreshPin : t.refreshPassword}
             download={downloadHref ? { href: downloadHref, filename: "password.txt", onAttach: attachDownload } : undefined}
           />
         </div>
@@ -416,6 +421,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
               </select>
             </ToolField>
           </div>
+          <ToolStart label={t.refreshPassphrase} onStart={regenerate} />
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
@@ -432,9 +438,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
             t={t}
             copied={copied}
             onCopy={copy}
-            onRefresh={regenerate}
             copyLabel={t.copyPassphrase}
-            refreshLabel={t.refreshPassphrase}
             download={downloadHref ? { href: downloadHref, filename: "passphrase.txt", onAttach: attachDownload } : undefined}
           />
         </div>
