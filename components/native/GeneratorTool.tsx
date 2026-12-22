@@ -148,7 +148,7 @@ function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
 }
 
 /** The result's own row: Copy is the tool's primary action, the one
- * accent-filled control, and it says so with disabled while there is nothing
+ * accent-filled control, and it says so with aria-disabled while there is nothing
  * to copy yet (P6, P19). Download stays the quiet second action beside it;
  * the start control lives under the inputs. */
 function ToolActions({
@@ -173,7 +173,7 @@ function ToolActions({
         className="ss-primary"
         data-jtbd-action="copy"
         data-copied={copied ? "true" : undefined}
-        disabled={!ready}
+        aria-disabled={!ready || undefined}
         onClick={onCopy}
       >
         {copied ? t.copied : copyLabel}
