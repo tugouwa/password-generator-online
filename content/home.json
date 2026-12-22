@@ -92,6 +92,7 @@
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Any modern browser",
         "isAccessibleForFree": true,
+        "dateModified": "2026-12-22",
         "description": "A free random password and PIN generator that runs entirely in the visitor's browser, with an entropy-based strength estimate."
       },
       {

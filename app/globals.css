@@ -14,7 +14,7 @@
   --on-accent: #ffffff;
   --radius-control: var(--radius-small);
   --accent-line: #6f857b; /* 3.5:1 on --background: input edges on light */
-  --slab-line: #2a5449; /* control edges on the dark slab */
+  --slab-line: #4f8a78; /* control edges on the dark slab — 3.4:1 on --slab */
   --ok-ink: #0a6b49;
   --warn-ink: #7a4e00;
   --bad-ink: #9d3b2c;
@@ -22,10 +22,11 @@
 
 /* ── Skip link ─────────────────────────────────────────────────────────── */
 .skip-link {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 50;
+  transform: translateY(-130%);
   background: var(--slab);
   color: var(--on-slab);
   padding: 0.7rem 1.25rem;
@@ -34,7 +35,13 @@
   text-decoration: none;
 }
 .skip-link:focus-visible {
-  left: 0;
+  transform: none;
+}
+
+/* ── Last-updated line (home) ──────────────────────────────────────────── */
+.ss-updated {
+  margin-block: 0;
+  color: var(--text-muted);
 }
 
 /* ── Chrome: header ────────────────────────────────────────────────────── */

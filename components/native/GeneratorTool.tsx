@@ -7,7 +7,7 @@
 // nothing a visitor types or receives is ever sent anywhere. Words come from
 // lib/ui-strings via the page; no literals here.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   PASSWORD_LIMITS,
@@ -132,7 +132,8 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
   );
 }
 
-/** The copy / refresh row: the primary is the copy, the refresh is the quiet second action. */
+/** The copy / refresh row: the primary is the copy, the refresh and the
+ * download are the quiet second actions. */
 function ToolActions({
   t,
   copied,
@@ -140,6 +141,7 @@ function ToolActions({
   onRefresh,
   copyLabel,
   refreshLabel,
+  download,
 }: {
   t: UiStrings;
   copied: boolean;
@@ -147,6 +149,7 @@ function ToolActions({
   onRefresh: () => void;
   copyLabel: string;
   refreshLabel: string;
+  download?: { href: string; filename: string };
 }) {
   return (
     <div className="capability-actions ss-result-actions">
@@ -156,8 +159,29 @@ function ToolActions({
       <button type="button" className="ss-refresh" onClick={onRefresh}>
         {refreshLabel}
       </button>
+      {download ? (
+        <a className="ss-refresh" href={download.href} download={download.filename} data-shipsite-export="txt">
+          {t.downloadTxt}
+        </a>
+      ) : null}
     </div>
   );
+}
+
+/** An object URL for the current result, so the Download action can save it
+ * as a plain .txt file; the press itself is what the kit records as export. */
+function useTxtDownload(value: string) {
+  const href = useMemo(
+    () => (value ? URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" })) : null),
+    [value],
+  );
+  useEffect(() => {
+    if (!href) return undefined;
+    return () => {
+      URL.revokeObjectURL(href);
+    };
+  }, [href]);
+  return href;
 }
 
 function useCopy(value: string) {
@@ -201,6 +225,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
+  const downloadHref = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
   const state = outcome ? "result" : "idle";
 
   return (
@@ -283,6 +308,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
             onRefresh={regenerate}
             copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
             refreshLabel={type === "pin" ? t.refreshPin : t.refreshPassword}
+            download={downloadHref ? { href: downloadHref, filename: "password.txt" } : undefined}
           />
         </div>
       </div>
@@ -315,6 +341,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
+  const downloadHref = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
   const state = outcome ? "result" : "idle";
 
   return (
@@ -399,10 +426,11 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
             onRefresh={regenerate}
             copyLabel={t.copyPassphrase}
             refreshLabel={t.refreshPassphrase}
+            download={downloadHref ? { href: downloadHref, filename: "passphrase.txt" } : undefined}
           />
         </div>
       </div>
-      <p className="ss-privacy-line">{t.privacyLine}</p>
+      <p className="ss-privacy-line">{t.passphraseLine}</p>
     </section>
   );
 }

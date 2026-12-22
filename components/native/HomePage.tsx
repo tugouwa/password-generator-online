@@ -33,9 +33,33 @@ function SectionBody({ section }: { section: PageSection }) {
   return null;
 }
 
+const UPDATED_MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** "2026-12-22" -> "22 December 2026" (time-zone independent). */
+function formatUpdated(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return y && m && d ? `${d} ${UPDATED_MONTHS[m - 1]} ${y}` : iso;
+}
+
 export default function HomePage({ content }: { content: PageContent }) {
   const t = uiStringsFor(siteConfig.language);
   const closing = content.ctas[0];
+  const updated = ((content as { schema?: { "@graph"?: Array<{ dateModified?: string }> } }).schema?.["@graph"] ?? []).find(
+    (node) => node.dateModified,
+  )?.dateModified;
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -61,6 +85,13 @@ export default function HomePage({ content }: { content: PageContent }) {
             ) : null}
           </Section>
         ))}
+        {updated ? (
+          <div className="ss-container">
+            <p className="ss-updated">
+              Last updated <time dateTime={updated}>{formatUpdated(updated)}</time>.
+            </p>
+          </div>
+        ) : null}
         <Closing
           title={t.closingHomeTitle}
           line={t.closingHomeLine}
