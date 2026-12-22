@@ -149,7 +149,7 @@ function ToolActions({
   onRefresh: () => void;
   copyLabel: string;
   refreshLabel: string;
-  download?: { href: string; filename: string };
+  download?: { href: string | null; filename: string; onAttach: () => void };
 }) {
   return (
     <div className="capability-actions ss-result-actions">
@@ -160,7 +160,7 @@ function ToolActions({
         {refreshLabel}
       </button>
       {download ? (
-        <a className="ss-refresh" href={download.href} download={download.filename} data-shipsite-export="txt">
+        <a className="ss-refresh" href={download.href ?? "#"} download={download.filename} data-shipsite-export="txt" onClick={download.onAttach}>
           {t.downloadTxt}
         </a>
       ) : null}
@@ -168,20 +168,29 @@ function ToolActions({
   );
 }
 
-/** An object URL for the current result, so the Download action can save it
- * as a plain .txt file; the press itself is what the kit records as export. */
+/** An object URL for the current result, so the Export action can save it as a
+ * plain .txt file. The URL is attached only at press time and dropped again a
+ * moment later, so the resting link never carries a data: address. */
 function useTxtDownload(value: string) {
-  const href = useMemo(
-    () => (value ? URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" })) : null),
-    [value],
+  const [href, setHref] = useState<string | null>(null);
+  const timer = useRef<number | null>(null);
+  const attach = useCallback(() => {
+    if (!value) return;
+    const url = URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" }));
+    setHref(url);
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => {
+      URL.revokeObjectURL(url);
+      setHref(null);
+    }, 4000);
+  }, [value]);
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
   );
-  useEffect(() => {
-    if (!href) return undefined;
-    return () => {
-      URL.revokeObjectURL(href);
-    };
-  }, [href]);
-  return href;
+  return { href, attach };
 }
 
 function useCopy(value: string) {
@@ -225,7 +234,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const downloadHref = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
+  const { href: downloadHref, attach: attachDownload } = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
   const state = outcome ? "result" : "idle";
 
   return (
@@ -308,7 +317,7 @@ export function PasswordTool({ strings: t }: { strings: UiStrings }) {
             onRefresh={regenerate}
             copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
             refreshLabel={type === "pin" ? t.refreshPin : t.refreshPassword}
-            download={downloadHref ? { href: downloadHref, filename: "password.txt" } : undefined}
+            download={downloadHref ? { href: downloadHref, filename: "password.txt", onAttach: attachDownload } : undefined}
           />
         </div>
       </div>
@@ -341,7 +350,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
   }, [regenerate]);
 
   const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const downloadHref = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
+  const { href: downloadHref, attach: attachDownload } = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
   const state = outcome ? "result" : "idle";
 
   return (
@@ -426,7 +435,7 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
             onRefresh={regenerate}
             copyLabel={t.copyPassphrase}
             refreshLabel={t.refreshPassphrase}
-            download={downloadHref ? { href: downloadHref, filename: "passphrase.txt" } : undefined}
+            download={downloadHref ? { href: downloadHref, filename: "passphrase.txt", onAttach: attachDownload } : undefined}
           />
         </div>
       </div>
