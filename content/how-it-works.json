@@ -1,0 +1,167 @@
+{
+  "title": "Are Online Password Generators Safe? How It Works",
+  "description": "Online password generators are safe when they run entirely in your browser. See how client-side generation works, the real risks, and our privacy guarantees.",
+  "h1": "Are online password generators safe?",
+  "heroText": "Yes — on this site they are. Every password is generated entirely in your browser, using the browser's own cryptographic random number generator (WebCrypto). Nothing you generate is sent anywhere, and nothing is stored: there is no account, no log, and no network request that ever carries a value the tool produced. [The random password generator is waiting on the home page](/) — it produces a real password the moment the page opens — and this page explains exactly how that works, what the genuine risks are (they are not where most people assume), and how to use a generated password well. If you would rather have something you can type by hand, the [passphrase generator](/passphrase-generator/) builds memorable word-based passwords the same local way.",
+  "ctas": [
+    {
+      "label": "Generate a password now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-short-answer",
+      "title": "The short answer",
+      "body": "An online password generator is safe when the generation happens on your device rather than on a server. That is the whole question in one line, and it is why the answer differs from site to site even though the tools look identical. On this site the answer is unambiguous: the tool is a static page, and the password is built inside your browser tab by your browser's built-in cryptographic facilities. It exists first on your screen and nowhere else — the page cannot show you a password the site itself does not know.",
+      "items": [
+        {
+          "title": "What happens when you open the page",
+          "body": "Your browser loads the page's code, the code asks your browser's crypto module for random values, and the characters are assembled and displayed locally. The default screen shows a real generated password, not a placeholder, because generating one is free and instant — there is no round trip to wait for."
+        },
+        {
+          "title": "What never happens",
+          "body": "No generated value is transmitted, logged, queued or stored. There is no account to create, no history to leak, and no server-side record of what you were given, because the component that would create such a record does not exist in this site's architecture."
+        }
+      ]
+    },
+    {
+      "id": "client-vs-server",
+      "title": "Client-side vs server-side: when an online generator is safe",
+      "body": "Not every online generator works the way this one does, and the difference is worth understanding so you can judge any generator you meet — including this one.",
+      "items": [
+        {
+          "title": "Client-side generation",
+          "body": "The page's code runs in your browser and draws randomness from your own device. The password never leaves it: as far as the network is concerned, you loaded a web page and nothing else happened. This is the safe pattern, and it is what this site does."
+        },
+        {
+          "title": "Server-side generation",
+          "body": "Your browser sends a request, a server somewhere invents the password, and the result travels back over the network. Now the password has crossed the internet, and it exists at least in transit and potentially in the server's logs. A well-run service can do this responsibly, but the fundamental problem stands: someone other than you was in a position to know the password."
+        },
+        {
+          "title": "How to tell the difference",
+          "body": "The strongest signal is an auditable explanation like the one below, naming the randomness source. The next best is a practical test: load the page, then disconnect your network and press generate. A genuinely client-side tool keeps producing fresh passwords with the cable unplugged."
+        }
+      ]
+    },
+    {
+      "id": "real-risks",
+      "title": "The real risks are not the generator",
+      "body": "If a generator is truly local, the act of generating is not the weak point. The risks that actually bite people sit around it, and they are worth naming honestly rather than pretending a random string solves everything.",
+      "items": [
+        {
+          "title": "Reusing the same password across accounts",
+          "body": "This is the single most damaging habit in ordinary account security. When one site is breached, every account sharing that password falls with it. A perfectly random password used in five places is five locked doors opened by one key. Generate fresh, use once."
+        },
+        {
+          "title": "Copying over an insecure channel or into an untrusted app",
+          "body": "A generated password is only as safe as its journey. Pasting it into a site whose address does not start with https, or into an app you do not trust, hands it to exactly the parties the randomness was meant to defeat. The clipboard is shared territory on many devices, too: paste promptly, and avoid pasting into anything you would not trust with the account itself."
+        },
+        {
+          "title": "Choosing weak lengths",
+          "body": "Randomness cannot rescue brevity. A short password — even a genuinely random one — occupies a space small enough to search by brute force. Length is what turns randomness into strength: keep the generator's length at 16 characters or more wherever a site's rules allow it, and let the entropy do its work."
+        }
+      ]
+    },
+    {
+      "id": "no-transmission",
+      "title": "How this site guarantees nothing is sent",
+      "body": "The claim that a generator is local should be checkable, not asserted. Here is the mechanism, and the public documentation behind it, so you can verify each piece yourself.",
+      "items": [
+        {
+          "title": "The randomness source",
+          "body": "Random values come from WebCrypto, the cryptographic API built into every modern browser — specifically its cryptographically secure random number facility, [documented publicly by MDN](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API). This is the same class of randomness browsers use for encryption keys; it is not a cosmetic shuffle."
+        },
+        {
+          "title": "No accounts, no logging",
+          "body": "The site has no sign-in, no saved sessions and no generation history. The architecture that could log a password — a server endpoint receiving one — is not part of the site. There is nothing to subpoena, sell or breach."
+        },
+        {
+          "title": "No network request carries a generated value",
+          "body": "Generation, the strength hint and the copy action all complete within the page itself. At no point does a request leave your browser containing a password. That is the auditable core of this site's privacy promise, and the documentation link above is there so you can confirm the mechanism rather than take it on faith."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: from settings to checked password",
+      "body": "The clearest way to see the tool do its job is to walk one real generation through, using only the controls as they behave on the site today.",
+      "items": [
+        {
+          "title": "1. Start from a preset length",
+          "body": "The generator opens with a password already on screen. Rather than typing a custom length, pick one of the length presets — they cover the common requirements a sign-up form is likely to demand. Presets exist so you do not have to reason about length from zero; if the site you are signing up to states a minimum, choose a preset at or above it."
+        },
+        {
+          "title": "2. Shape the character set",
+          "body": "Character-set toggles let you include or exclude upper-case letters, digits and symbols. Suppose the sign-up form rejects symbols: switch the symbol toggle off and the next generation redraws from letters and digits only. The toggles change what the generator draws from — they do not edit the password by hand, which is exactly the point."
+        },
+        {
+          "title": "3. Read the strength hint",
+          "body": "Underneath the result, a strength hint reacts to your settings: shorten the length or narrow the character set and the hint responds, because a smaller drawing pool means a weaker password. Treat it as a live check on your choices, not decoration — if the hint sags after you narrowed the options, the length is where to recover the loss."
+        },
+        {
+          "title": "4. Copy, and fix the usual mistakes",
+          "body": "One tap on copy puts the password on your clipboard. The mistakes people hit here are all small: if a form rejects the password, the character-set toggles are the fix, not hand-editing — changing three characters yourself quietly reuses patterns you chose, and the tool's strength hint can no longer speak for the result. If the hint reads weaker than expected, raise the length. If a paste seems to fail, copy again rather than retyping from sight — transposed characters are invisible on a symbol-heavy string."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "title": "A practical safety checklist",
+      "body": "Generation is one step in a chain. These are the habits that make the rest of the chain hold, none of them harder than the generation itself.",
+      "items": [
+        {
+          "title": "Store results in a password manager",
+          "body": "A random 20-character password is not meant to be memorised. Save it to a password manager as the single place it lives, and let the manager fill it in. Writing generated passwords into notes, documents or emails undoes the security the randomness bought."
+        },
+        {
+          "title": "One password per account",
+          "body": "Generate anew every time. The copy on your clipboard after signing up is for that account and no other — uniqueness is what contains the damage when any single site is breached."
+        },
+        {
+          "title": "Generate 16 characters or more",
+          "body": "Where the site you are signing up to allows it, keep the length at 16 or above. Length multiplies the search space faster than any other setting, and it is the cheapest strength you can buy."
+        },
+        {
+          "title": "Check the hint before you copy",
+          "body": "The strength hint is the tool's own verdict on the settings you chose. Glance at it once before copying; it takes a second and catches the common mistake of a length set too low for the character set you picked."
+        }
+      ]
+    },
+    {
+      "id": "which-generator",
+      "title": "Which generator for which job",
+      "body": "Both of this site's generators run on the same local, no-transmission basis, so the choice between them is purely about the shape of password you need. For accounts filled in by a password manager, use the [random password generator on the home page](/) — maximum entropy in the fewest characters. For anything you will type by hand — a device lock screen, a Wi-Fi password, a console sign-in — the [passphrase generator](/passphrase-generator/) builds diceware-style passphrases from a public word list, where strength comes through length in words rather than density of symbols. Both show the same kind of live strength hint, and both copy in one tap."
+    },
+    {
+      "id": "references",
+      "title": "References",
+      "body": "The safety claims on this page rest on public, verifiable sources rather than our say-so.",
+      "items": [
+        {
+          "title": "MDN — Web Crypto API",
+          "body": "The browser documentation for the cryptographic API this site's randomness comes from, including the secure random number facility behind every generated value: [developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)."
+        },
+        {
+          "title": "NIST SP 800-63B",
+          "body": "The US National Institute of Standards and Technology's [Digital Identity Guidelines on authentication](https://pages.nist.gov/800-63-3/sp800-63b.html), the public standard most often cited on password strength. It is the basis for the advice on this page that length matters more than composition rules, and that uniqueness per account beats complexity reused."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can you recover a password I generated and lost?",
+      "answer": "No, and that is the guarantee working as intended. Because nothing is transmitted or stored, there is no record to retrieve a password from. If one is lost, generate a fresh one and update the account — the old password cannot be reconstructed by us or by anyone else."
+    },
+    {
+      "question": "Does the generator work offline?",
+      "answer": "Yes, once the page has loaded. Generation happens entirely within your browser tab, so losing your connection after the page is open changes nothing — you can keep generating and copying with the network off, which is also the simplest way to confirm the tool is genuinely local."
+    },
+    {
+      "question": "Are generated passwords checked against breach lists?",
+      "answer": "No. A breach check requires sending the password — or a derivative of it — to a third-party service, which would break this site's guarantee that no generated value ever leaves your browser. Uniqueness per account and adequate length are the protections that matter here; both are covered in the checklist above."
+    }
+  ]
+}

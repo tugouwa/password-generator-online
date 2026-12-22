@@ -14,7 +14,7 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "Same one-screen job as the character tool, with words instead of characters. A passphrase is already waiting when the page opens — words drawn from the EFF's 7,776-word list and joined by the separator you pick — and every change re-rolls it live, with the entropy estimate moving underneath.",
+      "body": "Same one-screen job as the character tool, with words instead of characters. A passphrase is already waiting when the page opens — words drawn from the EFF's 7,776-word list and joined by the separator you pick — and every change re-rolls it live, with the entropy estimate moving underneath. If the question underneath that is whether a generator like this one is safe to trust at all, [are online password generators safe?](/how-it-works/) takes it up in full.",
       "steps": [
         {
           "title": "Choose the word count",

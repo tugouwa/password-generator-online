@@ -56,8 +56,24 @@ export default function PassphrasePage({ content }: { content: PageContent }) {
             ) : null}
           </Section>
         ))}
+        <div className="ss-section ss-lines" data-reading>
+          <div className="ss-container">
+            <p className="ss-small">
+              Related: <a href="/how-it-works/">are online password generators safe?</a> — how
+              browser-side generation works, what the real risks are, and what never leaves your
+              device.
+            </p>
+          </div>
+        </div>
         <Closing
           title={t.closingPassTitle}
+          line={
+            <>
+              Wondering whether an online password generator is safe?{" "}
+              <a href="/how-it-works/">How it works</a> explains what runs in your browser and what
+              never leaves it.
+            </>
+          }
           action={
             <a className="ss-primary" href="#generator">
               {closing?.label ?? t.closingLegalAction}
