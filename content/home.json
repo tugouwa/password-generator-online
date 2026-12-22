@@ -30,7 +30,7 @@
         },
         {
           "title": "Copy to clipboard",
-          "body": "Copy puts the password on your clipboard and New password draws a fresh one instantly. Switch the Type select to PIN for a digits-only code."
+          "body": "Copy puts the password on your clipboard instantly. Switch the Type select to PIN for a digits-only code."
         }
       ]
     },

@@ -151,13 +151,12 @@ async function runDesktop(browser) {
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     ok("clipboard holds the copied password", clip === password, `${clip.length} chars`);
   }
-  await page.locator('[data-capability="password-pin-generator"] button.ss-refresh').click();
-  await page.waitForFunction(
-    (prev) => (document.querySelector('[data-capability="password-pin-generator"] code[data-tool-output]')?.textContent ?? "").trim() !== prev,
-    password,
-    { timeout: 8000 },
-  );
-  ok("New password draws a different one", true, "regenerated");
+
+  // The result regenerates on every input change (one action, one control: Copy).
+  await page.fill("#pw-length", "24");
+  await waitPassword(page, 24);
+  txt = await resultText(page);
+  ok("changing the input draws a different password", txt !== password && txt.length === 24, `len ${txt.length}`);
 
   // Out-of-range length shows the hint, then recovers.
   await page.fill("#pw-length", "2");
@@ -176,7 +175,6 @@ async function runDesktop(browser) {
     ["#pw-ambiguous", "look-alikes select"],
     ['[data-capability="password-pin-generator"] code[data-tool-output]', "result"],
     ['[data-capability="password-pin-generator"] button.ss-primary', "copy button"],
-    ['[data-capability="password-pin-generator"] button.ss-refresh', "new password button"],
   ]) {
     await firstScreenHolds(page, sel, label);
   }
@@ -251,13 +249,11 @@ async function runDesktop(browser) {
     const clip = await page.evaluate(() => navigator.clipboard.readText());
     ok("clipboard holds the passphrase", clip === passphrase, `${clip.length} chars`);
   }
-  await page.locator('[data-capability="passphrase-generator"] button.ss-refresh').click();
-  await page.waitForFunction(
-    (prev) => (document.querySelector('[data-capability="passphrase-generator"] code[data-tool-output]')?.textContent ?? "").trim() !== prev,
-    passphrase,
-    { timeout: 8000 },
-  );
-  ok("New passphrase draws another set", true, "regenerated");
+
+  await page.fill("#pp-words", "9");
+  await waitPassphrase(page, 9);
+  txt = await resultText(page, "passphrase-generator");
+  ok("changing the input draws a different passphrase", txt !== passphrase && txt.replace(/\d$/, "").split("-").length === 9, "9 words");
 
   await page.fill("#pp-words", "2");
   await page.waitForFunction(() => !!document.querySelector('[data-capability="passphrase-generator"] .ss-hint'), null, { timeout: 8000 });
