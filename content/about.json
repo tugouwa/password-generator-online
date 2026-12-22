@@ -1,0 +1,40 @@
+{
+  "title": "About Password Generator Online",
+  "description": "What Password Generator Online does: free strong random passwords and passphrases created in your browser, with nothing stored or sent anywhere.",
+  "h1": "About Password Generator Online",
+  "heroText": "A free, independent tool for creating strong passwords and passphrases. Everything runs locally in your browser: no sign-up, no accounts, and nothing you generate is stored or sent anywhere.",
+  "ctas": [
+    {
+      "label": "Generate a password",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-does",
+      "title": "What the site does",
+      "body": "Password Generator Online creates strong, random passwords, PINs and passphrases on the [password generator page](/). You choose the length and the character sets, and your browser's own secure random source draws the result on your device. The [passphrase generator](/passphrase-generator/) does the same job with random words, for a password you can actually remember. Both tools are free, need no account, and work the same on a phone and a desktop."
+    },
+    {
+      "id": "why-strong-passwords-matter",
+      "title": "Why strong, unique passwords matter",
+      "body": "Most account break-ins do not start with a flaw in the site you use. They start with a password that was short, guessable, or reused from another service that had already been breached. A long random password is impractical to guess by brute force, and using a different one for every account means a single leak never unlocks anything else. A password manager makes that habit easy: it remembers one strong password per account so you do not have to."
+    },
+    {
+      "id": "what-happens-to-your-passwords",
+      "title": "What happens to the passwords you generate",
+      "body": "Nothing. Generation happens in your browser, the result is never uploaded, and no passwords, settings or generation history are stored or sent anywhere. When you close or reload the page, the password exists only where you saved it — a password manager, ideally. The [privacy policy](/privacy/) states this in full, and the [cookie notice](/cookies/) explains the site sets no tracking storage."
+    },
+    {
+      "id": "who-runs-the-site",
+      "title": "Who runs the site",
+      "body": "Password Generator Online is an independent site run by its owner. It is not affiliated with any password manager or security company. If something on a page is unclear or a feature you need is missing, the [contact form](/contact/) reaches the person who maintains the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Password Generator Online",
+    "url": "https://site.example/about/"
+  }
+}

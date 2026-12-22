@@ -182,6 +182,33 @@
       "copyContractRef": "copy:c6904558531b4330405a5436f5bf9b6edf7f30b0dfccf009f12b6d9f1ef90225",
       "verdict": "not_applicable",
       "lastModified": "2026-12-21"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Password Generator Online",
+      "description": "What Password Generator Online does: free strong random passwords and passphrases created in your browser, with nothing stored or sent anywhere.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-22"
     }
   ],
   "nav": [
@@ -199,23 +226,45 @@
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
-      "title": "Generators",
+      "title": "Tools",
       "links": [
-        { "label": "Password Generator", "href": "/" },
-        { "label": "Passphrase Generator", "href": "/passphrase-generator/" }
+        {
+          "label": "Password Generator",
+          "href": "/"
+        },
+        {
+          "label": "Passphrase Generator",
+          "href": "/passphrase-generator/"
+        }
       ]
     },
     {
-      "title": "About this site",
+      "title": "Trust",
       "links": [
-        { "label": "Contact", "href": "/contact/" },
-        { "label": "Privacy Policy", "href": "/privacy/" },
-        { "label": "Terms of Service", "href": "/terms/" },
-        { "label": "Cookie Policy", "href": "/cookies/" }
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
       ]
     }
   ],
-  "footerNote": "Every password is generated in your browser and never leaves it — no sign-up, no tracking, nothing stored or sent.",
+  "footerNote": "Password Generator Online is an independent site run by its owner and is not affiliated with 1Password, NordPass, LastPass or any password manager. Everything you generate stays in your browser — nothing is sent or stored.",
   "design": {
     "background": "#eef2ef",
     "surface": "#ffffff",
@@ -826,7 +875,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -850,43 +898,5 @@
     "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&display=swap",
     "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&display=swap"
   ],
-  "ogImage": null,
-  "brandLogo": "/brand/logo.svg",
-  "footerGroups": [
-    {
-      "title": "Tools",
-      "links": [
-        {
-          "label": "Password Generator",
-          "href": "/"
-        },
-        {
-          "label": "Passphrase Generator",
-          "href": "/passphrase-generator/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Privacy Policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of Service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie Policy",
-          "href": "/cookies/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Password Generator Online is an independent site run by its owner and is not affiliated with 1Password, NordPass, LastPass or any password manager. Everything you generate stays in your browser — nothing is sent or stored."
+  "ogImage": null
 }
