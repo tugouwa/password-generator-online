@@ -220,6 +220,17 @@
       "navLabel": "How it works",
       "lastModified": "2026-12-22",
       "canonical": "/how-it-works/"
+    },
+    {
+      "path": "/how-long-should-a-password-be/",
+      "contentKey": "how-long-should-a-password-be",
+      "role": "guide",
+      "title": "How Long Should a Password Be? Recommended Lengths",
+      "description": "Recommended password lengths for each account type, why length beats complexity, and time-to-crack estimates for 8, 12 and 16 characters. Pick a length and generate one.",
+      "index": true,
+      "navLabel": "Password length guide",
+      "lastModified": "2026-12-23",
+      "canonical": "/how-long-should-a-password-be/"
     }
   ],
   "nav": [
@@ -234,6 +245,10 @@
     {
       "label": "How it works",
       "href": "/how-it-works/"
+    },
+    {
+      "label": "Password length guide",
+      "href": "/how-long-should-a-password-be/"
     }
   ],
   "navGroups": [],
@@ -254,6 +269,10 @@
         {
           "label": "How it works",
           "href": "/how-it-works/"
+        },
+        {
+          "label": "Password length guide",
+          "href": "/how-long-should-a-password-be/"
         }
       ]
     },

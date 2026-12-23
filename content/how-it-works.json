@@ -60,7 +60,7 @@
         },
         {
           "title": "Choosing weak lengths",
-          "body": "Randomness cannot rescue brevity. A short password — even a genuinely random one — occupies a space small enough to search by brute force. Length is what turns randomness into strength: keep the generator's length at 16 characters or more wherever a site's rules allow it, and let the entropy do its work."
+          "body": "Randomness cannot rescue brevity. A short password — even a genuinely random one — occupies a space small enough to search by brute force. Length is what turns randomness into strength: keep the generator's length at 16 characters or more wherever a site's rules allow it, and let the entropy do its work. How long to pick for each kind of account is what the [password length guide](/how-long-should-a-password-be/) answers, length by length."
         }
       ]
     },
