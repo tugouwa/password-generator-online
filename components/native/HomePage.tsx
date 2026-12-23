@@ -8,7 +8,6 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
-import { PassphraseTool } from "./GeneratorTool";
 import { PasswordTool } from "./PasswordTool";
 
 function SectionBody({ section }: { section: PageSection }) {
@@ -70,9 +69,6 @@ export default function HomePage({ content }: { content: PageContent }) {
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             <SectionBody section={section} />
-            {section.id === "passphrase" ? (
-              <PassphraseTool strings={t} id="passphrase" />
-            ) : null}
             {section.id === "faq" && content.faq?.length ? (
               <div className="ss-faq">
                 {content.faq.map((item, index) => (

@@ -382,6 +382,15 @@
   gap: var(--space-m);
   min-width: 0;
 }
+/* The result's main action on a phone: tall enough to tap easily and wide
+   enough to find at a glance (44px touch minimum, met with margin). */
+@media (max-width: 640px) {
+  .ss-result-actions .ss-secondary {
+    min-block-size: 48px;
+    flex: 1 1 auto;
+    padding-block: 0.65rem;
+  }
+}
 .ss-refresh {
   background: none;
   border: none;

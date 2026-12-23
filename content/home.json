@@ -14,48 +14,12 @@
     {
       "id": "how-it-works",
       "title": "How it works",
-      "body": "The page opens with a finished password already showing: sixteen characters drawn by your browser's cryptographic random generator, set in the code slab with digits and symbols tinted so a long string stays readable. Every control re-rolls it the moment you change something, and the strength estimate underneath moves with it — no run button, no waiting.",
-      "steps": [
-        {
-          "title": "Read the first result",
-          "body": "A password is already on the slab when the page loads, with its entropy in bits, a crack-time estimate and a strength band beside it."
-        },
-        {
-          "title": "Set the password length",
-          "body": "Type anything from 4 to 100 characters. Sixteen is the default and already rates Very strong; longer multiplies the work for anyone guessing."
-        },
-        {
-          "title": "Choose the character sets",
-          "body": "Include or exclude symbols, and avoid look-alikes like I, l, 1, O and 0 when you will read the password aloud or type it on a phone."
-        },
-        {
-          "title": "Copy to clipboard",
-          "body": "Copy puts the password on your clipboard and New password draws a fresh one instantly. Switch the Type select to PIN for a digits-only code."
-        }
-      ]
+      "body": "The page opens with a finished password already on the slab: sixteen characters from your browser's cryptographic random source, with its entropy in bits, a crack-time estimate and a strength band beside it. Set the length from 4 to 100 characters, include or exclude symbols and look-alikes, and every control re-rolls the result the moment you change something — no run button, no waiting. Copy puts it on your clipboard, New password draws a fresh one, and the Type select switches to a digits-only PIN. [How the generator works, step by step.](/how-it-works/)"
     },
     {
       "id": "what-makes-strong",
       "title": "What makes a password strong",
-      "body": "The tool rates every result in bits of entropy: how many yes-or-no guesses an attacker must make, on average, before landing on your exact string. The figure comes straight from the alphabet the password was drawn from and its length — the base-2 log of the alphabet size, times the number of characters — and the crack-time line converts it into real time at ten billion guesses a second, the pace of serious offline cracking hardware.",
-      "items": [
-        {
-          "title": "Length multiplies the work",
-          "body": "Every extra character multiplies the guesses by the alphabet size — about six and a half times per character with the full set. Eight characters falls inside days at that pace; twelve sits past two hundred thousand years — that is what multiplying by six and a half, four times over, does."
-        },
-        {
-          "title": "Random beats clever",
-          "body": "Substitutions people believe are unexpected — P@ssw0rd!, a name plus a year — sit in every cracking dictionary. The tool draws each character from your browser's cryptographic random source, so no pattern exists to find."
-        },
-        {
-          "title": "Short can be too short",
-          "body": "An 8-digit PIN holds under 27 bits, and even a full-set password needs length to climb. The estimate marks anything under 36 bits Weak or worse so you see the shortfall instead of guessing at it."
-        },
-        {
-          "title": "The standard behind the estimate",
-          "body": "The bands are fixed and open: under 28 bits is Very weak, 36 is the Weak line, 60 makes Strong and 90 Very strong — the same yardstick security guides use, applied in plain sight."
-        }
-      ]
+      "body": "The tool rates every result in bits of entropy — the base-2 log of the alphabet size, times the number of characters — and turns that into real time at ten billion guesses a second. The bands are fixed and open: under 36 bits is Weak or worse, 60 makes Strong and 90 Very strong, so a short password shows its shortfall instead of hiding it. Length does most of the work, because every extra character multiplies the guesses by the alphabet size. [How long a password should be.](/how-long-should-a-password-be/)"
     },
     {
       "id": "faq",

@@ -190,18 +190,6 @@ async function runDesktop(browser) {
   await summary.click();
   ok("FAQ item toggles open", await page.locator(".ss-faq-item:nth-child(3)").evaluate((el) => el.open), "details[open]");
 
-  // The home page also hosts the passphrase tool.
-  const homePass = page.locator('[data-capability="passphrase-generator"]');
-  await homePass.scrollIntoViewIfNeeded();
-  await waitPassphrase(page, 4);
-  ok("home passphrase opens with 4 Title Case words + digit", /^([A-Z][a-z]+-){3}[A-Z][a-z]+\d$/.test(await resultText(page, "passphrase-generator")), await resultText(page, "passphrase-generator"));
-  await page.fill("#pp-words", "6");
-  await waitPassphrase(page, 6);
-  ok("home passphrase regenerates at 6 words", (await resultText(page, "passphrase-generator")).replace(/\d$/, "").split("-").length === 6, "6 words");
-  await homePass.locator("button.ss-secondary").click();
-  await page.waitForTimeout(120);
-  ok("home passphrase copy answers Copied", (await homePass.locator("button.ss-secondary").innerText()) === "Copied", await homePass.locator("button.ss-secondary").innerText());
-
   // ── /passphrase-generator/ — the passphrase tool ───────────────────────
   await page.goto(`${BASE}/passphrase-generator/`, { waitUntil: "load" });
   const pass = page.locator('[data-capability="passphrase-generator"]');
