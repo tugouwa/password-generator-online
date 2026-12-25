@@ -249,6 +249,10 @@
     {
       "label": "Password length guide",
       "href": "/how-long-should-a-password-be/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
