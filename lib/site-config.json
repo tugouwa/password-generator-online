@@ -231,6 +231,17 @@
       "navLabel": "Password length guide",
       "lastModified": "2026-12-23",
       "canonical": "/how-long-should-a-password-be/"
+    },
+    {
+      "path": "/16-character-password-generator/",
+      "contentKey": "16-character-password-generator",
+      "role": "tool_variant",
+      "title": "16 Character Password Generator – Strong Random Passwords",
+      "description": "Generate a strong 16-character random password in your browser. Why 16 characters is a strong default, entropy in bits, one-click copy, nothing leaves your device.",
+      "index": true,
+      "navLabel": "16-Character Generator",
+      "lastModified": "2026-12-28",
+      "canonical": "/16-character-password-generator/"
     }
   ],
   "nav": [
@@ -277,6 +288,10 @@
         {
           "label": "Password length guide",
           "href": "/how-long-should-a-password-be/"
+        },
+        {
+          "label": "16-Character Generator",
+          "href": "/16-character-password-generator/"
         }
       ]
     },
