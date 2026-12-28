@@ -124,6 +124,26 @@
   font-weight: 600;
 }
 
+/* ── Reading rhythm: leads break their lines evenly, at the kit's measure ─
+   Headings already balance (frame.css); the lead is a paragraph, so it would
+   otherwise fill its last line with one or two words. The kit's --ss-lead
+   (880px) already bounds it inside .ss-head. */
+.ss-lead,
+.ss-hero-intro p {
+  text-wrap: balance;
+}
+
+/* ── One section rhythm site-wide ───────────────────────────────────────
+   The kit shrinks only the gap between a plain hero and the section that
+   holds the contact form (frame.css `--ss-group`, 36px) — the one gap on
+   /contact/ that breaks the site's --ss-section (72px) rhythm measured by
+   the platform's site-consistency check. Same selector, kit value:
+   .cache/probe-a30.mjs (2026-12) measured hero pad-block-end 36px there
+   against 72px everywhere else. */
+.ss-hero:not(.ss-band):not(:has(.ss-hero-tool, .ss-tool, form)):has(+ .ss-section:not(.ss-band) form[data-shipsite-contact]) {
+  padding-block-end: var(--ss-section);
+}
+
 /* ── The tool slab (recipe paints the dark panel; these are its parts) ─── */
 .ss-tool-body {
   display: grid;
