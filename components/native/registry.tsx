@@ -7,6 +7,7 @@ import type { PageContent } from "../../lib/content";
 import AboutPage from "./AboutPage";
 import HomePage from "./HomePage";
 import PasswordLengthPage from "./PasswordLengthPage";
+import Password16Page from "./Password16Page";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import HowItWorksPage from "./HowItWorksPage";
@@ -31,6 +32,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/cookies/": CookiesPage,
   "/how-it-works/": HowItWorksPage,
   "/how-long-should-a-password-be/": PasswordLengthPage,
+  "/16-character-password-generator/": Password16Page,
   "/passphrase-generator/": PassphrasePage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,

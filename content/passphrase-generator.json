@@ -56,7 +56,7 @@
     {
       "id": "why-words",
       "title": "Why words instead of characters",
-      "body": "A passphrase answers the case a random password handles badly: strings you type by hand, read out to a colleague, or carry to a device with no password manager around.",
+      "body": "A passphrase answers the case a random password handles badly: strings you type by hand, read out to a colleague, or carry to a device with no password manager around. If you would rather have pure random characters at a fixed length, the [16-character password generator](/16-character-password-generator/) presets the same engine to sixteen.",
       "items": [
         {
           "title": "Six words, enormous space",
