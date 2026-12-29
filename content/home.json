@@ -19,7 +19,7 @@
     {
       "id": "what-makes-strong",
       "title": "What makes a password strong",
-      "body": "The tool rates every result in bits of entropy — the base-2 log of the alphabet size, times the number of characters — and turns that into real time at ten billion guesses a second. The bands are fixed and open: under 36 bits is Weak or worse, 60 makes Strong and 90 Very strong, so a short password shows its shortfall instead of hiding it. Length does most of the work, because every extra character multiplies the guesses by the alphabet size. [How long a password should be.](/how-long-should-a-password-be/)"
+      "body": "The tool rates every result in bits of entropy — the base-2 log of the alphabet size, times the number of characters — and turns that into real time at ten billion guesses a second. The bands are fixed and open: under 36 bits is Weak or worse, 60 makes Strong and 90 Very strong, so a short password shows its shortfall instead of hiding it. Length does most of the work, because every extra character multiplies the guesses by the alphabet size, which is why [NIST's password guidance](https://pages.nist.gov/800-63-3/sp800-63b.html) steers sites toward long secrets over fussy composition rules. [How long a password should be.](/how-long-should-a-password-be/)"
     },
     {
       "id": "faq",
@@ -29,7 +29,7 @@
     {
       "id": "passphrase",
       "title": "Prefer words? The passphrase generator",
-      "body": "The same in-browser randomness can hand you a passphrase: three to ten words drawn from a public 7,776-word list, with the separator, capitalisation and trailing digit you choose. The slab underneath rates it with the same entropy maths as the password above — four words alone already rate Strong."
+      "body": "The same in-browser randomness can hand you a passphrase: three to ten words drawn from [the EFF's public 7,776-word list](https://www.eff.org/document/2019-shortlist), with the separator, capitalisation and trailing digit you choose. The slab underneath rates it with the same entropy maths as the password above — four words alone already rate Strong."
     }
   ],
   "faq": [
