@@ -67,7 +67,26 @@ export default function HomePage({ content }: { content: PageContent }) {
           <PasswordTool strings={t} />
         </HeroTool>
         {content.sections.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            lead={section.body}
+            aside={
+              section.id === "what-makes-strong" ? (
+                // The design plan's one section-media entry for this page
+                // (design-direction.md asset_plan): the site's tile motif
+                // beside the strength criteria.
+                <img
+                  src="/images/entropy-tiles.png"
+                  alt="Abstract arrangement of rounded evergreen tiles, one lit green"
+                  width={800}
+                  height={600}
+                  loading="lazy"
+                />
+              ) : undefined
+            }
+          >
             <SectionBody section={section} />
             {section.id === "faq" && content.faq?.length ? (
               <div className="ss-faq">

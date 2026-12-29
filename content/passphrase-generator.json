@@ -37,7 +37,7 @@
     {
       "id": "wordlist-source",
       "title": "Where the words come from",
-      "body": "The words are not invented here: every passphrase is drawn from the Electronic Frontier Foundation's long wordlist, 7,776 short everyday words published free for exactly this purpose and chosen so they type easily and confuse no one.",
+      "body": "The words are not invented here: every passphrase is drawn from the Electronic Frontier Foundation's long wordlist, 7,776 short everyday words published free for exactly this purpose and chosen so they type easily and confuse no one. This passphrase generator draws from that list with the browser's cryptographic random source, so the memorable shape never costs strength.",
       "items": [
         {
           "title": "The EFF long wordlist",
