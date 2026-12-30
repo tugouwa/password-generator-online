@@ -831,6 +831,15 @@ ol.ss-h3list h3::before {
   color: var(--on-slab-soft);
   font-size: 13px;
 }
+/* The copy press answers out loud as well as on the button: a short status
+   line beside the actions, so the result's own copy carries the feedback. */
+.ss-copy-status {
+  margin: 0;
+  flex: 0 0 auto;
+  color: var(--on-slab);
+  font-size: 13px;
+  font-weight: 600;
+}
 .ss-tool .ss-error {
   margin: 0 clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2vw, 1.4rem);
 }

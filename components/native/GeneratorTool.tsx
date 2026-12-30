@@ -169,6 +169,11 @@ export function ToolActions({
           {t.downloadTxt}
         </a>
       ) : null}
+      {copied ? (
+        <p className="ss-copy-status" role="status">
+          {t.copied}
+        </p>
+      ) : null}
     </div>
   );
 }
