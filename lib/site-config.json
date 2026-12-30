@@ -242,6 +242,17 @@
       "navLabel": "16-Character Generator",
       "lastModified": "2026-12-28",
       "canonical": "/16-character-password-generator/"
+    },
+    {
+      "path": "/12-character-password-generator/",
+      "contentKey": "12-character-password-generator",
+      "role": "tool_variant",
+      "title": "12 Character Password Generator – Strong Random Passwords",
+      "description": "Generate a strong 12-character random password in your browser. Instant preset, one-click copy, entropy shown, and nothing ever leaves your device.",
+      "index": true,
+      "navLabel": "12 Character",
+      "lastModified": "2026-12-30",
+      "canonical": "/12-character-password-generator/"
     }
   ],
   "nav": [
@@ -292,6 +303,10 @@
         {
           "label": "16-Character Generator",
           "href": "/16-character-password-generator/"
+        },
+        {
+          "label": "12-Character Generator",
+          "href": "/12-character-password-generator/"
         }
       ]
     },
