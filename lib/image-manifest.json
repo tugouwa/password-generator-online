@@ -1,18 +1,1 @@
-{
-  "/images/entropy-tiles.png": {
-    "width": 800,
-    "height": 600,
-    "variants": [
-      {
-        "src": "/images/derived/entropy-tiles.w480.avif",
-        "width": 480,
-        "format": "avif"
-      },
-      {
-        "src": "/images/derived/entropy-tiles.w480.webp",
-        "width": 480,
-        "format": "webp"
-      }
-    ]
-  }
-}
+{}

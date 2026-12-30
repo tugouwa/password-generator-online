@@ -1,93 +1,119 @@
 {
-  "title": "Password Generator Online – Free Strong Random Passwords",
-  "description": "A free random password generator that runs in your browser. Choose the length and character sets, copy the result to the clipboard, no sign-up needed.",
-  "h1": "Random Password Generator Online",
-  "heroText": "This password generator online is free and runs entirely in your browser. Set the password length from 4 to 100, mix in upper and lower case letters, digits and special characters, and a fresh result is waiting the moment the page opens. Nothing is sent to a server: the password is made on your device with your browser's secure random source, and one tap copies it to the clipboard. Need one you can actually remember? [Generate a memorable passphrase instead.](/passphrase-generator/)",
+  "title": "Free Password Generator Online — Strong, Random, No Sign-Up",
+  "description": "Generate a strong random password online, free and instantly. Pick any length from 4 to 128 characters, see its entropy-based strength, and copy it in one tap. Nothing leaves your browser.",
+  "h1": "Free Password Generator Online",
+  "heroText": "Set the length, choose letters, digits and symbols, then generate. Password Generator Online builds a random password on your own device, shows its entropy-based strength, and copies it with one tap. No sign-up, nothing typed or generated is ever sent anywhere.",
   "ctas": [
     {
-      "label": "Generate a new password",
+      "label": "Generate my password",
       "href": "/",
       "primary": true
+    },
+    {
+      "label": "Make a memorable passphrase",
+      "href": "/passphrase-generator/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The page opens with a finished password already on the slab: sixteen characters from your browser's cryptographic random source, with its entropy in bits, a crack-time estimate and a strength band beside it. Set the length from 4 to 100 characters, include or exclude symbols and look-alikes, and every control re-rolls the result the moment you change something — no run button, no waiting. Copy puts it on your clipboard, New password draws a fresh one, and the Type select switches to a digits-only PIN. [How the generator works, step by step.](/how-it-works/)"
+      "id": "why-local",
+      "title": "Why this runs in your browser",
+      "body": "Every character comes from crypto.getRandomValues, the random source built into your browser. The generation, the strength estimate and the copy button all run on your device, so the site has no password to leak because it never receives one."
     },
     {
-      "id": "what-makes-strong",
-      "title": "What makes a password strong",
-      "body": "The tool rates every result in bits of entropy — the base-2 log of the alphabet size, times the number of characters — and turns that into real time at ten billion guesses a second. The bands are fixed and open: under 36 bits is Weak or worse, 60 makes Strong and 90 Very strong, so a short password shows its shortfall instead of hiding it. Length does most of the work, because every extra character multiplies the guesses by the alphabet size, which is why [NIST's password guidance](https://pages.nist.gov/800-63-3/sp800-63b.html) steers sites toward long secrets over fussy composition rules. [How long a password should be.](/how-long-should-a-password-be/)"
-    },
-    {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "Short answers to the questions people ask before trusting a browser tool with their logins."
-    },
-    {
-      "id": "passphrase",
-      "title": "Prefer words? The passphrase generator",
-      "body": "The same in-browser randomness can hand you a passphrase: three to ten words drawn from [the EFF's public 7,776-word list](https://www.eff.org/document/2019-shortlist), with the separator, capitalisation and trailing digit you choose. The slab underneath rates it with the same entropy maths as the password above — four words alone already rate Strong."
+      "id": "how-to-choose",
+      "title": "How long should your password be",
+      "body": "Length beats cleverness. Each extra character multiplies the number of guesses a brute force attack needs, and an offline attack can test billions of guesses per second. The figures below assume a 72-character mix of letters, digits and symbols; crack times are estimates for an offline attacker, not a promise.",
+      "items": [
+        {
+          "title": "Use at least 12 characters",
+          "body": "Twelve random characters from a full mix is the practical minimum for anything that matters, and [our length guide](/how-long-should-a-password-be/) shows where that number comes from."
+        },
+        {
+          "title": "Turn on every character set",
+          "body": "Letters, digits and symbols together widen the pool of possible characters, which raises entropy at the same length."
+        },
+        {
+          "title": "Never reuse a password",
+          "body": "A password used twice is only as strong as the weakest site that stores it. Generate a fresh one for every account."
+        }
+      ],
+      "table": {
+        "caption": "Estimated strength of a random password at three lengths",
+        "columns": [
+          "Password length",
+          "Entropy (bits)",
+          "Estimated offline crack time"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "8 characters",
+              "49 bits",
+              "under a day"
+            ],
+            "status": "working",
+            "recordKey": "len-8-est",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "12 characters",
+              "74 bits",
+              "tens of thousands of years"
+            ],
+            "status": "working",
+            "recordKey": "len-12-est",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "16 characters",
+              "99 bits",
+              "trillions of years"
+            ],
+            "status": "working",
+            "recordKey": "len-16-est",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
     }
   ],
   "faq": [
     {
-      "question": "Do I need an account to use it?",
-      "answer": "No. Generation happens on your device and there is nothing to sign up for: no account, no trial period and no cap on how many passwords you make. The tool asks for nothing from you before it produces a result."
+      "question": "Is this password generator really free?",
+      "answer": "Yes. Every feature on this site, including the passphrase generator and the strength estimate, is free and needs no account. The tool runs in your browser, so a password costs the site nothing to make."
     },
     {
-      "question": "Are the passwords stored or sent anywhere?",
-      "answer": "No. Each password is created inside your browser tab with the Web Crypto API and never leaves the page — there is no server step that could see it. The site records only an anonymous summary of each job, never the password itself."
+      "question": "Does the site keep a copy of my password?",
+      "answer": "No. The password is created and shown on your device and is not transmitted, logged or stored. Copy it and close the tab, and nothing about it remains."
     },
     {
-      "question": "What if a website rejects my password?",
-      "answer": "Two controls handle picky forms: choose Exclude under Symbols to drop every punctuation character, or switch the Type to PIN for digits only. And if look-alike characters trip you up later, choose Avoid under Look-alikes and the alphabet drops I, l, 1, O and 0."
+      "question": "Can I generate the same password twice?",
+      "answer": "Practically impossible. Every run draws fresh randomness from the browser, so the chance of repeating an earlier 16-character password is far below one in a trillion."
+    },
+    {
+      "question": "What if I need something I can remember?",
+      "answer": "Use a passphrase: several random words joined by a separator, which is far easier to recall than a jumble of symbols while staying long and random. The [passphrase generator](/passphrase-generator/) makes them on the same principle."
+    },
+    {
+      "question": "How is the strength score worked out?",
+      "answer": "From entropy: the number of independent bits a guessing attack would need on average to hit your password, computed from its length and character sets. It is a mathematical estimate, not a scan of the password against any list."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Password Generator Online",
-        "url": "https://site.example/",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "dateModified": "2026-12-22",
-        "description": "A free random password and PIN generator that runs entirely in the visitor's browser, with an entropy-based strength estimate."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do I need an account to use it?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Generation happens on your device and there is nothing to sign up for: no account, no trial period and no cap on how many passwords you make."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Are the passwords stored or sent anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Each password is produced by your browser's own cryptographic random source, and no network request ever carries the result."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What if a website rejects my password?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Choose Exclude under Symbols to drop every punctuation character, or switch the Type to PIN for digits only; if look-alike characters trip you up, choose Avoid under Look-alikes."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Password Generator Online",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any modern browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

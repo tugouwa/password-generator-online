@@ -1,151 +1,83 @@
 {
-  "title": "Passphrase Generator – Memorable Passwords Online",
-  "description": "Create a memorable password from random words. Pick 3–10 words, choose a separator, capitals and a digit; it runs in your browser and copies in one tap.",
+  "title": "Passphrase Generator — Memorable Random Word Passwords",
+  "description": "Turn random words into a password you can remember: pick 3 to 10 words, add a separator, capitals and a digit, and get the entropy-based strength instantly. Free, no sign-up, computed in your browser.",
   "h1": "Passphrase Generator",
-  "heroText": "A passphrase generator that turns random words into a memorable password. Choose 3 to 10 words, pick how they join, and add capitals or a digit where a site's rules ask for one. Everything happens in your browser with nothing sent to a server, and a strength estimate updates as you choose. One tap copies it to the clipboard. [Want pure random characters instead? The random password generator is on the home page.](/)",
+  "heroText": "A passphrase replaces a jumble of symbols with random words you can actually type and remember. Choose 3 to 10 words, pick a separator, and add capitals or a digit if you want them. The words are drawn locally with the same browser randomness as the character tool, and you see the entropy-based strength before you copy.",
   "ctas": [
     {
-      "label": "Generate a passphrase",
+      "label": "Generate my passphrase",
       "href": "/passphrase-generator/",
       "primary": true
+    },
+    {
+      "label": "Need a classic random string instead?",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "Same one-screen job as the character tool, with words instead of characters. A passphrase is already waiting when the page opens — words drawn from the EFF's 7,776-word list and joined by the separator you pick — and every change re-rolls it live, with the entropy estimate moving underneath. If the question underneath that is whether a generator like this one is safe to trust at all, [are online password generators safe?](/how-it-works/) takes it up in full.",
-      "steps": [
-        {
-          "title": "Choose the word count",
-          "body": "Between 3 and 10 words. Four is a sensible floor for most accounts; six rates Strong on the same bands the character tool uses."
-        },
-        {
-          "title": "Shape it",
-          "body": "Pick a separator (hyphen, period or space), a capitalisation (lower case, Title Case or UPPER CASE), and whether a random digit is appended to the end."
-        },
-        {
-          "title": "Check the estimate",
-          "body": "Each word carries about 12.9 bits of entropy, so the figure and the crack-time line beside the slab move as you change the count."
-        },
-        {
-          "title": "Copy to clipboard",
-          "body": "Copy puts the passphrase on your clipboard and New passphrase draws another set of words at once."
-        }
-      ]
-    },
-    {
-      "id": "wordlist-source",
-      "title": "Where the words come from",
-      "body": "The words are not invented here: every passphrase is drawn from the Electronic Frontier Foundation's long wordlist, 7,776 short everyday words published free for exactly this purpose and chosen so they type easily and confuse no one. This passphrase generator draws from that list with the browser's cryptographic random source, so the memorable shape never costs strength.",
+      "id": "when-to-use",
+      "title": "When a passphrase is the better password",
+      "body": "Length is what resists guessing, and words buy length cheaply. A passphrase earns its keep exactly where a symbol-dense string fails you:",
       "items": [
         {
-          "title": "The EFF long wordlist",
-          "body": "7,776 words, each worth about 12.9 bits of entropy because each is an equally likely pick — the figure the estimate on the slab is built from."
+          "title": "Screens you type on with a remote",
+          "body": "On a smart TV or a game console, entering mQ#7vL is miserable; streaming-tap-otter-nine is not."
         },
         {
-          "title": "Six words is the benchmark",
-          "body": "Six words give about 77 bits — Strong on the tool's bands, comparable to a 12-character random password drawn from the full character set."
+          "title": "Passwords you say out loud",
+          "body": "Reading a Wi-Fi password to a guest works when it is made of words, not ambiguous characters like O, 0 and l."
         },
         {
-          "title": "Nothing hidden",
-          "body": "The wordlist is public, so an attacker knows it too. The strength comes from the random draw, not the secrecy: each word multiplies the possibilities by 7,776, and six words cover 7,776 to the power of six — the same space the 77-bit figure describes."
+          "title": "Anything you must recall from memory",
+          "body": "For the one password that guards everything else, memorable and long beats short and unreadable."
+        },
+        {
+          "title": "Long-term accounts",
+          "body": "Where you rarely log in, a phrase you can reconstruct from memory saves a reset every time."
         }
       ]
     },
     {
-      "id": "why-words",
-      "title": "Why words instead of characters",
-      "body": "A passphrase answers the case a random password handles badly: strings you type by hand, read out to a colleague, or carry to a device with no password manager around. If you would rather have pure random characters at a fixed length, the [16-character password generator](/16-character-password-generator/) presets the same engine to sixteen.",
-      "items": [
-        {
-          "title": "Six words, enormous space",
-          "body": "At 77 bits, brute-forcing six words costs the same as cracking a strong random password. The words only change what the string looks like, not how hard it is to break."
-        },
-        {
-          "title": "Easy to type by hand",
-          "body": "Words survive a typo you can see and fix, and you can type them on a TV remote or a games console where a symbol-studded password is misery."
-        },
-        {
-          "title": "The official yardstick",
-          "body": "Drawing words from a fixed list and counting them is the method Diceware guides and security recommendations describe. This tool does the drawing honestly and shows the maths beside every result."
-        }
-      ]
+      "id": "strength-notes",
+      "title": "How strong is a word password",
+      "body": "Strength comes from how many words the tool draws from, not from cleverness in choosing them. Each random word added multiplies the possibilities, so going from 4 to 6 words adds far more entropy than swapping in special characters. The tool shows the exact entropy bits for your settings, and the result stays random: the words are drawn independently, not assembled into a sensible sentence."
     },
     {
-      "id": "faq",
-      "title": "Frequently asked questions",
-      "body": "What people ask before switching a login over to words."
+      "id": "copy-and-go",
+      "title": "Copy it and close the tab",
+      "body": "One tap copies the finished passphrase, and nothing is uploaded while you work. This tool and the character generator share the same engine and the same promise: [the random password generator](/) on the home page does the same job with letters, digits and symbols, and [how the generation works](/how-it-works/) explains both."
     }
   ],
   "faq": [
     {
-      "question": "When is a passphrase better than a random password?",
-      "answer": "When you will type it by hand: a shared laptop, a console sign-in, a screen unlock. For accounts a password manager fills in, both are equally strong — six words and a 12-character random string carry comparable entropy."
+      "question": "Where do the words come from?",
+      "answer": "From a fixed word list of common, short English words built into the tool. It runs entirely in your browser, so no word request or passphrase ever reaches a server."
     },
     {
-      "question": "Can I actually remember six random words?",
-      "answer": "Usually yes: the words are short and common, so the phrase reads like a sentence fragment. Memory aids work better when the shape stays simple — try hyphens with Title Case. And if six is too many, the estimate beside the result tells you where the floor is."
+      "question": "Are easy words safe in a passphrase?",
+      "answer": "Yes, when they are random. A brute force attack has to try every word in the list at every position, so four random common words are far harder to guess than one obscure password-like string. Do not invent the phrase yourself; your choices are predictable."
     },
     {
-      "question": "Is it safe to reuse a passphrase?",
-      "answer": "No passphrase should be reused across important accounts, whatever its shape. A memorable one tempts reuse more, so keep it unique per account and let a password manager carry the ones you never type by hand."
+      "question": "How many words should I pick?",
+      "answer": "Five to six words gives strength comparable to a long random character password while staying typeable. The entropy readout updates as you change the count, so you can see the difference yourself."
     },
     {
-      "question": "Found a problem with a result?",
-      "answer": "Tell us on the contact page: whether it was the word list, the estimate or how a phrase rendered, with the settings you had chosen. Reports go straight to the maintainer."
+      "question": "Can I use a passphrase for my Wi-Fi network?",
+      "answer": "That is one of its best uses. It survives being read aloud, typed on any device and printed on a card in a drawer, all places where symbols cause mistakes."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "SoftwareApplication",
-        "name": "Password Generator Online",
-        "alternateName": "Passphrase Generator",
-        "url": "https://site.example/passphrase-generator/",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Any modern browser",
-        "isAccessibleForFree": true,
-        "description": "A passphrase generator that builds a memorable password from a public word list, entirely in the visitor's browser."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "When is a passphrase better than a random password?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "When you have to remember it or type it by hand. A passphrase suits a device lock screen, disk encryption or anything entered without a paste button."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Can I actually remember six random words?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Usually, yes. Turn the words into a short scene in your head; a story is far easier to hold than a symbol string."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is it safe to reuse a passphrase?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Use a passphrase for a single purpose and never for more than one account: if one site leaks it, everything it protects is at risk."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Found a problem with a result?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Send the word count and options you chose, the result you got and the result you expected, through the contact page."
-            }
-          }
-        ]
-      }
-    ]
+    "@type": "SoftwareApplication",
+    "name": "Passphrase Generator — Password Generator Online",
+    "applicationCategory": "SecurityApplication",
+    "operatingSystem": "Any modern browser",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
   }
 }

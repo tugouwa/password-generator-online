@@ -1,4 +1,11 @@
 {
-  "available": [],
+  "available": [
+    "/images/slots/how-it-works-inputs.png",
+    "/images/slots/how-it-works-random.png",
+    "/images/vision-manifest.json",
+    "/images/entities/len-8-est.svg",
+    "/images/entities/len-12-est.svg",
+    "/images/entities/len-16-est.svg"
+  ],
   "missing": []
 }

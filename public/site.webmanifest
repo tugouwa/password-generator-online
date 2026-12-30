@@ -1,7 +1,7 @@
 {
   "name": "Password Generator Online",
   "short_name": "Password Generator Onlin",
-  "description": "Free online password generator that creates strong random passwords, passphrases and PINs right in your browser. No sign-up, and nothing is ever sent anywhere.",
+  "description": "A free online password generator that creates strong random passwords and passphrases locally in your browser. No sign-up, nothing sent anywhere.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#eef2ef",

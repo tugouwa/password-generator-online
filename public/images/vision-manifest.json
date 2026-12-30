@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-30T08:42:16.195Z",
+  "assets": {
+    "/images/slots/how-it-works-inputs.png": {
+      "path": "/images/slots/how-it-works-inputs.png",
+      "width": 1880,
+      "height": 1250,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#d3655a",
+        "#ab4336",
+        "#9a3628",
+        "#f3867c",
+        "#e3756b"
+      ],
+      "contentDescription": "Eight white square tiles on a red background spelling the word PASSWORD, one letter per tile, arranged in a centered horizontal row.",
+      "subjectTags": [
+        "tiles",
+        "letters",
+        "password",
+        "typography",
+        "flat-lay"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-30T08:42:16.195Z",
+      "sourceEtag": "270e1535c859b4a3a5ba7d3ec1250e79"
+    },
+    "/images/slots/how-it-works-random.png": {
+      "path": "/images/slots/how-it-works-random.png",
+      "width": 1880,
+      "height": 1254,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#997859",
+        "#c8a477",
+        "#a98865",
+        "#b69777",
+        "#775946"
+      ],
+      "contentDescription": "Scrabble letter tiles scattered across a wooden surface, with a green tile rack spelling the word BINARY among loose lettered tiles.",
+      "subjectTags": [
+        "scrabble",
+        "tiles",
+        "letters",
+        "binary",
+        "wood",
+        "randomness"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 90,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-30T08:42:16.195Z",
+      "sourceEtag": "f5d3cce49695d73b1e8f92e8defd3b79"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-30T08:42:16.195Z"
+  }
+}

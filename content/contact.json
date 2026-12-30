@@ -1,58 +1,52 @@
 {
   "title": "Contact Password Generator Online",
-  "description": "Questions about a result, a feature or your privacy? Write through the message form on this page.",
+  "description": "Send a message about a result that looks wrong, a missing feature, or a privacy request. Every message reaches the site's owner through the form on this page.",
   "h1": "Contact Password Generator Online",
-  "heroText": "This page carries a message form that reaches the owner of the site directly. Say what you were doing and what you expected, and the message lands with the person who maintains the tool.",
-  "ctas": [],
+  "heroText": "Use the form below to reach the site's owner directly. Messages go to the site's own mailbox, and you will normally hear back within a few days.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What you can write about",
-      "body": "Three kinds of message come in most often, and each has what to include so it can be acted on.",
+      "title": "What to include in your message",
+      "body": "One line on what you were doing, and the details below for your kind of message, make it possible to act on it the same day:",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Send the settings you chose (length or word count and options) and the result you expected, so the problem can be reproduced."
+          "body": "Tell us the settings you chose, the password length or word count, and the strength result you expected. That is enough to reproduce it."
         },
         {
-          "title": "A missing feature",
-          "body": "Describe the job you were trying to finish. Requests are read and weighed against the tool's one-screen purpose."
+          "title": "A missing feature or an idea",
+          "body": "Describe what you tried to do and where the tool fell short. Requests for things like preset lengths or more word-list options are welcome."
         },
         {
-          "title": "A privacy question",
-          "body": "Ask what the page handles, or what happens to anything you entered. The privacy policy holds the short answer; the form is for what it does not cover."
+          "title": "A privacy or deletion request",
+          "body": "Say what you are asking about. Note that the tool runs in your browser and the site stores nothing about your generated passwords, so most questions resolve faster than you might expect."
+        },
+        {
+          "title": "A question about how the site works",
+          "body": "Ask anything about the method or the site itself. The [about page](/about/) may already hold the answer."
         }
       ]
     },
     {
-      "id": "expectations",
-      "title": "What to expect",
-      "body": "This is an independent site run by its owner, with no support desk. Messages sent through the form reach that owner, and replies come when the owner next works on the site."
-    },
-    {
-      "id": "limits",
+      "id": "what-we-cannot-help",
       "title": "What this site cannot help with",
-      "body": "The tool makes passwords; some things it will never be able to do.",
-      "items": [
-        {
-          "title": "Account recovery",
-          "body": "Locked out of an account? Use that service's own recovery process. This site has no connection to it."
-        },
-        {
-          "title": "Past results",
-          "body": "Generated passwords are never stored, so a result you did not copy cannot be looked up again."
-        },
-        {
-          "title": "Judging passwords you already use",
-          "body": "The tool produces new ones; it does not evaluate or score ones you have elsewhere."
-        }
-      ]
+      "body": "This site cannot recover a lost password, reset an account on another service, or advise on a specific account's security settings. If you have lost a password, use that service's own recovery process. It also cannot vouch for the security of a device or browser you use it on; the tool is only as private as the machine it runs on."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Contact Password Generator Online",
-    "url": "https://site.example/contact/"
+    "publisher": {
+      "@type": "Organization",
+      "name": "Password Generator Online"
+    }
   }
 }

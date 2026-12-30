@@ -6,17 +6,17 @@ export const capabilityContracts: CapabilityContract[] = [
   {
     "id": "contact-message",
     "title": "Send a message",
-    "summary": "The contact form's browser-side lane: it validates and confirms the visitor's message in place, and the platform's contact lane delivers it to the owner's inbox.",
+    "summary": "The contact page's working message form: an email address and a message, sent to the site owner with a visible confirmation.",
     "operation": "text-transform",
     "params": {
       "pipeline": [
-        "trim"
+        "strip-html"
       ],
       "sourceInput": "message"
     },
     "execution": "client",
     "privacy": "in-browser",
-    "privacyNote": "The message goes only to the site owner; it is never published or stored on the site.",
+    "privacyNote": "The message and reply address are stored so the owner can answer; nothing else is collected.",
     "inputs": [
       {
         "id": "email",
@@ -33,35 +33,36 @@ export const capabilityContracts: CapabilityContract[] = [
     ],
     "outputs": [
       {
-        "kind": "text",
-        "label": "Confirmation line shown under the form"
+        "kind": "value",
+        "label": "Confirmation that the message was sent"
       }
     ],
     "states": {
-      "idle": "The form waits with its fields and one Send button",
-      "working": "The Send button reads 'Sending…'",
-      "success": "An inline confirmation line appears",
-      "error": "An inline error line names the field to fix",
-      "empty": "The Send button is aria-disabled with a hint naming the missing fields"
+      "idle": "Form with both fields empty and the send button ready",
+      "working": "Send button shows it is sending",
+      "success": "Status line confirms the message was sent",
+      "error": "Status line says the message could not be sent and to try again",
+      "empty": "No result yet"
     },
     "validation": [
       {
         "id": "email-format",
-        "rule": "email matches a plain email pattern",
+        "rule": "email must contain @",
         "message": "Enter a valid email address"
       },
       {
-        "id": "message-not-empty",
-        "rule": "message is at least 10 characters",
-        "message": "Tell us a little more"
+        "id": "message-empty",
+        "rule": "message must not be empty",
+        "message": "Write a short message first"
       }
     ],
     "limits": {
       "maxInputBytes": 20000,
-      "notes": "Plain-text message only"
+      "notes": "Plain text only"
     },
     "telemetry": [
-      "contact-submit"
+      "contact-submit",
+      "contact-success"
     ]
   }
 ];

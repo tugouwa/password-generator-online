@@ -1,44 +1,48 @@
 {
-  "title": "Cookie Policy – Password Generator Online",
-  "description": "How Password Generator Online uses cookies and browser storage: no tracking, no advertising, and no password data ever leaves your device.",
+  "title": "Cookie Policy — Password Generator Online",
+  "description": "How Password Generator Online uses cookies: essential preferences only, no advertising or tracking cookies, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "",
+  "heroText": "This site keeps cookies to a minimum. The tools run locally in your browser and no account is required, so there is little that needs remembering between visits.",
   "ctas": [
     {
-      "label": "Generate a password now",
-      "href": "/",
+      "label": "Read the privacy policy",
+      "href": "/privacy/",
       "primary": true
     }
   ],
   "sections": [
     {
-      "id": "what-this-site-stores",
-      "title": "What this site stores",
-      "body": "Password Generator Online sets no advertising, analytics or tracking cookies. The site has no accounts, so there is no sign-in cookie, and no third party is given a place on the site to set one. When this policy changes, the date of the change will appear on this page."
+      "id": "what-we-set",
+      "title": "What we set",
+      "body": "We use only small essential cookies or local storage entries that remember preferences on your own device, such as your last chosen password length. They hold no personal profile and are never used to follow you across other sites."
     },
     {
-      "id": "local-data",
-      "title": "Data in your browser",
-      "body": "The tool does its work on your device: each strong password or passphrase is generated in the tab and copied to your clipboard with one tap. The browser may keep routine technical storage, such as the page cache, but the site does not use it to profile you. Because generation happens locally through the browser's web crypto interface, neither the characters of your password nor its password entropy estimate are transmitted anywhere."
+      "id": "what-we-do-not-set",
+      "title": "What we do not set",
+      "body": "We run no advertising on this site, so there are no ad-network or cross-site tracking cookies. We do not buy or sell data about visitors, and the password or passphrase fields never touch a server, so no cookie could carry them."
     },
     {
-      "id": "third-parties",
-      "title": "Third parties",
-      "body": "The site is hosted by its provider, which may process routine server logs as any web host does. The site does not embed advertising networks, social widgets or other third-party scripts that would set their own cookies. The privacy policy describes the site's wider data practices."
+      "id": "controlling-cookies",
+      "title": "Controlling cookies",
+      "body": "Every browser lets you clear or block cookies in its settings; blocking the entries above only resets your preferences to their defaults. Because the tools work without them, you can use this site fully with cookies refused."
     },
     {
       "id": "questions",
       "title": "Questions",
-      "body": "If anything about cookies or storage here is unclear, write through the message form on the contact page and the owner will answer. For more on how the site handles data, read the privacy policy."
+      "body": "If something on this page is unclear or you want an entry removed, write to us through the contact page form and tell us which page you were on and what you saw. Include the browser you use if the question is about how entries behave on your device."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Cookie Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Password Generator Online"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Cookie Policy",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Password Generator Online"
+        }
+      }
+    ]
   }
 }
