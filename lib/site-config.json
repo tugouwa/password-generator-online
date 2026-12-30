@@ -1529,6 +1529,7 @@
     }
   ],
   "footerNote": "Independent and free: passwords are generated in your browser and never sent or stored. Not affiliated with 1Password, NordPass or LastPass.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-19PPFDQTHR"
   },
