@@ -1106,7 +1106,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "the Copy password button"
+              "target": "Copy password"
             }
           ]
         }
@@ -1247,7 +1247,7 @@
           "actions": [
             {
               "do": "click",
-              "target": "the Copy passphrase button"
+              "target": "Copy passphrase"
             }
           ]
         }
