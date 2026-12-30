@@ -260,6 +260,14 @@ async function handleContactMessage(request, env) {
     return new Response(JSON.stringify({ ok: false, error: "storage_unavailable" }), { status: 503, headers: API_JSON_HEADERS });
   }
   try {
+    // Self-healing schema: a database the migration never ran against (a
+    // fresh preview or a re-created D1) would make the INSERT throw and the
+    // message be lost. Creating the table if it is missing costs one cheap
+    // statement on first use and keeps the form working anywhere it runs.
+    // Same shape migrations/0001_contact.sql fixes (owner-accounts.md).
+    await env.DB
+      .prepare("CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, created_at TEXT)")
+      .run();
     await env.DB
       .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
       .bind(randomId("msg_"), path, JSON.stringify({ email, message }), new Date().toISOString())

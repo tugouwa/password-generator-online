@@ -1348,7 +1348,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1529,5 +1528,9 @@
       ]
     }
   ],
-  "footerNote": "Independent and free: passwords are generated in your browser and never sent or stored. Not affiliated with 1Password, NordPass or LastPass."
+  "footerNote": "Independent and free: passwords are generated in your browser and never sent or stored. Not affiliated with 1Password, NordPass or LastPass.",
+  "analyticsTags": {
+    "ga4": "G-19PPFDQTHR"
+  },
+  "googleSiteVerification": "3QOpPrnMvpP9MR_fAyKUcLRMiTsEQDzIcUPQnLkblw0"
 }
