@@ -17,32 +17,28 @@ const primary = {
   skipToContent: "Skip to content",
   navAria: "Primary navigation",
 
-  // Password / PIN tool
+  // Password generator (the character tool on the home and 16-character pages)
   toolAria: "Password generator",
-  typeLabel: "Type",
-  typeAria: "Password type",
-  typePassword: "Password",
-  typePin: "PIN",
   lengthLabel: "Length",
   lengthAria: "Password length in characters",
-  symbolsLabel: "Symbols",
-  symbolsInclude: "Include",
-  symbolsExclude: "Exclude",
-  ambiguousLabel: "Look-alikes",
-  ambiguousAllow: "Allow",
-  ambiguousAvoid: "Avoid",
+  setsLabel: "Character sets",
+  setsAll: "Letters, digits and symbols",
+  setsLettersDigits: "Letters and digits",
+  setsLetters: "Letters only",
+  setsDigits: "Digits only (PIN)",
+  ambiguousLabel: "Ambiguous characters",
+  ambiguousAllow: "Allow i l 1 L O 0",
+  ambiguousAvoid: "Avoid ambiguous characters",
+  moreOptions: "More options",
   resultAriaPassword: "Generated password",
-  resultAriaPin: "Generated PIN",
   copyPassword: "Copy password",
-  copyPin: "Copy PIN",
-  copied: "Copied",
+  copied: "Copied!",
   copyAria: "Copy to clipboard",
   refreshPassword: "New password",
-  refreshPin: "New PIN",
   refreshAria: "Generate another one",
-  errorLength: "Choose a length between 4 and 100 characters.",
-  privacyLine:
-    "Made on this device with your browser's secure random source. Nothing is sent anywhere.",
+  errorLength: "Choose a length between 4 and 128 characters.",
+  verdictChars: "{chars} characters",
+  privacyLine: "Runs in your browser — nothing is sent anywhere.",
 
   // Passphrase tool
   passToolAria: "Passphrase generator",
@@ -50,24 +46,30 @@ const primary = {
   wordsAria: "Number of words",
   separatorLabel: "Separator",
   sepHyphen: "Hyphen",
-  sepPeriod: "Period",
   sepSpace: "Space",
-  capLabel: "Capitalisation",
-  capLower: "lowercase",
-  capTitle: "Title Case",
-  capUpper: "UPPERCASE",
-  digitLabel: "Digit at the end",
-  digitNone: "None",
-  digitAppend: "One digit",
+  sepPeriod: "Period",
+  sepNone: "None",
+  capLabel: "Capitals",
+  capNone: "all lowercase",
+  capCapitalized: "Capitalize Each Word",
+  digitLabel: "Add a digit",
+  digitNo: "No digit",
+  digitYes: "Append one digit",
   resultAriaPassphrase: "Generated passphrase",
   copyPassphrase: "Copy passphrase",
   refreshPassphrase: "New passphrase",
   downloadTxt: "Export .txt",
   passphraseLine:
     "Copy puts it on your clipboard, and Export saves the passphrase as a plain .txt file on this device.",
+  verdictWords: "{words} words",
   errorWords: "Choose between 3 and 10 words.",
-  strengthLabel: "Strength",
-  meterAriaTemplate: "Strength: {label}",
+
+  // Strength checker (the length guide's tool)
+  checkToolAria: "Password strength checker",
+  candidateLabel: "Type or paste a password to check",
+  candidateHint: "Its verdict appears here as you type.",
+  checkAction: "Check strength",
+  checkPrivacyLine: "Checked on this device — the password never leaves your browser.",
 
   // Shared verdict vocabulary
   verdictBits: "{bits} bits of entropy",
@@ -96,12 +98,18 @@ const primary = {
   errorMessage: "Your message needs at least 10 characters.",
   errorSend: "The message could not be sent. Check your connection and try again.",
 
-  // The site's own furniture: the contact form's region name and the closing bands
+  // The site's own furniture: the chrome's menu button, the contact form's
+  // region name and the closing bands
+  menuLabel: "Menu",
   contactFormAria: "Send a message to the site's owner",
   closingHomeTitle: "A strong password in one glance.",
   closingHomeLine:
     "Pick a length, get a strong password in your browser, copy it in one tap — nothing ever leaves your device.",
   closingPassTitle: "Words you can remember.",
+  closingHomeAction: "Copy a new password now",
+  closingLengthTitle: "Generate the right length now.",
+  closingLengthLine:
+    "Open the generator, set the length this guide recommends, and copy it in one tap — nothing ever leaves your device.",
   closingLegalTitle: "Use the generator",
   closingLegalAction: "Generate a password now",
 } satisfies Record<string, string>;

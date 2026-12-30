@@ -1,119 +1,80 @@
-// The home page: the generator slab is the whole first screen — the h1 above
-// it and nothing else — and the sections below answer how it works, what makes
-// a password strong, and the questions people ask, then hand back to the tool.
-// Words from content/home.json, in its own order; the site's own words from
-// lib/ui-strings.
-import { Cards, Closing, HeroTool, Points, Section, inline, type Point } from "@/components/Layout";
+// The home page: the generator slab is the whole first screen — one compact
+// title line above it and nothing else — and the split row below answers the
+// two questions that remain (why it is safe to trust, how to choose a length),
+// then the closing band hands back to the tool in its own verb. All words come
+// from content/home.json and lib/ui-strings.ts by key.
+import { Closing, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageContent, PageSection } from "@/lib/content";
-import { PasswordTool } from "./PasswordTool";
-
-function SectionBody({ section }: { section: PageSection }) {
-  if (section.steps?.length) {
-    const items: Point[] = section.steps
-      .filter((step) => step.title || step.body)
-      .map((step) => ({ title: step.title, text: step.body }));
-    return <Points items={items} />;
-  }
-  if (section.items?.length) {
-    return (
-      <Cards>
-        {section.items.map((item, index) => (
-          <article key={index} className="ss-card">
-            <h3>{item.title}</h3>
-            <p>{inline(item.body)}</p>
-          </article>
-        ))}
-      </Cards>
-    );
-  }
-  return null;
-}
-
-const UPDATED_MONTHS = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
-
-/** "2026-12-22" -> "22 December 2026" (time-zone independent). */
-function formatUpdated(iso: string): string {
-  const [y, m, d] = iso.split("-").map(Number);
-  return y && m && d ? `${d} ${UPDATED_MONTHS[m - 1]} ${y}` : iso;
-}
+import type { PageContent } from "@/lib/content";
+import { PasswordTool } from "./GeneratorTool";
 
 export default function HomePage({ content }: { content: PageContent }) {
   const t = uiStringsFor(siteConfig.language);
-  const closing = content.ctas[0];
-  const updated = ((content as { schema?: { "@graph"?: Array<{ dateModified?: string }> } }).schema?.["@graph"] ?? []).find(
-    (node) => node.dateModified,
-  )?.dateModified;
+  const [whyLocal, howToChoose] = content.sections;
+  const secondary = content.ctas.find((cta) => !cta.primary);
   return (
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <HeroTool title={content.h1} intro={inline(content.heroText)}>
-          <PasswordTool strings={t} />
-        </HeroTool>
-        {content.sections.map((section) => (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            lead={section.body}
-            aside={
-              section.id === "what-makes-strong" ? (
-                // The design plan's one section-media entry for this page
-                // (design-direction.md asset_plan): the site's tile motif
-                // beside the strength criteria.
-                <img
-                  src="/images/entropy-tiles.png"
-                  alt="Abstract arrangement of rounded evergreen tiles, one lit green"
-                  width={800}
-                  height={600}
-                  loading="lazy"
-                />
-              ) : undefined
-            }
-          >
-            <SectionBody section={section} />
-            {section.id === "faq" && content.faq?.length ? (
-              <div className="ss-faq">
-                {content.faq.map((item, index) => (
-                  <details key={index} className="ss-faq-item" open={index === 0}>
-                    <summary>{item.question}</summary>
-                    <div className="ss-faq-answer">{inline(item.answer)}</div>
-                  </details>
-                ))}
-              </div>
-            ) : null}
-          </Section>
-        ))}
-        {updated ? (
-          <div className="ss-container">
-            <p className="ss-updated">
-              Last updated <time dateTime={updated}>{formatUpdated(updated)}</time>.
-            </p>
+        {/* The first screen: the frozen h1 in its quiet role, the comp's display
+            line at the comp's treatment, then the slab tool and nothing else. */}
+        <section id="generator" aria-labelledby="home-title" className="ss-hero ss-lines">
+          <div className="ss-hero-head">
+            <h1 id="home-title">{content.h1}</h1>
+            <p className="ss-hero-display">{siteConfig.brandName}</p>
           </div>
+          <div className="ss-hero-tool">
+            <PasswordTool strings={t} />
+          </div>
+          {content.heroText ? (
+            <div className="ss-hero-intro">
+              <p>{inline(content.heroText)}</p>
+            </div>
+          ) : null}
+        </section>
+        {whyLocal && howToChoose ? (
+          <section className="ss-section ss-lines">
+            <div className="ss-container">
+              <div className="ss-split">
+                <div className="ss-split-prose" id="why-local">
+                  <h2>{whyLocal.title}</h2>
+                  {whyLocal.body ? <p>{inline(whyLocal.body)}</p> : null}
+                </div>
+                <div className="ss-split-steps" id="how-to-choose">
+                  <h2>{howToChoose.title}</h2>
+                  {howToChoose.items?.length ? (
+                    <div className="ss-steps">
+                      {howToChoose.items.map((item, index) => (
+                        <div key={item.title ?? index} className="ss-step">
+                          <div>
+                            <h3>{item.title}</h3>
+                            {item.body ? <p>{inline(item.body)}</p> : null}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+          </section>
         ) : null}
         <Closing
           title={t.closingHomeTitle}
           line={t.closingHomeLine}
           action={
-            <a className="ss-primary" href="#generator">
-              {closing?.label ?? t.closingLegalAction}
-            </a>
+            <>
+              <a className="ss-primary" href="#generator">
+                {t.closingHomeAction}
+              </a>
+              {secondary ? (
+                <a className="ss-secondary" href={secondary.href}>
+                  {secondary.label}
+                </a>
+              ) : null}
+            </>
           }
         />
       </main>

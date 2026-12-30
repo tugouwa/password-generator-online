@@ -27,11 +27,24 @@ function samePage(href: string, path: string): boolean {
   return norm(href) === norm(path || "/");
 }
 
+/** The nav links with their aria-current, shared by the desktop row and the phone drawer. */
+function NavLinks({ config, pathname }: { config: SiteConfig; pathname: string }) {
+  const nav = config.nav ?? [];
+  return (
+    <>
+      {nav.map((link) => (
+        <a key={link.href} href={link.href} aria-current={samePage(link.href, pathname) ? "page" : undefined}>
+          {link.label}
+        </a>
+      ))}
+    </>
+  );
+}
+
 /** The skip link and the brand + nav row. aria-current comes from usePathname(); `currentPath` is only a prerender fallback. */
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const t = uiStringsFor(config.language ?? "en");
   const pathname = usePathname() ?? currentPath ?? "";
-  const nav = config.nav ?? [];
   return (
     <>
       <a href="#main" className="skip-link">
@@ -48,12 +61,14 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
             <span className="site-brand-name">{config.brandName}</span>
           </a>
           <nav className="site-nav" aria-label={t.navAria}>
-            {nav.map((link) => (
-              <a key={link.href} href={link.href} aria-current={samePage(link.href, pathname) ? "page" : undefined}>
-                {link.label}
-              </a>
-            ))}
+            <NavLinks config={config} pathname={pathname} />
           </nav>
+          <details className="site-menu">
+            <summary className="site-menu-toggle">{t.menuLabel}</summary>
+            <nav className="site-menu-panel" aria-label={t.menuLabel}>
+              <NavLinks config={config} pathname={pathname} />
+            </nav>
+          </details>
         </div>
       </header>
     </>

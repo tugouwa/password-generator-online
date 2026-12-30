@@ -1,1 +1,90 @@
-{}
+{
+  "/images/entropy-tiles.png": {
+    "width": 800,
+    "height": 600,
+    "variants": [
+      {
+        "src": "/images/derived/entropy-tiles.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/entropy-tiles.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/slots/how-it-works-inputs.png": {
+    "width": 1880,
+    "height": 1250,
+    "variants": [
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-inputs.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/slots/how-it-works-random.png": {
+    "width": 1880,
+    "height": 1254,
+    "variants": [
+      {
+        "src": "/images/derived/slots/how-it-works-random.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-random.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-random.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-random.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-random.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/slots/how-it-works-random.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  }
+}

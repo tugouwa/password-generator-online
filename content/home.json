@@ -24,7 +24,7 @@
     {
       "id": "how-to-choose",
       "title": "How long should your password be",
-      "body": "Length beats cleverness. Each extra character multiplies the number of guesses a brute force attack needs, and an offline attack can test billions of guesses per second. The figures below assume a 72-character mix of letters, digits and symbols; crack times are estimates for an offline attacker, not a promise.",
+      "body": "Length beats cleverness. Each extra character multiplies the number of guesses a brute force attack needs, and an offline attack can test billions of guesses per second. The figures below assume the tool's full mix, about 94 characters including symbols; crack times are estimates for an offline attacker, not a promise.",
       "items": [
         {
           "title": "Use at least 12 characters",
@@ -50,8 +50,8 @@
           {
             "cells": [
               "8 characters",
-              "49 bits",
-              "under a day"
+              "52 bits",
+              "a few days"
             ],
             "status": "working",
             "recordKey": "len-8-est",
@@ -60,8 +60,8 @@
           {
             "cells": [
               "12 characters",
-              "74 bits",
-              "tens of thousands of years"
+              "79 bits",
+              "about 750,000 years"
             ],
             "status": "working",
             "recordKey": "len-12-est",
@@ -70,8 +70,8 @@
           {
             "cells": [
               "16 characters",
-              "99 bits",
-              "trillions of years"
+              "105 bits",
+              "tens of trillions of years"
             ],
             "status": "working",
             "recordKey": "len-16-est",

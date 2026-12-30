@@ -1,156 +1,153 @@
-// The site's own randomness: everything the two tools compute, in pure
-// functions a browser, a worker or a measurement script can run alike.
-// Security source: crypto.getRandomValues with rejection sampling, so every
-// character of every result is uniform over its alphabet (modulo bias would
-// shrink entropy for free).
+// The site's randomness and strength math, in one place and entirely local:
+// every value a visitor sees is derived here from crypto.getRandomValues or
+// from plain arithmetic over the alphabet the tool is using. No network, no
+// storage — the functions are pure, so a page can render them on the server
+// and the browser re-runs the same numbers on the visitor's device.
 
-export type PasswordType = "password" | "pin";
-export type SymbolsMode = "include" | "exclude";
-export type AmbiguousMode = "allow" | "avoid";
-
-export const PASSWORD_LIMITS = { min: 4, max: 100 } as const;
+/** Length limits the character tool accepts (matches the slider's range). */
+export const PASSWORD_LIMITS = { min: 4, max: 128 } as const;
+/** Word-count limits the passphrase tool accepts. */
+export const PASSPHRASE_LIMITS = { min: 3, max: 10 } as const;
 
 const LOWER = "abcdefghijklmnopqrstuvwxyz";
 const UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const DIGITS = "0123456789";
-// A compact, widely accepted symbol set: nothing that breaks most sign-up
-// forms, no quote or backslash that escapes into HTML or SQL contexts.
-const SYMBOLS = "!@#$%^&*()-_=+[]{};:,.?/";
-const AMBIGUOUS = new Set([..."il1LO0"]);
+// Printable ASCII punctuation — 32 characters, which with 52 letters and 10
+// digits makes the 94-character pool the site's pages quote ("about 94
+// characters including special characters", roughly 6.6 bits per character).
+const SYMBOLS = "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~";
+// Look-alike pairs the avoid-ambiguous setting drops from every pool.
+const AMBIGUOUS = "il1LO0";
 
-export function alphabetFor(type: PasswordType, symbols: SymbolsMode, ambiguous: AmbiguousMode): string {
-  if (type === "pin") return DIGITS;
-  let chars = LOWER + UPPER + DIGITS;
-  if (symbols === "include") chars += SYMBOLS;
-  if (ambiguous === "avoid") chars = [...chars].filter((c) => !AMBIGUOUS.has(c)).join("");
-  return chars;
+export type CharacterSets = "all" | "letters_digits" | "letters" | "digits";
+export type AmbiguousMode = "allow" | "avoid";
+export type SeparatorKind = "hyphen" | "space" | "period" | "none";
+export type CapMode = "none" | "capitalized";
+export type DigitMode = "no" | "yes";
+export type StrengthBand = "veryWeak" | "weak" | "fair" | "strong" | "veryStrong";
+export type CrackBucket = "instant" | "seconds" | "minutes" | "hours" | "days" | "years" | "centuries";
+
+/** The characters a setting draws from, with look-alikes removed when asked. */
+export function alphabetFor(sets: CharacterSets, ambiguous: AmbiguousMode): string {
+  const base =
+    sets === "digits"
+      ? DIGITS
+      : sets === "letters"
+        ? LOWER + UPPER
+        : sets === "letters_digits"
+          ? LOWER + UPPER + DIGITS
+          : LOWER + UPPER + DIGITS + SYMBOLS;
+  if (ambiguous === "avoid") {
+    return [...base].filter((ch) => !AMBIGUOUS.includes(ch)).join("");
+  }
+  return base;
 }
 
-/** Uniform character from `alphabet` using rejection sampling. */
-function pickChar(alphabet: string): string {
-  const len = alphabet.length;
-  const max = 256 - (256 % len);
-  const buf = new Uint8Array(1);
-  const cryptoObj = globalThis.crypto;
-  if (!cryptoObj?.getRandomValues) {
-    throw new Error("no_crypto_random");
-  }
-  for (;;) {
-    cryptoObj.getRandomValues(buf);
-    if (buf[0] < max) return alphabet[buf[0] % len];
-  }
+/** One unbiased integer in [0, max): rejection sampling over random bytes. */
+function randomInt(max: number): number {
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0x100000000 / max) * max;
+  let draw = 0;
+  do {
+    crypto.getRandomValues(buf);
+    draw = buf[0];
+  } while (draw >= limit);
+  return draw % max;
 }
 
-export function generateString(alphabet: string, length: number): string {
+function pick(alphabet: string, length: number): string {
   let out = "";
-  for (let i = 0; i < length; i++) out += pickChar(alphabet);
+  for (let i = 0; i < length; i += 1) {
+    out += alphabet[randomInt(alphabet.length)];
+  }
   return out;
 }
 
-/** Bits of entropy for one draw over an alphabet. */
-export function bitsPerChar(alphabet: string): number {
-  return Math.log2(alphabet.length);
-}
-
-/** Average offline guesses (half the keyspace) at 10 billion guesses/second. */
-export function crackSeconds(bits: number): number {
-  return Math.pow(2, bits - 1) / 1e10;
-}
-
-/** Which verdict bucket a crack time falls into. */
-export type CrackBucket = "instant" | "seconds" | "minutes" | "hours" | "days" | "years" | "centuries";
-export function crackBucket(seconds: number): CrackBucket {
-  const year = 60 * 60 * 24 * 365;
-  if (seconds < 1) return "instant";
-  if (seconds < 60) return "seconds";
-  if (seconds < 3600) return "minutes";
-  if (seconds < 60 * 60 * 24) return "hours";
-  if (seconds < year) return "days";
-  if (seconds < year * 100) return "years";
-  return "centuries";
-}
-
-/** Strength band by entropy bits. */
-export type StrengthBand = "veryWeak" | "weak" | "fair" | "strong" | "veryStrong";
-export function strengthBand(bits: number): StrengthBand {
-  if (bits < 28) return "veryWeak";
-  if (bits < 36) return "weak";
-  if (bits < 60) return "fair";
-  if (bits < 90) return "strong";
-  return "veryStrong";
-}
-
-export interface PasswordResult {
+export interface GeneratedPassword {
   value: string;
   bits: number;
-  type: PasswordType;
 }
 
-export function generatePassword(
-  type: PasswordType,
-  length: number,
-  symbols: SymbolsMode,
-  ambiguous: AmbiguousMode,
-): PasswordResult {
-  const alphabet = alphabetFor(type, symbols, ambiguous);
-  const value = generateString(alphabet, length);
-  const bits = length * bitsPerChar(alphabet);
-  return { value, bits, type };
+/** A random password: entropy = length x log2(pool). */
+export function generatePassword(sets: CharacterSets, length: number, ambiguous: AmbiguousMode): GeneratedPassword {
+  const alphabet = alphabetFor(sets, ambiguous);
+  return { value: pick(alphabet, length), bits: length * Math.log2(alphabet.length) };
 }
 
-// ── Passphrase ──────────────────────────────────────────────────────────────
+const SEPARATOR_CHARS: Record<SeparatorKind, string> = { hyphen: "-", space: " ", period: ".", none: "" };
 
-export type Separator = "-" | "." | " ";
-export type CapMode = "lower" | "title" | "upper";
-export type DigitMode = "none" | "append";
-
-export const PASSPHRASE_LIMITS = { min: 3, max: 10 } as const;
-
-/** EFF large wordlist: 7776 words, 12.925 bits each, written for dice. */
-export function wordlistBits(): number {
-  return Math.log2(7776);
+function capitalWord(word: string): string {
+  return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-function pickIndex(count: number): number {
-  // Rejection sampling over a full 32-bit draw. A byte-sized draw cannot serve
-  // the 7,776-word EFF list: 256 % 7776 = 256, so a byte loop has no acceptable
-  // value and never returns (the passphrase page froze at hydration on it).
-  // 2^32 % count rejects fewer than count draws — a bias far below audible.
-  const buf = new Uint32Array(1);
-  const limit = Math.floor(0x100000000 / count) * count;
-  for (;;) {
-    globalThis.crypto.getRandomValues(buf);
-    if (buf[0] < limit) return buf[0] % count;
-  }
-}
-
-function capWord(word: string, mode: CapMode): string {
-  if (mode === "title") return word.charAt(0).toUpperCase() + word.slice(1);
-  if (mode === "upper") return word.toUpperCase();
-  return word;
-}
-
-export interface PassphraseResult {
+export interface GeneratedPassphrase {
   value: string;
-  words: string[];
   bits: number;
 }
 
+/** A random passphrase from the EFF large list (7,776 words ≈ 12.9 bits per
+ * word); the appended digit adds log2(10) when asked for. */
 export function generatePassphrase(
   words: readonly string[],
   count: number,
-  separator: Separator,
+  separator: SeparatorKind,
   cap: CapMode,
   digit: DigitMode,
-): PassphraseResult {
-  const picked: string[] = [];
-  for (let i = 0; i < count; i++) picked.push(words[pickIndex(words.length)]);
-  const cased = picked.map((w) => capWord(w, cap));
-  let value = cased.join(separator);
-  let bits = count * Math.log2(words.length);
-  if (digit === "append") {
-    value += String(pickIndex(10));
-    bits += Math.log2(10);
+): GeneratedPassphrase {
+  const chosen: string[] = [];
+  for (let i = 0; i < count; i += 1) {
+    const word = words[randomInt(words.length)];
+    chosen.push(cap === "capitalized" ? capitalWord(word) : word);
   }
-  return { value, words: cased, bits };
+  if (digit === "yes") {
+    chosen.push(String(randomInt(10)));
+  }
+  const value = chosen.join(SEPARATOR_CHARS[separator]);
+  const bits = count * Math.log2(words.length) + (digit === "yes" ? Math.log2(10) : 0);
+  return { value, bits };
+}
+
+export function strengthBand(bits: number): StrengthBand {
+  if (bits >= 90) return "veryStrong";
+  if (bits >= 60) return "strong";
+  if (bits >= 36) return "fair";
+  if (bits >= 28) return "weak";
+  return "veryWeak";
+}
+
+/** Estimated seconds for an offline attack at about 10 billion guesses per
+ * second — the same assumption the site's crack-time tables state. */
+export function crackSeconds(bits: number): number {
+  return Math.pow(2, Math.max(bits, 0) - 1) / 1e10;
+}
+
+export function crackBucket(seconds: number): CrackBucket {
+  if (seconds < 1) return "instant";
+  if (seconds < 60) return "seconds";
+  if (seconds < 3600) return "minutes";
+  if (seconds < 86400) return "hours";
+  if (seconds < 86400 * 365) return "days";
+  if (seconds < 86400 * 365 * 100) return "years";
+  return "centuries";
+}
+
+export interface StrengthResult {
+  bits: number;
+  band: StrengthBand;
+}
+
+/** Entropy for a typed password: the pool its character classes draw from,
+ * with repeated characters penalised — only unique characters count. */
+export function estimateStrength(candidate: string): StrengthResult {
+  const text = typeof candidate === "string" ? candidate : "";
+  if (!text.trim()) return { bits: 0, band: "veryWeak" };
+  let pool = 0;
+  if (/[a-z]/.test(text)) pool += 26;
+  if (/[A-Z]/.test(text)) pool += 26;
+  if (/[0-9]/.test(text)) pool += 10;
+  if (/[^a-zA-Z0-9]/.test(text)) pool += SYMBOLS.length;
+  if (pool === 0) pool = 26;
+  const unique = new Set(text.split("")).size;
+  const bits = Math.max(unique, 1) * Math.log2(pool);
+  return { bits, band: strengthBand(bits) };
 }

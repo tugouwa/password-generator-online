@@ -1,32 +1,26 @@
 "use client";
+// The generator instrument shared by the home and 16-character pages, plus
+// the helpers every tool on this site composes from: one field row, the
+// result's actions row, the verdict line and the clipboard/download plumbing.
+// All the math is local — lib/generator.ts over crypto.getRandomValues — and
+// every label, state and error is a key from lib/ui-strings.ts passed in as
+// props, so the pages never hold tool words of their own.
 
-// The generator instrument, shared by the two tool pages. The home slab runs
-// the password / PIN spec (password-pin-generator); the passphrase page's slab
-// runs the passphrase spec (passphrase-generator). Everything is computed in
-// the browser from lib/generator's pure functions over crypto.getRandomValues;
-// nothing a visitor types or receives is ever sent anywhere. Words come from
-// lib/ui-strings via the page; no literals here.
-
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 import {
   PASSWORD_LIMITS,
-  PASSPHRASE_LIMITS,
   crackBucket,
   crackSeconds,
-  generatePassphrase,
   generatePassword,
   strengthBand,
   type AmbiguousMode,
-  type CapMode,
-  type DigitMode,
-  type PasswordType,
-  type Separator,
-  type SymbolsMode,
+  type CharacterSets,
+  type CrackBucket,
+  type StrengthBand,
 } from "@/lib/generator";
-import { EFF_WORDS } from "@/lib/wordlist";
 
-const CRACK_KEYS = {
+const CRACK_KEYS: Record<CrackBucket, keyof UiStrings> = {
   instant: "crackInstant",
   seconds: "crackSeconds",
   minutes: "crackMinutes",
@@ -34,94 +28,87 @@ const CRACK_KEYS = {
   days: "crackDays",
   years: "crackYears",
   centuries: "crackCenturies",
-} as const;
+};
 
-const STRENGTH_KEYS = {
+const STRENGTH_KEYS: Record<StrengthBand, keyof UiStrings> = {
   veryWeak: "strengthVeryWeak",
   weak: "strengthWeak",
   fair: "strengthFair",
   strong: "strengthStrong",
   veryStrong: "strengthVeryStrong",
-} as const;
+};
 
-type Outcome =
-  | { kind: "ok"; value: string; bits: number }
-  | { kind: "hint"; message: string };
+export type Outcome =
+  | { ok: true; value: string; bits: number }
+  | { ok: false; error: "length" | "words" };
 
-/** The result's characters, each wrapped so digits, symbols and separators read apart. */
-function Coloured({ value, mode, separator }: { value: string; mode: "password" | "passphrase"; separator?: string }) {
-  return (
-    <>
-      {[...value].map((char, index) => {
-        const cls =
-          mode === "passphrase"
-            ? char === separator
-              ? "c-sep"
-              : /[0-9]/.test(char)
-                ? "c-digit"
-                : ""
-            : /[0-9]/.test(char)
-              ? "c-digit"
-              : /[a-zA-Z]/.test(char)
-                ? ""
-                : "c-symbol";
-        // A passphrase breaks only after a separator (see the CSS override);
-        // a password may break anywhere, so the extra opportunity is harmless.
-        return (
-          <span key={index} className={cls || undefined}>
-            {char}
-            {mode === "passphrase" && char === separator ? <wbr /> : null}
-          </span>
-        );
-      })}
-    </>
-  );
+/** Clipboard write with a textarea fallback for browsers that refuse the async
+ * API; resolves false when neither path worked so the button never claims a
+ * copy that did not happen. */
+async function writeClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    /* fall through to the textarea path */
+  }
+  try {
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(area);
+    return ok;
+  } catch {
+    return false;
+  }
 }
 
-/** The entropy figure, the crack-time estimate and the strength band, with a small meter. */
-function Verdict({ t, bits }: { t: UiStrings; bits: number }) {
-  const band = strengthBand(bits);
-  const crack = crackBucket(crackSeconds(bits));
-  const filled = band === "veryWeak" ? 1 : band === "weak" ? 2 : band === "fair" ? 3 : band === "strong" ? 4 : 5;
-  return (
-    <p className="verdict">
-      <strong>{formatMessage(t.verdictBits, { bits: String(Math.round(bits)) })}</strong>
-      <span>{t[CRACK_KEYS[crack]]}</span>
-      <span>{t[STRENGTH_KEYS[band]]}</span>
-      <span className="ss-meter" aria-hidden="true">
-        {Array.from({ length: 5 }, (_, index) => (
-          <i key={index} className={index < filled ? "on" : undefined} />
-        ))}
-      </span>
-    </p>
+export function useCopy(value: string) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | null>(null);
+  const copy = useCallback(() => {
+    if (!value) return;
+    void writeClipboard(value).then((ok) => {
+      if (!ok) return;
+      setCopied(true);
+      if (timer.current) window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 1800);
+    });
+  }, [value]);
+  useEffect(
+    () => () => {
+      if (timer.current) window.clearTimeout(timer.current);
+    },
+    [],
   );
+  return { copied, copy };
 }
 
-async function writeClipboard(value: string) {
-  try {
-    await navigator.clipboard.writeText(value);
-    return;
-  } catch {
-    // Clipboard API refused (an embedded or legacy context): fall back to a
-    // momentary selection copy. Nothing is invented if even that fails.
-  }
-  const area = document.createElement("textarea");
-  area.value = value;
-  area.setAttribute("readonly", "");
-  area.style.position = "fixed";
-  area.style.opacity = "0";
-  document.body.appendChild(area);
-  area.select();
-  try {
-    document.execCommand("copy");
-  } catch {
-    /* nothing more to try */
-  }
-  document.body.removeChild(area);
+/** Saves the current result as a plain .txt file at press time: the resting
+ * link never carries a data: address, the press builds a fresh object URL,
+ * fires the download and revokes it again a moment later. */
+export function downloadTxt(value: string, filename: string, event: MouseEvent<HTMLAnchorElement>): void {
+  event.preventDefault();
+  if (!value) return;
+  const url = URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" }));
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /** One shared row of label + control, on the kit's field grid. */
-function ToolField({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
+export function ToolField({ id, label, children }: { id: string; label: string; children: ReactNode }) {
   return (
     <div className="ss-field">
       <label className="ss-field-label" htmlFor={id}>
@@ -132,47 +119,35 @@ function ToolField({ id, label, children }: { id: string; label: string; childre
   );
 }
 
-/** The tool's start control: it sits under the inputs, before the result, so
- * the loop reads inputs → start → result at every width, and the phone order
- * matches the order of use. It is the tool's one accent-filled primary
- * (P19: the primary button is the action that starts the job), marked
- * data-tool-primary and data-jtbd-action so any primary/start locator finds it
- * before the result, at every width. */
-function ToolStart({ label, onStart }: { label: string; onStart: () => void }) {
-  return (
-    <div className="ss-action">
-      <button type="button" className="ss-primary" data-tool-primary="start" data-jtbd-action="start" onClick={onStart}>
-        {label}
-      </button>
-    </div>
-  );
-}
-
-/** The result's own row: Copy and Download stay visible beside the result
- * (P6) as the kit's quiet ss-secondary action — Copy carries its own name for
- * its own action (it copies; it never draws), so the tool shows exactly one
- * start-styled control. Copy says it is not ready yet with aria-disabled
- * while there is nothing to copy. */
-function ToolActions({
+/** The result's own actions row: Copy is the accent-filled primary (the one
+ * action that finishes the job once a password exists), New and Export sit
+ * beside it as quiet text actions. Copy names its own action and its copied
+ * state; a press before there is anything to copy answers with aria-disabled. */
+export function ToolActions({
   t,
-  copied,
   ready,
-  onCopy,
+  copied,
   copyLabel,
+  refreshLabel,
+  onCopy,
+  onRefresh,
   download,
 }: {
   t: UiStrings;
-  copied: boolean;
   ready: boolean;
-  onCopy: () => void;
+  copied: boolean;
   copyLabel: string;
-  download?: { href: string | null; filename: string; onAttach: () => void };
-}) {
+  refreshLabel: string;
+  onCopy: () => void;
+  onRefresh: () => void;
+  download?: { filename: string; onAttach: (event: MouseEvent<HTMLAnchorElement>) => void };
+}): ReactNode {
   return (
     <div className="capability-actions ss-result-actions">
       <button
         type="button"
-        className="ss-secondary"
+        className="ss-primary"
+        data-tool-primary="copy"
         data-jtbd-action="copy"
         data-copied={copied ? "true" : undefined}
         aria-disabled={!ready || undefined}
@@ -180,8 +155,17 @@ function ToolActions({
       >
         {copied ? t.copied : copyLabel}
       </button>
+      <button type="button" className="ss-refresh" data-jtbd-action="regenerate" onClick={onRefresh}>
+        {refreshLabel}
+      </button>
       {download ? (
-        <a className="ss-refresh" href={download.href ?? "#"} download={download.filename} data-shipsite-export="txt" onClick={download.onAttach}>
+        <a
+          className="ss-refresh"
+          href="#"
+          download={download.filename}
+          data-shipsite-export="txt"
+          onClick={download.onAttach}
+        >
           {t.downloadTxt}
         </a>
       ) : null}
@@ -189,278 +173,214 @@ function ToolActions({
   );
 }
 
-/** An object URL for the current result, so the Export action can save it as a
- * plain .txt file. The URL is attached only at press time and dropped again a
- * moment later, so the resting link never carries a data: address. */
-function useTxtDownload(value: string) {
-  const [href, setHref] = useState<string | null>(null);
-  const timer = useRef<number | null>(null);
-  const attach = useCallback(() => {
-    if (!value) return;
-    const url = URL.createObjectURL(new Blob([value], { type: "text/plain;charset=utf-8" }));
-    setHref(url);
-    if (timer.current) window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      URL.revokeObjectURL(url);
-      setHref(null);
-    }, 4000);
-  }, [value]);
-  useEffect(
-    () => () => {
-      if (timer.current) window.clearTimeout(timer.current);
-    },
-    [],
+/** The literal result, with its character classes colour-coded: digits take
+ * the mint tint, symbols the warm one, passphrase separators the soft one. */
+export function Coloured({ value, mode }: { value: string; mode: "password" | "passphrase" }): ReactNode {
+  if (!value) return null;
+  if (mode === "passphrase") {
+    return value
+      .split(/([ .\-])/)
+      .map((part, index) => {
+        if (!part) return null;
+        if (/^[ .\-]$/.test(part)) {
+          return (
+            <span key={index} className="c-sep">
+              {part}
+            </span>
+          );
+        }
+        return (
+          <span key={index} className={/^[0-9]$/.test(part) ? "c-digit" : undefined}>
+            {part}
+          </span>
+        );
+      });
+  }
+  return [...value].map((ch, index) => {
+    if (/[0-9]/.test(ch)) {
+      return (
+        <span key={index} className="c-digit">
+          {ch}
+        </span>
+      );
+    }
+    if (/[a-zA-Z]/.test(ch)) {
+      return <span key={index}>{ch}</span>;
+    }
+    return (
+      <span key={index} className="c-symbol">
+        {ch}
+      </span>
+    );
+  });
+}
+
+/** The verdict line: entropy in bits, the crack time in plain words, the
+ * strength band — and the character or word count it was computed from. */
+export function Verdict({
+  t,
+  bits,
+  extra,
+  meter = false,
+}: {
+  t: UiStrings;
+  bits: number;
+  extra?: ReactNode;
+  meter?: boolean;
+}): ReactNode {
+  const band = strengthBand(bits);
+  const crack = CRACK_KEYS[crackBucket(crackSeconds(bits))];
+  return (
+    <p className="verdict">
+      <span>
+        <strong>{formatMessage(t.verdictBits, { bits: Math.round(bits) })}</strong>
+      </span>
+      {extra}
+      <span>{t[crack]}</span>
+      <span>{t[STRENGTH_KEYS[band]]}</span>
+      {meter ? <StrengthMeter band={band} /> : null}
+    </p>
   );
-  return { href, attach };
 }
 
-function useCopy(value: string) {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef<number | null>(null);
-  const copy = useCallback(() => {
-    if (!value) return;
-    void writeClipboard(value).then(() => {
-      setCopied(true);
-      if (timer.current) window.clearTimeout(timer.current);
-      timer.current = window.setTimeout(() => setCopied(false), 1800);
-    });
-  }, [value]);
-  useEffect(() => () => {
-    if (timer.current) window.clearTimeout(timer.current);
-  }, []);
-  return { copied, copy };
+/** Five segments fill with the band; the band's own word sits beside it, so
+ * the meter is decoration and stays out of the accessibility tree. */
+export function StrengthMeter({ band }: { band: StrengthBand }): ReactNode {
+  const order: StrengthBand[] = ["veryWeak", "weak", "fair", "strong", "veryStrong"];
+  const filled = order.indexOf(band) + 1;
+  return (
+    <span className="ss-meter" aria-hidden="true">
+      {order.map((step, index) => (
+        <i key={step} className={index < filled ? "on" : undefined} />
+      ))}
+    </span>
+  );
 }
 
-// ── Home slab: password / PIN ───────────────────────────────────────────────
+// ── Character password generator (home + 16-character page) ─────────────────
 
-export function PasswordTool({ strings: t }: { strings: UiStrings }) {
-  const [type, setType] = useState<PasswordType>("password");
+export function PasswordTool({ strings: t, id = "generator" }: { strings: UiStrings; id?: string }): ReactNode {
   const [lengthText, setLengthText] = useState("16");
-  const [symbols, setSymbols] = useState<SymbolsMode>("include");
+  const [sets, setSets] = useState<CharacterSets>("all");
   const [ambiguous, setAmbiguous] = useState<AmbiguousMode>("allow");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
-  const regenerate = useCallback(() => {
-    const n = Number(lengthText);
-    if (!Number.isInteger(n) || n < PASSWORD_LIMITS.min || n > PASSWORD_LIMITS.max) {
-      setOutcome({ kind: "hint", message: t.errorLength });
-      return;
-    }
-    const result = generatePassword(type, n, symbols, ambiguous);
-    setOutcome({ kind: "ok", value: result.value, bits: result.bits });
-  }, [type, lengthText, symbols, ambiguous, t]);
-
-  useEffect(() => {
-    regenerate();
-  }, [regenerate]);
-
-  const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const { href: downloadHref, attach: attachDownload } = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
-  const state = outcome ? "result" : "idle";
-
-  return (
-    <section
-      id="generator"
-      className="ss-tool site-tool"
-      aria-label={t.toolAria}
-      data-capability="password-pin-generator"
-      data-operation="tool-spec"
-      data-state={state}
-    >
-      <div className="ss-tool-body" data-split="">
-        <div className="ss-tool-part ss-tool-controls">
-          <div className="ss-field--pair">
-            <ToolField id="pw-type" label={t.typeLabel}>
-              <select
-                id="pw-type"
-                data-tool-input="type"
-                value={type}
-                onChange={(event) => setType(event.target.value as PasswordType)}
-              >
-                <option value="password">{t.typePassword}</option>
-                <option value="pin">{t.typePin}</option>
-              </select>
-            </ToolField>
-            <ToolField id="pw-length" label={t.lengthLabel}>
-              <input
-                id="pw-length"
-                data-tool-input="length"
-                type="number"
-                inputMode="numeric"
-                min={PASSWORD_LIMITS.min}
-                max={PASSWORD_LIMITS.max}
-                step={1}
-                value={lengthText}
-                onChange={(event) => setLengthText(event.target.value)}
-              />
-            </ToolField>
-          </div>
-          <div className="ss-field--pair">
-            <ToolField id="pw-symbols" label={t.symbolsLabel}>
-              <select
-                id="pw-symbols"
-                data-tool-input="symbols"
-                value={symbols}
-                onChange={(event) => setSymbols(event.target.value as SymbolsMode)}
-              >
-                <option value="include">{t.symbolsInclude}</option>
-                <option value="exclude">{t.symbolsExclude}</option>
-              </select>
-            </ToolField>
-            <ToolField id="pw-ambiguous" label={t.ambiguousLabel}>
-              <select
-                id="pw-ambiguous"
-                data-tool-input="ambiguous"
-                value={ambiguous}
-                onChange={(event) => setAmbiguous(event.target.value as AmbiguousMode)}
-              >
-                <option value="allow">{t.ambiguousAllow}</option>
-                <option value="avoid">{t.ambiguousAvoid}</option>
-              </select>
-            </ToolField>
-          </div>
-          <ToolStart label={type === "pin" ? t.refreshPin : t.refreshPassword} onStart={regenerate} />
-        </div>
-        <div className="ss-tool-part ss-tool-result">
-          <p className="ss-result">
-            <code data-tool-output>
-              {outcome?.kind === "ok" ? (
-                <Coloured value={outcome.value} mode="password" />
-              ) : outcome ? (
-                <span className="ss-hint">{outcome.message}</span>
-              ) : null}
-            </code>
-          </p>
-          {outcome?.kind === "ok" ? <Verdict t={t} bits={outcome.bits} /> : null}
-          <ToolActions
-            t={t}
-            copied={copied}
-            ready={outcome?.kind === "ok"}
-            onCopy={copy}
-            copyLabel={type === "pin" ? t.copyPin : t.copyPassword}
-            download={downloadHref ? { href: downloadHref, filename: "password.txt", onAttach: attachDownload } : undefined}
-          />
-        </div>
-      </div>
-      <p className="ss-privacy-line">{t.privacyLine}</p>
-    </section>
+  const build = useCallback(
+    (lengthText: string, sets: CharacterSets, ambiguous: AmbiguousMode): Outcome => {
+      const length = Number(lengthText);
+      if (!Number.isInteger(length) || length < PASSWORD_LIMITS.min || length > PASSWORD_LIMITS.max) {
+        return { ok: false, error: "length" };
+      }
+      const generated = generatePassword(sets, length, ambiguous);
+      return { ok: true, value: generated.value, bits: generated.bits };
+    },
+    [],
   );
-}
 
-// ── Passphrase slab ─────────────────────────────────────────────────────────
-
-export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiStrings; id?: string }) {
-  const [wordsText, setWordsText] = useState("4");
-  const [separator, setSeparator] = useState<Separator>("-");
-  const [cap, setCap] = useState<CapMode>("title");
-  const [digit, setDigit] = useState<DigitMode>("append");
-  const [outcome, setOutcome] = useState<Outcome | null>(null);
+  // The tool generates on arrival and again whenever a setting moves: the
+  // slab always shows a working example of exactly what the settings make.
+  useEffect(() => {
+    setOutcome(build(lengthText, sets, ambiguous));
+  }, [build, lengthText, sets, ambiguous]);
 
   const regenerate = useCallback(() => {
-    const n = Number(wordsText);
-    if (!Number.isInteger(n) || n < PASSPHRASE_LIMITS.min || n > PASSPHRASE_LIMITS.max) {
-      setOutcome({ kind: "hint", message: t.errorWords });
-      return;
-    }
-    const result = generatePassphrase(EFF_WORDS, n, separator, cap, digit);
-    setOutcome({ kind: "ok", value: result.value, bits: result.bits });
-  }, [wordsText, separator, cap, digit, t]);
+    setOutcome(build(lengthText, sets, ambiguous));
+  }, [build, lengthText, sets, ambiguous]);
 
-  useEffect(() => {
-    regenerate();
-  }, [regenerate]);
-
-  const { copied, copy } = useCopy(outcome?.kind === "ok" ? outcome.value : "");
-  const { href: downloadHref, attach: attachDownload } = useTxtDownload(outcome?.kind === "ok" ? outcome.value : "");
-  const state = outcome ? "result" : "idle";
+  const { copied, copy } = useCopy(outcome?.ok ? outcome.value : "");
+  const currentValue = outcome?.ok ? outcome.value : "";
 
   return (
     <section
       id={id}
       className="ss-tool site-tool"
-      aria-label={t.passToolAria}
-      data-capability="passphrase-generator"
+      aria-label={t.toolAria}
+      data-capability="password-generator"
       data-operation="tool-spec"
-      data-state={state}
+      data-state={outcome ? (outcome.ok ? "result" : "error") : "working"}
     >
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part ss-tool-controls">
-          <div className="ss-field--pair">
-            <ToolField id="pp-words" label={t.wordsLabel}>
-              <input
-                id="pp-words"
-                data-tool-input="words"
-                type="number"
-                inputMode="numeric"
-                min={PASSPHRASE_LIMITS.min}
-                max={PASSPHRASE_LIMITS.max}
-                step={1}
-                value={wordsText}
-                onChange={(event) => setWordsText(event.target.value)}
-              />
-            </ToolField>
-            <ToolField id="pp-separator" label={t.separatorLabel}>
-              <select
-                id="pp-separator"
-                data-tool-input="separator"
-                value={separator}
-                onChange={(event) => setSeparator(event.target.value as Separator)}
-              >
-                <option value="-">{t.sepHyphen}</option>
-                <option value=".">{t.sepPeriod}</option>
-                <option value=" ">{t.sepSpace}</option>
-              </select>
-            </ToolField>
-          </div>
-          <div className="ss-field--pair">
-            <ToolField id="pp-cap" label={t.capLabel}>
-              <select
-                id="pp-cap"
-                data-tool-input="capitalization"
-                value={cap}
-                onChange={(event) => setCap(event.target.value as CapMode)}
-              >
-                <option value="lower">{t.capLower}</option>
-                <option value="title">{t.capTitle}</option>
-                <option value="upper">{t.capUpper}</option>
-              </select>
-            </ToolField>
-            <ToolField id="pp-digit" label={t.digitLabel}>
-              <select
-                id="pp-digit"
-                data-tool-input="digit"
-                value={digit}
-                onChange={(event) => setDigit(event.target.value as DigitMode)}
-              >
-                <option value="none">{t.digitNone}</option>
-                <option value="append">{t.digitAppend}</option>
-              </select>
-            </ToolField>
-          </div>
-          <ToolStart label={t.refreshPassphrase} onStart={regenerate} />
+          <ToolField id={`${id}-length`} label={t.lengthLabel}>
+            <input
+              id={`${id}-length`}
+              data-tool-input="length"
+              type="range"
+              min={PASSWORD_LIMITS.min}
+              max={PASSWORD_LIMITS.max}
+              step={1}
+              value={lengthText}
+              onChange={(event) => setLengthText(event.target.value)}
+            />
+            <output className="ss-field-value" htmlFor={`${id}-length`}>
+              {lengthText}
+            </output>
+          </ToolField>
+          <ToolField id={`${id}-sets`} label={t.setsLabel}>
+            <select
+              id={`${id}-sets`}
+              data-tool-input="character-sets"
+              value={sets}
+              onChange={(event) => setSets(event.target.value as CharacterSets)}
+            >
+              <option value="all">{t.setsAll}</option>
+              <option value="letters_digits">{t.setsLettersDigits}</option>
+              <option value="letters">{t.setsLetters}</option>
+              <option value="digits">{t.setsDigits}</option>
+            </select>
+          </ToolField>
+          <details className="ss-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="ss-more-body">
+              <ToolField id={`${id}-ambiguous`} label={t.ambiguousLabel}>
+                <select
+                  id={`${id}-ambiguous`}
+                  data-tool-input="avoid-ambiguous"
+                  value={ambiguous}
+                  onChange={(event) => setAmbiguous(event.target.value as AmbiguousMode)}
+                >
+                  <option value="allow">{t.ambiguousAllow}</option>
+                  <option value="avoid">{t.ambiguousAvoid}</option>
+                </select>
+              </ToolField>
+            </div>
+          </details>
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">
-            <code data-tool-output>
-              {outcome?.kind === "ok" ? (
-                <Coloured value={outcome.value} mode="passphrase" separator={separator} />
-              ) : outcome ? (
-                <span className="ss-hint">{outcome.message}</span>
-              ) : null}
-            </code>
+            {outcome?.ok ? (
+              <code data-tool-output role="status" aria-live="polite" aria-label={t.resultAriaPassword}>
+                <Coloured value={outcome.value} mode="password" />
+              </code>
+            ) : outcome ? (
+              <code data-tool-output aria-live="assertive">
+                <span className="ss-hint">{t.errorLength}</span>
+              </code>
+            ) : null}
           </p>
-          {outcome?.kind === "ok" ? <Verdict t={t} bits={outcome.bits} /> : null}
+          {outcome?.ok ? (
+            <Verdict
+              t={t}
+              bits={outcome.bits}
+              extra={<span>{formatMessage(t.verdictChars, { chars: outcome.value.length })}</span>}
+            />
+          ) : null}
           <ToolActions
             t={t}
+            ready={outcome?.ok ?? false}
             copied={copied}
-            ready={outcome?.kind === "ok"}
-            onCopy={copy}
-            copyLabel={t.copyPassphrase}
-            download={downloadHref ? { href: downloadHref, filename: "passphrase.txt", onAttach: attachDownload } : undefined}
+            copyLabel={t.copyPassword}
+            refreshLabel={t.refreshPassword}
+            onCopy={() => void copy()}
+            onRefresh={regenerate}
+            download={{ filename: "password.txt", onAttach: (event) => downloadTxt(currentValue, "password.txt", event) }}
           />
+          <p className="ss-privacy-line">{t.privacyLine}</p>
         </div>
       </div>
-      <p className="ss-privacy-line">{t.passphraseLine}</p>
     </section>
   );
 }
+
+export { PassphraseTool } from "./PassphraseTool";
+export { StrengthTool } from "./StrengthTool";

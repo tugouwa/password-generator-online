@@ -102,6 +102,98 @@
   text-underline-offset: 4px;
 }
 
+/* ── Chrome: phone menu drawer ───────────────────────────────────────────
+   The desktop row carries the four nav links; below 641px the links move
+   into one <details> drawer so the header stays a single short row. */
+.site-topbar {
+  position: relative;
+}
+.site-menu {
+  display: none;
+}
+.site-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--accent-line);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.site-menu-toggle::-webkit-details-marker {
+  display: none;
+}
+.site-menu-toggle::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.15s ease;
+}
+.site-menu[open] .site-menu-toggle::after {
+  transform: rotate(-135deg) translateY(-1px);
+}
+.site-menu[open] .site-menu-toggle {
+  background: var(--background);
+}
+.site-menu-toggle:hover {
+  color: var(--accent-deep);
+}
+.site-menu-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.site-menu-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  z-index: 30;
+  display: grid;
+  padding: var(--space-xs-s) var(--space-s) var(--space-s);
+  background: var(--background);
+  border-bottom: 1px solid var(--accent-line);
+  box-shadow: 0 14px 30px rgba(23, 42, 35, 0.14);
+}
+.site-menu-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.4rem 0.35rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: var(--radius-small);
+}
+.site-menu-panel a[aria-current="page"] {
+  color: var(--accent-deep);
+}
+.site-menu-panel a:hover {
+  background: var(--surface);
+}
+@media (min-width: 641px) {
+  .site-menu {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .site-nav {
+    display: none;
+  }
+  .site-menu {
+    display: block;
+    margin-left: auto;
+  }
+}
+
 /* ── Hero: one compact h1 line, the slab, then the intro ───────────────── */
 .site-hero > .ss-container {
   display: flex;
@@ -111,6 +203,25 @@
 }
 .site-hero h1 {
   font-size: var(--step-3);
+  margin-block: 0;
+}
+
+/* The home comp: the frozen h1 sits quietly above the comp's display line.
+   The kit's hero grid centres the h1 (order 1, feature column) but sends every
+   other head child to order 3 — below the slab. Give the display line the h1's
+   slot so both title lines sit above the tool, and quiet the h1 on the tool
+   page; pages without a tool keep the kit's display treatment (line ~1012). */
+.ss-hero:has(.ss-hero-tool) .ss-hero-head h1 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.ss-hero-head > .ss-hero-display {
+  grid-column: feature;
+  order: 1;
+  justify-self: center;
+  max-inline-size: 100%;
+  text-align: center;
   margin-block: 0;
 }
 .ss-hero-intro {
@@ -145,17 +256,19 @@
 }
 
 /* ── The tool slab (recipe paints the dark panel; these are its parts) ─── */
+/* The approved drawing: a 300px control rail beside the result; the slab's
+   own 28px padding (the recipe) is the tool's edge, the body adds none. */
 .ss-tool-body {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: var(--ss-group);
-  padding: clamp(1.4rem, 3vw, 2.4rem) clamp(1.4rem, 3vw, 2.4rem) clamp(1.1rem, 2.4vw, 1.9rem);
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 32px;
+  padding: 0;
   align-items: start;
 }
 .ss-tool-part {
   display: flex;
   flex-direction: column;
-  gap: var(--space-m);
+  gap: 18px;
   min-width: 0;
 }
 /* The settings run as one column of pairs; a pair shares one row down to
@@ -164,7 +277,7 @@
 .ss-tool-controls {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-m);
+  gap: 14px;
   align-content: start;
 }
 .ss-field--pair {
@@ -193,8 +306,8 @@
   min-width: 0;
 }
 .ss-field-label {
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 500;
+  font-size: 14px;
   color: var(--on-slab-soft);
 }
 .ss-field-control {
@@ -323,6 +436,280 @@
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   padding-right: 2.6rem;
+  border-color: var(--slab-line);
+}
+.ss-tool select:hover {
+  border-color: var(--tint);
+}
+/* The length readout beside its slider: the text face with tabular numerals,
+   never mono — the result code below is the one literal on the slab. */
+.ss-field-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--on-slab);
+  font-variant-numeric: tabular-nums;
+  min-width: 3.5ch;
+  text-align: right;
+}
+/* More options: one collapsed details; its sign is drawn, the native
+   disclosure marker is not shown. */
+details.ss-more {
+  background: var(--slab-deep);
+  border-radius: var(--radius-small);
+  padding: 0 14px;
+}
+details.ss-more summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--on-slab-soft);
+  padding: 14px 0;
+  min-height: 44px;
+}
+details.ss-more summary::-webkit-details-marker {
+  display: none;
+}
+details.ss-more summary::after {
+  content: "+";
+  font-weight: 600;
+  color: var(--on-slab-soft);
+}
+details.ss-more summary:hover {
+  color: var(--on-slab);
+}
+details.ss-more[open] summary {
+  color: var(--on-slab);
+}
+details.ss-more[open] summary::after {
+  content: "\2013";
+  color: var(--on-slab);
+}
+details.ss-more .ss-more-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+}
+/* The strength checker's paste field: one family with the slab's selects. */
+.ss-candidate {
+  width: 100%;
+  min-height: 44px;
+  background: var(--slab-deep);
+  border: 1px solid var(--slab-line);
+  border-radius: var(--radius-small);
+  color: var(--on-slab);
+  font: inherit;
+  padding: 0 0.85rem;
+}
+.ss-candidate:hover {
+  border-color: var(--tint);
+}
+.ss-candidate:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* The checker's one action fills its rail; the verdict area keeps its height
+   from the empty hint to the arrived result, so nothing jumps. */
+.ss-check-action {
+  display: flex;
+}
+.ss-check-action .ss-primary {
+  flex: 1 1 auto;
+}
+.ss-strength-verdict {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  min-height: 3.6em;
+}
+.ss-strength-verdict[data-tool-output] {
+  animation: ss-arrive 0.28s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-strength-verdict[data-tool-output] {
+    animation: none;
+  }
+}
+.ss-result-hint {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  min-height: 3.6em;
+  color: var(--on-slab-soft);
+  font-size: 14px;
+}
+/* ===== Pages: the home's display line and split row, the guide's lists. ===== */
+
+/* The home: the frozen h1 in its quiet role, then the comp's display line at
+   the comp's treatment — the two read as one unit above the slab. */
+.ss-hero-frozen {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0;
+}
+.ss-hero-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0.15rem 0 0;
+}
+
+/* The home's split row: the runs-in-your-browser prose beside the three
+   decisions, one grid like the comp's 7/5 columns. */
+.ss-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: var(--ss-group);
+  align-items: start;
+}
+.ss-split-prose,
+.ss-split-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-related);
+  min-width: 0;
+}
+.ss-split-prose > p {
+  max-inline-size: 52ch;
+  margin: 0;
+}
+
+/* Three plainly numbered decisions, same size as body text: no cards, no
+   icons — the number is the only furniture. */
+.ss-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  counter-reset: ss-step;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+.ss-step::before {
+  counter-increment: ss-step;
+  content: counter(ss-step);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+.ss-step > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ss-step h3 {
+  font-size: var(--step-0);
+  font-weight: 600;
+}
+.ss-step p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+@media (max-width: 880px) {
+  .ss-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The guide's titled lists: h3 anchors with their paragraphs in the reading
+   column, no cards; an ordered list numbers plainly at its text size. */
+.ss-h3list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ss-related);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ss-h3list > li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.ss-h3list p {
+  margin: 0;
+}
+ol.ss-h3list {
+  counter-reset: ss-h3;
+}
+ol.ss-h3list h3::before {
+  counter-increment: ss-h3;
+  content: counter(ss-h3) ". ";
+  color: var(--accent);
+}
+
+/* The guide hero's two ways on, and the table block under its section. */
+.ss-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.ss-table-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.ss-length-table caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 8px;
+}
+.ss-length-table tbody tr:hover {
+  background: var(--surface);
+}
+@media (max-width: 640px) {
+  .ss-length-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ss-length-table tbody tr {
+    display: block;
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 10px 16px;
+  }
+  .ss-length-table tbody tr + tr {
+    margin-top: 12px;
+  }
+  .ss-length-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border: 0;
+    padding: 3px 0;
+  }
+  .ss-length-table tbody td::before {
+    content: attr(data-label);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
 }
 /* The result: literal code at display size, its classes coloured. */
 .ss-result {
@@ -332,6 +719,9 @@
   min-height: 3.6em;
 }
 .ss-result code[data-tool-output] {
+  display: block;
+  font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+  line-height: 1.4;
   animation: ss-arrive 0.28s ease-out both;
 }
 @keyframes ss-arrive {
@@ -369,14 +759,14 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  column-gap: 1.4rem;
-  row-gap: 0.3rem;
+  gap: 6px 18px;
   color: var(--on-slab-soft);
-  font-size: 0.95rem;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
   margin: 0;
 }
 .verdict strong {
-  color: var(--on-slab);
+  color: var(--tint);
   font-weight: 600;
 }
 .ss-meter {
@@ -439,8 +829,7 @@
 .ss-privacy-line {
   margin: 0;
   color: var(--on-slab-soft);
-  font-size: var(--step--1);
-  padding: 0 clamp(1.4rem, 3vw, 2.4rem) clamp(1.1rem, 2vw, 1.5rem);
+  font-size: 13px;
 }
 .ss-tool .ss-error {
   margin: 0 clamp(1.4rem, 3vw, 2.4rem) clamp(1rem, 2vw, 1.4rem);
@@ -663,6 +1052,10 @@
     grid-template-columns: 1fr;
     gap: var(--space-m-l);
   }
+  /* The drawing's phone slab: 20px edges, controls above the result. */
+  .ss-tool.site-tool {
+    padding: 20px;
+  }
   .site-hero > .ss-container {
     padding-block-start: var(--space-s);
   }
@@ -670,7 +1063,6 @@
 @media (max-width: 480px) {
   .ss-tool-body {
     gap: var(--space-m);
-    padding: 1.2rem 0.8rem 0.9rem;
   }
   /* A phone pair cell is the tightest fit in the site: narrower gutters
      here buy the longest option ("Title Case") its full width at 390. */
@@ -721,4 +1113,15 @@ code[data-tool-output] .ss-hint {
   line-height: 1.55;
   word-break: normal;
   color: var(--on-slab-soft);
+}
+
+/* Reading and link pass: prose measure, visible text links, band secondary
+   ink, guide display type, and the stacked length table as a real block. */
+main p { max-inline-size: 80ch; }
+main p a, main li a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.ss-band a.ss-secondary, .ss-closing a.ss-secondary { color: var(--accent-deep); }
+.ss-hero:not(:has(.ss-hero-tool)) .ss-hero-head h1 { font-size: clamp(2.2rem, 4.4vw, 3.3rem); line-height: 1.08; letter-spacing: -0.02em; }
+@media (max-width: 640px) {
+  .ss-length-table { display: block; }
+  .ss-length-table caption { display: block; text-align: left; }
 }

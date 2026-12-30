@@ -6,880 +6,397 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Password Generator Online — Strong, Random, No Sign-Up",
-    "description": "Generate a strong random password online, free and instantly. Pick any length from 4 to 128 characters, see its entropy-based strength, and copy it in one tap. Nothing leaves your browser.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Password Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "99f112bf2da906e9661961503990ff0af01100c1cd07db54badc3c58524b1bcb",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:589cb10b13efe3a305591c62cdfce0fe1de0dd24c2572bbe9c6c19353937439f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/passphrase-generator/",
-    "contentKey": "passphrase-generator",
-    "title": "Passphrase Generator — Memorable Random Word Passwords",
-    "description": "Turn random words into a password you can remember: pick 3 to 10 words, add a separator, capitals and a digit, and get the entropy-based strength instantly. Free, no sign-up, computed in your browser.",
-    "index": true,
-    "canonical": "/passphrase-generator/",
-    "navLabel": "Passphrase Generator",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/passphrase-generator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d9483b1046dcbbee708a50289f07b3434db0ba6a621847e50b6684b6b4fa0a11",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:d5202be68e7f81438297f314c011837dc5ead249d17188f5bebeb5da860888f7",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/16-character-password-generator/",
-    "contentKey": "16-character-password-generator",
-    "title": "16 Character Password Generator — Strong and Random",
-    "description": "Generate a random 16-character password with letters, digits and symbols, free and instantly in your browser. About 105 bits of entropy, no sign-up.",
-    "index": true,
-    "canonical": "/16-character-password-generator/",
-    "navLabel": "16 Character Generator",
-    "role": "tool_variant",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/16-character-password-generator/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dc6c9a6557a8038382e568683a50bffe6d80b6bb45c263d9769810f103fecbf8",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:78187a672e621c760f4eae2b708dfb126eeaaba5e83d24394f2c3df94c6f0864",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/how-it-works/",
-    "contentKey": "how-it-works",
-    "title": "Are Online Password Generators Safe? How This One Works",
-    "description": "Yes, when the generation happens on your device. See how this online password generator works: local Web Crypto, entropy math and honest limits.",
-    "index": true,
-    "canonical": "/how-it-works/",
-    "navLabel": "How It Works",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/how-it-works/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "7adb8caeb8d0ca9aecfd680c95e2bf5a1de65416774e197138b72f39c26b8fee",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:58da7542fa6a8bb3455a76a269a7be938331e23ddc17cf530fa328b74d1e501d",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/how-long-should-a-password-be/",
-    "contentKey": "how-long-should-a-password-be",
-    "title": "How Long Should a Password Be? A Practical Length Guide",
-    "description": "How long should a password be? See entropy, estimated crack time and minimum lengths for each common case, then generate one of the right length free.",
-    "index": true,
-    "canonical": "/how-long-should-a-password-be/",
-    "navLabel": "Password Length",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/how-long-should-a-password-be/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2492c1342e0626517c0a129c79d94ae9dcfb787329575a27f2f20c505d1615ef",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:59e01912f922e3a477fbc1f2c3095609cb3af53d982c9f5208fb18b6661c6ccc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "About Password Generator Online",
-    "description": "Who runs Password Generator Online, how the tool makes each password on your device, and what it deliberately does not do.",
-    "index": true,
-    "canonical": "/about/",
-    "navLabel": "About",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "815646879221cec20f2fe7f647f189432593cdd75ca440fd371b151b82a217eb",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:ed98f757fadc3da060f2c31bd9e2615507286d38f52dbd923bf493021c2cb4df",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact Password Generator Online",
-    "description": "Send a message about a result that looks wrong, a missing feature, or a privacy request. Every message reaches the site's owner through the form on this page.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a2c8188a75b20af41b73e51d2f7780c57fb6b4f20004f2c117db308580f4eb5b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:b8581d63a5ae5777eb1385a78adf4f46457bd678058ed4c9797917de593db8e9",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Password Generator Online",
-    "description": "Privacy policy for Password Generator Online: passwords never leave your browser, the site stores no password data, and here is what little is collected.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "b77ee67a2765aa137501f00ea182d12b7b0a6f8ea1f10d7766b330fe1e53faa0",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:79af1af4808cb2b55b771a209b02a1bdf1351eda62d1de3ff0553b0ffba3f0dc",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy — Password Generator Online",
-    "description": "How Password Generator Online uses cookies: essential preferences only, no advertising or tracking cookies, and how to control them in your browser.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "26ee835da3209202ed9fea668a48bc9770e79c82b3ea25635b684772fa5e5ff5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fbdfaeaa579078dc5f72658fa5ef32abc47e6c3f8d52e714b8c8aee5d6196b76",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Password Generator Online",
-    "description": "Terms of service for Password Generator Online: free local generation, no warranty of fitness for a particular purpose, and the rules for using the site.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "ed81776d66e5eec0a339e2c6aad0f0b97f082ad8070e56b08e5db11e069e810a",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:0239d69a35927a9189c2932331294b3234b79c0d78feaee298f4381a8b3d059a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-30"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Password Generator Online — Strong, Random, No Sign-Up",
+      "description": "Generate a strong random password online, free and instantly. Pick any length from 4 to 128 characters, see its entropy-based strength, and copy it in one tap. Nothing leaves your browser.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Password Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "99f112bf2da906e9661961503990ff0af01100c1cd07db54badc3c58524b1bcb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:589cb10b13efe3a305591c62cdfce0fe1de0dd24c2572bbe9c6c19353937439f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/passphrase-generator/",
+      "contentKey": "passphrase-generator",
+      "title": "Passphrase Generator — Memorable Random Word Passwords",
+      "description": "Turn random words into a password you can remember: pick 3 to 10 words, add a separator, capitals and a digit, and get the entropy-based strength instantly. Free, no sign-up, computed in your browser.",
+      "index": true,
+      "canonical": "/passphrase-generator/",
+      "navLabel": "Passphrase Generator",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/passphrase-generator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d9483b1046dcbbee708a50289f07b3434db0ba6a621847e50b6684b6b4fa0a11",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:d5202be68e7f81438297f314c011837dc5ead249d17188f5bebeb5da860888f7",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/16-character-password-generator/",
+      "contentKey": "16-character-password-generator",
+      "title": "16 Character Password Generator — Strong and Random",
+      "description": "Generate a random 16-character password with letters, digits and symbols, free and instantly in your browser. About 105 bits of entropy, no sign-up.",
+      "index": true,
+      "canonical": "/16-character-password-generator/",
+      "navLabel": "16 Character Generator",
+      "role": "tool_variant",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/16-character-password-generator/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dc6c9a6557a8038382e568683a50bffe6d80b6bb45c263d9769810f103fecbf8",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:78187a672e621c760f4eae2b708dfb126eeaaba5e83d24394f2c3df94c6f0864",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "title": "Are Online Password Generators Safe? How This One Works",
+      "description": "Yes, when the generation happens on your device. See how this online password generator works: local Web Crypto, entropy math and honest limits.",
+      "index": true,
+      "canonical": "/how-it-works/",
+      "navLabel": "How It Works",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-it-works/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "7adb8caeb8d0ca9aecfd680c95e2bf5a1de65416774e197138b72f39c26b8fee",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:58da7542fa6a8bb3455a76a269a7be938331e23ddc17cf530fa328b74d1e501d",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/how-long-should-a-password-be/",
+      "contentKey": "how-long-should-a-password-be",
+      "title": "How Long Should a Password Be? A Practical Length Guide",
+      "description": "How long should a password be? See entropy, estimated crack time and minimum lengths for each common case, then generate one of the right length free.",
+      "index": true,
+      "canonical": "/how-long-should-a-password-be/",
+      "navLabel": "Password Length",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-long-should-a-password-be/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2492c1342e0626517c0a129c79d94ae9dcfb787329575a27f2f20c505d1615ef",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:59e01912f922e3a477fbc1f2c3095609cb3af53d982c9f5208fb18b6661c6ccc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Password Generator Online",
+      "description": "Who runs Password Generator Online, how the tool makes each password on your device, and what it deliberately does not do.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "815646879221cec20f2fe7f647f189432593cdd75ca440fd371b151b82a217eb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:ed98f757fadc3da060f2c31bd9e2615507286d38f52dbd923bf493021c2cb4df",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Password Generator Online",
+      "description": "Send a message about a result that looks wrong, a missing feature, or a privacy request. Every message reaches the site's owner through the form on this page.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a2c8188a75b20af41b73e51d2f7780c57fb6b4f20004f2c117db308580f4eb5b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:b8581d63a5ae5777eb1385a78adf4f46457bd678058ed4c9797917de593db8e9",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Password Generator Online",
+      "description": "Privacy policy for Password Generator Online: passwords never leave your browser, the site stores no password data, and here is what little is collected.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "b77ee67a2765aa137501f00ea182d12b7b0a6f8ea1f10d7766b330fe1e53faa0",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:79af1af4808cb2b55b771a209b02a1bdf1351eda62d1de3ff0553b0ffba3f0dc",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy — Password Generator Online",
+      "description": "How Password Generator Online uses cookies: essential preferences only, no advertising or tracking cookies, and how to control them in your browser.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "26ee835da3209202ed9fea668a48bc9770e79c82b3ea25635b684772fa5e5ff5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fbdfaeaa579078dc5f72658fa5ef32abc47e6c3f8d52e714b8c8aee5d6196b76",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Password Generator Online",
+      "description": "Terms of service for Password Generator Online: free local generation, no warranty of fitness for a particular purpose, and the rules for using the site.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "ed81776d66e5eec0a339e2c6aad0f0b97f082ad8070e56b08e5db11e069e810a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:0239d69a35927a9189c2932331294b3234b79c0d78feaee298f4381a8b3d059a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    }
+  ],
   "nav": [
-  {
-    "label": "Password Generator",
-    "href": "/"
-  }
-],
-  "navGroups": [
-  {
-    "label": "Guides",
-    "items": [
-      {
-        "label": "Passphrase",
-        "href": "/passphrase-generator/"
-      },
-      {
-        "label": "16 Characters",
-        "href": "/16-character-password-generator/"
-      },
-      {
-        "label": "How It Works",
-        "href": "/how-it-works/"
-      }
-    ]
-  }
-],
+    {
+      "label": "Password Generator",
+      "href": "/"
+    },
+    {
+      "label": "Passphrase Generator",
+      "href": "/passphrase-generator/"
+    },
+    {
+      "label": "16 Character Generator",
+      "href": "/16-character-password-generator/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#eef2ef",
-  "surface": "#ffffff",
-  "text": "#17251f",
-  "accent": "#0c7c55",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One large tool slab near the top of every tool page; guide p",
-  "navigationModel": "Header: brand left, three tool links and Contact grouped bes",
-  "heroComposition": "One compact h1 sitting directly on the ground above the tool",
-  "radiusFamily": "Two levels: 16px on the slab and figures, 9px on controls an",
-  "buttonGeometry": "One flat evergreen fill, 9px radius, 48px minimum height; se",
-  "surfaceTreatment": "Cards and figures are one tone step above the ground as soli",
-  "backgroundTexture": "None — the cool grey-green ground is the material; the slab",
-  "dataDisplay": "Generated secrets and figures read as literal code in monosp",
-  "iconLanguage": "No icon tiles; the only recurring marks are the three passwo",
-  "sectionSequence": [
-    "tool-slab",
-    "short-answer",
-    "why-local",
-    "how-to-choose",
-    "closing-band-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "result crossfades in place on regeneration",
-    "copy button answers by swapping to 'Copied!' for about two s",
-    "controls answer a press by deepening their fill"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1120,
-  "colors": {
     "background": "#eef2ef",
     "surface": "#ffffff",
     "text": "#17251f",
     "accent": "#0c7c55",
-    "secondary": "#16302a",
-    "gradient": {
-      "angle": 165,
-      "from": "#d3e4dd",
-      "to": "#aacfc1"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One large tool slab near the top of every tool page; guide p",
+    "navigationModel": "Header: brand left, three tool links and Contact grouped bes",
+    "heroComposition": "One compact h1 sitting directly on the ground above the tool",
+    "radiusFamily": "Two levels: 16px on the slab and figures, 9px on controls an",
+    "buttonGeometry": "One flat evergreen fill, 9px radius, 48px minimum height; se",
+    "surfaceTreatment": "Cards and figures are one tone step above the ground as soli",
+    "backgroundTexture": "None — the cool grey-green ground is the material; the slab",
+    "dataDisplay": "Generated secrets and figures read as literal code in monosp",
+    "iconLanguage": "No icon tiles; the only recurring marks are the three passwo",
+    "sectionSequence": [
+      "tool-slab",
+      "short-answer",
+      "why-local",
+      "how-to-choose",
+      "closing-band-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "result crossfades in place on regeneration",
+      "copy button answers by swapping to 'Copied!' for about two s",
+      "controls answer a press by deepening their fill"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1120,
+    "colors": {
+      "background": "#eef2ef",
+      "surface": "#ffffff",
+      "text": "#17251f",
+      "accent": "#0c7c55",
+      "secondary": "#16302a",
+      "gradient": {
+        "angle": 165,
+        "from": "#d3e4dd",
+        "to": "#aacfc1"
+      },
+      "font": "'IBM Plex Sans', system-ui, sans-serif",
+      "headingFont": "'Zilla Slab', Georgia, serif"
     },
-    "font": "'IBM Plex Sans', system-ui, sans-serif",
-    "headingFont": "'Zilla Slab', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact title line directly on the ground, nothing above",
-    "tool": "one bounded slab card: settings column left, giant code resu",
-    "actions": "one closing slab band whose single link says the tool's own",
-    "faq": "collapsed, first question open, answers never restate a fact"
-  },
-  "aestheticDirection": "slab verdict",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1,
-      "section": 1
+    "variantDefaults": {
+      "hero": "one compact title line directly on the ground, nothing above",
+      "tool": "one bounded slab card: settings column left, giant code resu",
+      "actions": "one closing slab band whose single link says the tool's own",
+      "faq": "collapsed, first question open, answers never restate a fact"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Nothing leaves your browser.",
-    "lede": "Pick a length and character sets, copy a strong random password instantly — generated entirely on your device."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "slab verdict",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1,
+        "section": 1
       },
-      {
-        "type": "hero",
-        "variant": "one compact title line sitting directly on the ground, nothi",
-        "label": "Password Generator Online",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "slab verdict card: deep evergreen slab, settings column left",
-        "capability": "password-generator",
-        "motion": "result crossfades on regeneration; copy button answers in pl"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "why-local",
-                "emphasis": "lead"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "three plainly numbered decisions, same size as body text",
-                "source": "how-to-choose"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "closing slab band, one primary link back to this page's tool",
-        "label": "Copy a new password now"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/passphrase-generator/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line, nothing above the tool",
-          "label": "Passphrase Generator",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "slab verdict card preset to 4 hyphen-joined words: word coun",
-          "capability": "passphrase-generator",
-          "motion": "result crossfades on regeneration"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "when-to-use",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quiet fill cards, one tone step above the ground",
-                  "source": "strength-notes"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "copy-and-go"
-        },
-        {
-          "type": "actions",
-          "variant": "closing slab band",
-          "label": "Generate a passphrase now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Nothing leaves your browser.",
+      "lede": "Pick a length and character sets, copy a strong random password instantly — generated entirely on your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/16-character-password-generator/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "one compact title line, nothing above the tool",
-          "label": "16 Character Password Generator",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "slab verdict card preset to length 16, all character sets on",
-          "capability": "password-generator",
-          "motion": "result crossfades on regeneration"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "why-16-characters",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "three plainly numbered steps",
-                  "source": "how-to-use"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "when-16-is-not-the-answer"
-        },
-        {
-          "type": "actions",
-          "variant": "closing slab band",
-          "label": "Generate a 16-character password now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/how-it-works/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "guide title over a comfortable reading column",
-          "label": "How It Works",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "local-generation"
-        },
-        {
-          "type": "media",
-          "variant": "attributed figure of the character-class input marks, set to",
-          "source": "local-generation"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "entropy-math",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "attributed figure of scattered random marks, set to the colu",
-                  "source": "entropy-math"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "steps",
-          "variant": "plainly numbered criteria",
-          "source": "what-makes-a-strong-password"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "prose",
-          "source": "verdict"
-        },
-        {
-          "type": "actions",
-          "variant": "closing slab band, one link back to the tool on this site",
-          "label": "Generate one now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/how-long-should-a-password-be/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "variant": "guide title over a comfortable reading column",
-          "label": "How Long Should a Password Be?",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "recommendations"
-        },
-        {
-          "type": "table",
-          "variant": "real table with row lines and hover tint",
-          "source": "by-length-table",
-          "mobilePresentation": "cards"
-        },
-        {
-          "type": "prose",
-          "source": "length-beats-tricks"
-        },
-        {
-          "type": "tool",
-          "variant": "one bounded check card: a single paste field and its verdict",
-          "source": "check-your-choice",
-          "capability": "strength-estimator"
-        },
-        {
-          "type": "faq",
-          "variant": "collapsed, first question open",
-          "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "closing slab band, one link back to the tool on this site",
-          "label": "Generate the right length now"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "About Password Generator Online",
-          "emphasis": "lead"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-is"
-        },
-        {
-          "type": "prose",
-          "source": "how-it-works"
-        },
-        {
-          "type": "prose",
-          "source": "what-it-does-not"
-        },
-        {
-          "type": "prose",
-          "source": "who-runs-it"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Contact",
-          "emphasis": "lead"
-        },
-        {
-          "type": "form",
-          "variant": "the site's working message form, first on the page",
-          "capability": "contact-message",
-          "children": [
-            {
-              "type": "input",
-              "label": "Your email",
-              "name": "email",
-              "required": true
-            },
-            {
-              "type": "textarea",
-              "label": "Your message",
-              "name": "message",
-              "required": true
-            }
-          ]
-        },
-        {
-          "type": "prose",
-          "source": "what-to-write"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-cannot-help"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Privacy Policy"
-        },
-        {
-          "type": "prose",
-          "source": "what-stays-local"
-        },
-        {
-          "type": "prose",
-          "source": "what-is-collected"
-        },
-        {
-          "type": "prose",
-          "source": "your-choices"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Cookie Policy"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-set"
-        },
-        {
-          "type": "prose",
-          "source": "what-we-do-not-set"
-        },
-        {
-          "type": "prose",
-          "source": "controlling-cookies"
-        },
-        {
-          "type": "prose",
-          "source": "questions"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero",
-          "label": "Terms of Service"
-        },
-        {
-          "type": "prose",
-          "source": "the-service"
-        },
-        {
-          "type": "prose",
-          "source": "acceptable-use"
-        },
-        {
-          "type": "prose",
-          "source": "warranty-liability"
-        },
-        {
-          "type": "prose",
-          "source": "changes-and-law"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -935,586 +452,1082 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/passphrase-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line, nothing above the tool",
+            "label": "Passphrase Generator",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "slab verdict card preset to 4 hyphen-joined words: word coun",
+            "capability": "passphrase-generator",
+            "motion": "result crossfades on regeneration"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "when-to-use",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quiet fill cards, one tone step above the ground",
+                    "source": "strength-notes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "copy-and-go"
+          },
+          {
+            "type": "actions",
+            "variant": "closing slab band",
+            "label": "Generate a passphrase now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/16-character-password-generator/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line, nothing above the tool",
+            "label": "16 Character Password Generator",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "slab verdict card preset to length 16, all character sets on",
+            "capability": "password-generator",
+            "motion": "result crossfades on regeneration"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-16-characters",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three plainly numbered steps",
+                    "source": "how-to-use"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "when-16-is-not-the-answer"
+          },
+          {
+            "type": "actions",
+            "variant": "closing slab band",
+            "label": "Generate a 16-character password now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-it-works/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "guide title over a comfortable reading column",
+            "label": "How It Works",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "local-generation"
+          },
+          {
+            "type": "media",
+            "variant": "attributed figure of the character-class input marks, set to",
+            "source": "local-generation"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "entropy-math",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "attributed figure of scattered random marks, set to the colu",
+                    "source": "entropy-math"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "plainly numbered criteria",
+            "source": "what-makes-a-strong-password"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "prose",
+            "source": "verdict"
+          },
+          {
+            "type": "actions",
+            "variant": "closing slab band, one link back to the tool on this site",
+            "label": "Generate one now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/how-long-should-a-password-be/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "guide title over a comfortable reading column",
+            "label": "How Long Should a Password Be?",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "recommendations"
+          },
+          {
+            "type": "table",
+            "variant": "real table with row lines and hover tint",
+            "source": "by-length-table",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "prose",
+            "source": "length-beats-tricks"
+          },
+          {
+            "type": "tool",
+            "variant": "one bounded check card: a single paste field and its verdict",
+            "source": "check-your-choice",
+            "capability": "strength-estimator"
+          },
+          {
+            "type": "faq",
+            "variant": "collapsed, first question open",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "closing slab band, one link back to the tool on this site",
+            "label": "Generate the right length now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "About Password Generator Online",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-is"
+          },
+          {
+            "type": "prose",
+            "source": "how-it-works"
+          },
+          {
+            "type": "prose",
+            "source": "what-it-does-not"
+          },
+          {
+            "type": "prose",
+            "source": "who-runs-it"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Contact",
+            "emphasis": "lead"
+          },
+          {
+            "type": "form",
+            "variant": "the site's working message form, first on the page",
+            "capability": "contact-message",
+            "children": [
+              {
+                "type": "input",
+                "label": "Your email",
+                "name": "email",
+                "required": true
+              },
+              {
+                "type": "textarea",
+                "label": "Your message",
+                "name": "message",
+                "required": true
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "what-to-write"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-cannot-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Privacy Policy"
+          },
+          {
+            "type": "prose",
+            "source": "what-stays-local"
+          },
+          {
+            "type": "prose",
+            "source": "what-is-collected"
+          },
+          {
+            "type": "prose",
+            "source": "your-choices"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Cookie Policy"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-set"
+          },
+          {
+            "type": "prose",
+            "source": "what-we-do-not-set"
+          },
+          {
+            "type": "prose",
+            "source": "controlling-cookies"
+          },
+          {
+            "type": "prose",
+            "source": "questions"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "label": "Terms of Service"
+          },
+          {
+            "type": "prose",
+            "source": "the-service"
+          },
+          {
+            "type": "prose",
+            "source": "acceptable-use"
+          },
+          {
+            "type": "prose",
+            "source": "warranty-liability"
+          },
+          {
+            "type": "prose",
+            "source": "changes-and-law"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact title line sitting directly on the ground, nothi",
+            "label": "Password Generator Online",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "slab verdict card: deep evergreen slab, settings column left",
+            "capability": "password-generator",
+            "motion": "result crossfades on regeneration; copy button answers in pl"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "why-local",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three plainly numbered decisions, same size as body text",
+                    "source": "how-to-choose"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "closing slab band, one primary link back to this page's tool",
+            "label": "Copy a new password now"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a message",
-    "summary": "The contact page's working message form: an email address and a message, sent to the site owner with a visible confirmation.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "strip-html"
+    {
+      "id": "contact-message",
+      "title": "Send a message",
+      "summary": "The contact page's working message form: an email address and a message, sent to the site owner with a visible confirmation.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "strip-html"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and reply address are stored so the owner can answer; nothing else is collected.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message and reply address are stored so the owner can answer; nothing else is collected.",
-    "inputs": [
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "outputs": [
+        {
+          "kind": "value",
+          "label": "Confirmation that the message was sent"
+        }
+      ],
+      "states": {
+        "idle": "Form with both fields empty and the send button ready",
+        "working": "Send button shows it is sending",
+        "success": "Status line confirms the message was sent",
+        "error": "Status line says the message could not be sent and to try again",
+        "empty": "No result yet"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "value",
-        "label": "Confirmation that the message was sent"
-      }
-    ],
-    "states": {
-      "idle": "Form with both fields empty and the send button ready",
-      "working": "Send button shows it is sending",
-      "success": "Status line confirms the message was sent",
-      "error": "Status line says the message could not be sent and to try again",
-      "empty": "No result yet"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Enter a valid email address"
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email must contain @",
+          "message": "Enter a valid email address"
+        },
+        {
+          "id": "message-empty",
+          "rule": "message must not be empty",
+          "message": "Write a short message first"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "Plain text only"
       },
-      {
-        "id": "message-empty",
-        "rule": "message must not be empty",
-        "message": "Write a short message first"
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "Plain text only"
-    },
-    "telemetry": [
-      "contact-submit",
-      "contact-success"
-    ]
-  }
-],
+      "telemetry": [
+        "contact-submit",
+        "contact-success"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "password-generator",
-    "title": "Password Generator",
-    "jtbd": "Generate a random password of a chosen length (4-128) and selected character sets (letters, digits, symbols) locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
-    "inputs": [
-      {
-        "id": "length",
-        "kind": "number",
-        "label": "Length",
-        "required": true
+    {
+      "id": "password-generator",
+      "title": "Password Generator",
+      "jtbd": "Generate a random password of a chosen length (4-128) and selected character sets (letters, digits, symbols) locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
+      "inputs": [
+        {
+          "id": "length",
+          "kind": "number",
+          "label": "Length",
+          "required": true
+        },
+        {
+          "id": "character-sets",
+          "kind": "select",
+          "label": "Character sets",
+          "required": true,
+          "options": [
+            {
+              "value": "all",
+              "label": "Letters, digits and symbols"
+            },
+            {
+              "value": "letters_digits",
+              "label": "Letters and digits"
+            },
+            {
+              "value": "letters",
+              "label": "Letters only"
+            },
+            {
+              "value": "digits",
+              "label": "Digits only (PIN)"
+            }
+          ]
+        },
+        {
+          "id": "avoid-ambiguous",
+          "kind": "select",
+          "label": "Ambiguous characters",
+          "options": [
+            {
+              "value": "allow",
+              "label": "Allow i l 1 L O 0"
+            },
+            {
+              "value": "avoid",
+              "label": "Avoid ambiguous characters"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The generated password in large monospace with its strength verdict",
+        "description": "A code element with the password, character classes colour-coded, and a verdict line: entropy in bits, plain-language crack time, strength band"
       },
-      {
-        "id": "character-sets",
-        "kind": "select",
-        "label": "Character sets",
-        "required": true,
-        "options": [
-          {
-            "value": "all",
-            "label": "Letters, digits and symbols"
+      "acceptance": [
+        {
+          "id": "default-16",
+          "given": {
+            "length": "16",
+            "character-sets": "all"
           },
-          {
-            "value": "letters_digits",
-            "label": "Letters and digits"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "contains",
+              "value": "16 characters"
+            }
+          ]
+        },
+        {
+          "id": "pin-4",
+          "given": {
+            "length": "4",
+            "character-sets": "digits"
           },
-          {
-            "value": "letters",
-            "label": "Letters only"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "not-contains",
+              "value": "symbols"
+            }
+          ]
+        },
+        {
+          "id": "copy-feedback",
+          "given": {
+            "length": "16",
+            "character-sets": "all"
           },
-          {
-            "value": "digits",
-            "label": "Digits only (PIN)"
-          }
-        ]
-      },
-      {
-        "id": "avoid-ambiguous",
-        "kind": "select",
-        "label": "Ambiguous characters",
-        "options": [
-          {
-            "value": "allow",
-            "label": "Allow i l 1 L O 0"
-          },
-          {
-            "value": "avoid",
-            "label": "Avoid ambiguous characters"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "The generated password in large monospace with its strength verdict",
-      "description": "A code element with the password, character classes colour-coded, and a verdict line: entropy in bits, plain-language crack time, strength band"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Copied"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "the Copy password button"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "No network request carries the length, the character sets or the result."
     },
-    "acceptance": [
-      {
-        "id": "default-16",
-        "given": {
-          "length": "16",
-          "character-sets": "all"
+    {
+      "id": "passphrase-generator",
+      "title": "Passphrase Generator",
+      "jtbd": "Generate a passphrase of a chosen word count (3-10) from a built-in word list with separator, capitalization and digit options, computed locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
+      "inputs": [
+        {
+          "id": "word-count",
+          "kind": "number",
+          "label": "Words",
+          "required": true
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
-          },
-          {
-            "kind": "contains",
-            "value": "16 characters"
-          }
-        ]
+        {
+          "id": "separator",
+          "kind": "select",
+          "label": "Separator",
+          "required": true,
+          "options": [
+            {
+              "value": "hyphen",
+              "label": "Hyphen"
+            },
+            {
+              "value": "space",
+              "label": "Space"
+            },
+            {
+              "value": "period",
+              "label": "Period"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "id": "capitalization",
+          "kind": "select",
+          "label": "Capitals",
+          "options": [
+            {
+              "value": "none",
+              "label": "all lowercase"
+            },
+            {
+              "value": "capitalized",
+              "label": "Capitalize Each Word"
+            }
+          ]
+        },
+        {
+          "id": "add-digit",
+          "kind": "select",
+          "label": "Add a digit",
+          "options": [
+            {
+              "value": "no",
+              "label": "No digit"
+            },
+            {
+              "value": "yes",
+              "label": "Append one digit"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "label": "The generated passphrase in large monospace with its strength verdict",
+        "description": "A code element with the passphrase and a verdict line showing entropy in bits from the 7,776-word EFF list at 12.9 bits per word"
       },
-      {
-        "id": "pin-4",
-        "given": {
-          "length": "4",
-          "character-sets": "digits"
+      "acceptance": [
+        {
+          "id": "four-words",
+          "given": {
+            "word-count": "4",
+            "separator": "hyphen",
+            "capitalization": "capitalized",
+            "add-digit": "yes"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "contains",
+              "value": "4 words"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
+        {
+          "id": "ten-words",
+          "given": {
+            "word-count": "10",
+            "separator": "space",
+            "capitalization": "none",
+            "add-digit": "no"
           },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "129 bits of entropy"
+            },
+            {
+              "kind": "contains",
+              "value": "10 words"
+            }
+          ]
+        },
+        {
+          "id": "passphrase-copy",
+          "given": {
+            "word-count": "4",
+            "separator": "hyphen",
+            "capitalization": "none",
+            "add-digit": "no"
           },
-          {
-            "kind": "not-contains",
-            "value": "symbols"
-          }
-        ]
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "Copied"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "the Copy passphrase button"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "No network request carries the word count, the options or the result."
+    },
+    {
+      "id": "strength-estimator",
+      "title": "Password Strength Checker",
+      "jtbd": "Estimate the strength of any password the visitor types or pastes as entropy bits and estimated offline crack time, computed entirely in the visitor's browser without sending the input anywhere.",
+      "inputs": [
+        {
+          "id": "candidate",
+          "kind": "text",
+          "label": "Type or paste a password to check",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "Entropy bits, estimated offline crack time and strength band for the typed passw",
+        "description": "A verdict line computed from alphabet size and length, with repeated-character patterns penalised"
       },
-      {
-        "id": "copy-feedback",
-        "given": {
-          "length": "16",
-          "character-sets": "all"
+      "acceptance": [
+        {
+          "id": "common-weak",
+          "given": {
+            "candidate": "password123"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Very strong"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Copied"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "the Copy password button"
-          }
-        ]
-      }
+        {
+          "id": "random-strong",
+          "given": {
+            "candidate": "kR7#mVq29Lx@wTz4pJ$K2"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "contains",
+              "value": "Very strong"
+            }
+          ]
+        },
+        {
+          "id": "short-weak",
+          "given": {
+            "candidate": "abc"
+          },
+          "expect": [
+            {
+              "kind": "non-empty"
+            },
+            {
+              "kind": "contains",
+              "value": "bits of entropy"
+            },
+            {
+              "kind": "not-contains",
+              "value": "Very strong"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "No network request carries the candidate password, in whole or in part."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Generate a random password of a chosen length (4-128) and selected character sets (letters, digits, symbols) locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
+      "Generate a passphrase of a chosen word count (3-10) from a built-in word list with separator, capitalization and digit options, computed locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
+      "Estimate the strength of any password the visitor types or pastes as entropy bits and estimated offline crack time, computed entirely in the visitor's browser without sending the input anywhere."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "No network request carries the length, the character sets or the result."
+    "requiresAuth": false,
+    "requiresBilling": false
   },
-  {
-    "id": "passphrase-generator",
-    "title": "Passphrase Generator",
-    "jtbd": "Generate a passphrase of a chosen word count (3-10) from a built-in word list with separator, capitalization and digit options, computed locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.",
-    "inputs": [
-      {
-        "id": "word-count",
-        "kind": "number",
-        "label": "Words",
-        "required": true
-      },
-      {
-        "id": "separator",
-        "kind": "select",
-        "label": "Separator",
-        "required": true,
-        "options": [
-          {
-            "value": "hyphen",
-            "label": "Hyphen"
-          },
-          {
-            "value": "space",
-            "label": "Space"
-          },
-          {
-            "value": "period",
-            "label": "Period"
-          },
-          {
-            "value": "none",
-            "label": "None"
-          }
-        ]
-      },
-      {
-        "id": "capitalization",
-        "kind": "select",
-        "label": "Capitals",
-        "options": [
-          {
-            "value": "none",
-            "label": "all lowercase"
-          },
-          {
-            "value": "capitalized",
-            "label": "Capitalize Each Word"
-          }
-        ]
-      },
-      {
-        "id": "add-digit",
-        "kind": "select",
-        "label": "Add a digit",
-        "options": [
-          {
-            "value": "no",
-            "label": "No digit"
-          },
-          {
-            "value": "yes",
-            "label": "Append one digit"
-          }
-        ]
-      }
-    ],
-    "output": {
-      "label": "The generated passphrase in large monospace with its strength verdict",
-      "description": "A code element with the passphrase and a verdict line showing entropy in bits from the 7,776-word EFF list at 12.9 bits per word"
-    },
-    "acceptance": [
-      {
-        "id": "four-words",
-        "given": {
-          "word-count": "4",
-          "separator": "hyphen",
-          "capitalization": "capitalized",
-          "add-digit": "yes"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
-          },
-          {
-            "kind": "contains",
-            "value": "4 words"
-          }
-        ]
-      },
-      {
-        "id": "ten-words",
-        "given": {
-          "word-count": "10",
-          "separator": "space",
-          "capitalization": "none",
-          "add-digit": "no"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "129 bits of entropy"
-          },
-          {
-            "kind": "contains",
-            "value": "10 words"
-          }
-        ]
-      },
-      {
-        "id": "passphrase-copy",
-        "given": {
-          "word-count": "4",
-          "separator": "hyphen",
-          "capitalization": "none",
-          "add-digit": "no"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "Copied"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "the Copy passphrase button"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "No network request carries the word count, the options or the result."
-  },
-  {
-    "id": "strength-estimator",
-    "title": "Password Strength Checker",
-    "jtbd": "Estimate the strength of any password the visitor types or pastes as entropy bits and estimated offline crack time, computed entirely in the visitor's browser without sending the input anywhere.",
-    "inputs": [
-      {
-        "id": "candidate",
-        "kind": "text",
-        "label": "Type or paste a password to check",
-        "required": true
-      }
-    ],
-    "output": {
-      "label": "Entropy bits, estimated offline crack time and strength band for the typed passw",
-      "description": "A verdict line computed from alphabet size and length, with repeated-character patterns penalised"
-    },
-    "acceptance": [
-      {
-        "id": "common-weak",
-        "given": {
-          "candidate": "password123"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Very strong"
-          }
-        ]
-      },
-      {
-        "id": "random-strong",
-        "given": {
-          "candidate": "kR7#mVq29Lx@wTz4pJ$K2"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
-          },
-          {
-            "kind": "contains",
-            "value": "Very strong"
-          }
-        ]
-      },
-      {
-        "id": "short-weak",
-        "given": {
-          "candidate": "abc"
-        },
-        "expect": [
-          {
-            "kind": "non-empty"
-          },
-          {
-            "kind": "contains",
-            "value": "bits of entropy"
-          },
-          {
-            "kind": "not-contains",
-            "value": "Very strong"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "No network request carries the candidate password, in whole or in part."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Generate a random password of a chosen length (4-128) and selected character sets (letters, digits, symbols) locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.","Generate a passphrase of a chosen word count (3-10) from a built-in word list with separator, capitalization and digit options, computed locally with crypto.getRandomValues, show its entropy-based strength, and copy it on one tap.","Estimate the strength of any password the visitor types or pastes as entropy bits and estimated offline crack time, computed entirely in the visitor's browser without sending the input anywhere."],"requiresAuth":false,"requiresBilling":false},
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "d352aa0e82ca69b35aa259692a45100b7f2f5e2bb4aec5f61467e8ef5404af52",
   "assetPlan": [
-  {
-    "path": "/images/slots/how-it-works-inputs.png",
-    "subject": "Abstract composition of four rounded blocks carrying dot and slash marks, standing for the four character classes the generator mixes",
-    "purpose": "",
-    "alt": "Four rounded evergreen blocks marked with dots and slashes, standing for the four character classes",
-    "source": "https://images.pexels.com/photos/2882630/pexels-photo-2882630.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-keyboard-buttons-2882630/",
-    "license": "pexels-license",
-    "attribution": "Miguel Á. Padriñán via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/how-it-works/",
-    "sectionId": "local-generation",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a full-column figure above a small caption, flat fills in the palette's evergreen, mint and amber on the paper ground"
-  },
-  {
-    "path": "/images/slots/how-it-works-random.png",
-    "subject": "Abstract grid of dots, some filled and some hollow, showing uniform randomness over a fixed field",
-    "purpose": "",
-    "alt": "A grid of dots where filled and hollow ones are scattered without pattern, standing for uniform randomness",
-    "source": "https://images.pexels.com/photos/18536263/pexels-photo-18536263.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/binary-options-trading-18536263/",
-    "license": "pexels-license",
-    "attribution": "Markus Winkler via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/how-it-works/",
-    "sectionId": "entropy-math",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Set as a figure beside the entropy prose, flat evergreen dots on the paper ground, no texture"
-  },
-  {
-    "path": "/images/entities/len-8-est.svg",
-    "subject": "8 characters",
-    "purpose": "",
-    "alt": "8 characters",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "len-8-est",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/len-12-est.svg",
-    "subject": "12 characters",
-    "purpose": "",
-    "alt": "12 characters",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "len-12-est",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/len-16-est.svg",
-    "subject": "16 characters",
-    "purpose": "",
-    "alt": "16 characters",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "len-16-est",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/slots/how-it-works-inputs.png",
+      "subject": "Abstract composition of four rounded blocks carrying dot and slash marks, standing for the four character classes the generator mixes",
+      "purpose": "",
+      "alt": "Four rounded evergreen blocks marked with dots and slashes, standing for the four character classes",
+      "source": "https://images.pexels.com/photos/2882630/pexels-photo-2882630.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-keyboard-buttons-2882630/",
+      "license": "pexels-license",
+      "attribution": "Miguel Á. Padriñán via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/how-it-works/",
+      "sectionId": "local-generation",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a full-column figure above a small caption, flat fills in the palette's evergreen, mint and amber on the paper ground"
+    },
+    {
+      "path": "/images/slots/how-it-works-random.png",
+      "subject": "Abstract grid of dots, some filled and some hollow, showing uniform randomness over a fixed field",
+      "purpose": "",
+      "alt": "A grid of dots where filled and hollow ones are scattered without pattern, standing for uniform randomness",
+      "source": "https://images.pexels.com/photos/18536263/pexels-photo-18536263.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/binary-options-trading-18536263/",
+      "license": "pexels-license",
+      "attribution": "Markus Winkler via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/how-it-works/",
+      "sectionId": "entropy-math",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a figure beside the entropy prose, flat evergreen dots on the paper ground, no texture"
+    },
+    {
+      "path": "/images/entities/len-8-est.svg",
+      "subject": "8 characters",
+      "purpose": "",
+      "alt": "8 characters",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "len-8-est",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/len-12-est.svg",
+      "subject": "12 characters",
+      "purpose": "",
+      "alt": "12 characters",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "len-12-est",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/len-16-est.svg",
+      "subject": "16 characters",
+      "purpose": "",
+      "alt": "16 characters",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "len-16-est",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#eef2ef;--surface:#ffffff;--surface-alt:#e3eae5;--text:#17251f;--text-soft:#3c4a44;--accent:#0c7c55;--accent-deep:#0a6b49;--accent-press:#095c3f;--slab:#16302a;--slab-deep:#0f241f;--on-slab:#f2f6f3;--on-slab-soft:#a9c3b8;--tint:#7fc4a8;--tint-warm:#d8b26a;--line:#c9d4ce;--radius:16px;--radius-small:9px} body{background:var(--background);color:var(--text);font-family:'IBM Plex Sans',system-ui,sans-serif;font-size:16px;line-height:1.6} h1,h2,h3{font-family:'Zilla Slab',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15} a{color:var(--accent)} a:hover{color:var(--accent-deep)} :focus-visible{outline:3px solid var(--accent);outline-offset:2px} button.ss-primary,button[data-shipsite-primary]{background:var(--accent);color:#fff;border:none;border-radius:var(--radius-small);min-height:48px;padding:0 26px;font:inherit;font-weight:600;cursor:pointer} button.ss-primary:hover{background:var(--accent-deep)} button.ss-primary:active{background:var(--accent-press)} .ss-tool{background:var(--slab);color:var(--on-slab);border-radius:var(--radius);padding:28px} .ss-tool code,[data-tool-output]{font-family:'IBM Plex Mono',monospace;font-weight:500;word-break:break-all;color:var(--on-slab)} [data-tool-output] .c-digit{color:var(--tint)} [data-tool-output] .c-symbol{color:var(--tint-warm)} input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:8px;background:var(--slab-deep);border:1px solid #2a5449;border-radius:99px;cursor:pointer} input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);border:3px solid var(--slab)} select{appearance:none;-webkit-appearance:none;background:var(--slab-deep);border:1px solid #2a5449;border-radius:var(--radius-small);color:var(--on-slab);font:inherit;min-height:44px;padding:0 34px 0 12px;cursor:pointer} @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
-  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
+  "qualityData": {
+    "cloudUploads": false,
+    "retentionDays": 0,
+    "donation": false
+  },
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "password-generator",
-    "passphrase-generator",
-    "strength-estimator"
+    "executableCapabilityIds": [
+      "contact-message",
+      "password-generator",
+      "passphrase-generator",
+      "strength-estimator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&display=swap"],
   "ogImage": "/images/slots/how-it-works-inputs.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tools",
-    "links": [
-      {
-        "label": "Password Generator",
-        "href": "/"
-      },
-      {
-        "label": "Passphrase Generator",
-        "href": "/passphrase-generator/"
-      },
-      {
-        "label": "16 Character Generator",
-        "href": "/16-character-password-generator/"
-      }
-    ]
-  },
-  {
-    "title": "Guides",
-    "links": [
-      {
-        "label": "How It Works",
-        "href": "/how-it-works/"
-      },
-      {
-        "label": "How Long Should a Password Be?",
-        "href": "/how-long-should-a-password-be/"
-      }
-    ]
-  },
-  {
-    "title": "Site",
-    "links": [
-      {
-        "label": "About",
-        "href": "/about/"
-      },
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Cookie Policy",
-        "href": "/cookies/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tools",
+      "links": [
+        {
+          "label": "Password Generator",
+          "href": "/"
+        },
+        {
+          "label": "Passphrase Generator",
+          "href": "/passphrase-generator/"
+        },
+        {
+          "label": "16 Character Generator",
+          "href": "/16-character-password-generator/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How It Works",
+          "href": "/how-it-works/"
+        },
+        {
+          "label": "How Long Should a Password Be?",
+          "href": "/how-long-should-a-password-be/"
+        }
+      ]
+    },
+    {
+      "title": "Site",
+      "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Cookie Policy",
+          "href": "/cookies/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
   "footerNote": "Independent and free: passwords are generated in your browser and never sent or stored. Not affiliated with 1Password, NordPass or LastPass."
 }

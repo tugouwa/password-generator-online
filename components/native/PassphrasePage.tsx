@@ -38,7 +38,7 @@ export default function PassphrasePage({ content }: { content: PageContent }) {
     <>
       <SiteHeader config={siteConfig} />
       <main id="main">
-        <HeroTool title={content.h1} intro={inline(content.heroText)}>
+        <HeroTool title={content.h1} id="generator" intro={inline(content.heroText)}>
           <PassphraseTool strings={t} />
         </HeroTool>
         {content.sections.map((section) => (
