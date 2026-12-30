@@ -84,28 +84,33 @@ export function PassphraseTool({ strings: t, id = "generator" }: { strings: UiSt
               <option value="none">{t.sepNone}</option>
             </select>
           </ToolField>
-          <ToolField id={`${id}-cap`} label={t.capLabel}>
-            <select
-              id={`${id}-cap`}
-              data-tool-input="capitalization"
-              value={cap}
-              onChange={(event) => setCap(event.target.value as CapMode)}
-            >
-              <option value="none">{t.capNone}</option>
-              <option value="capitalized">{t.capCapitalized}</option>
-            </select>
-          </ToolField>
-          <ToolField id={`${id}-digit`} label={t.digitLabel}>
-            <select
-              id={`${id}-digit`}
-              data-tool-input="add-digit"
-              value={digit}
-              onChange={(event) => setDigit(event.target.value as DigitMode)}
-            >
-              <option value="no">{t.digitNo}</option>
-              <option value="yes">{t.digitYes}</option>
-            </select>
-          </ToolField>
+          <details className="ss-more">
+            <summary>{t.moreOptions}</summary>
+            <div className="ss-more-body">
+              <ToolField id={`${id}-cap`} label={t.capLabel}>
+                <select
+                  id={`${id}-cap`}
+                  data-tool-input="capitalization"
+                  value={cap}
+                  onChange={(event) => setCap(event.target.value as CapMode)}
+                >
+                  <option value="none">{t.capNone}</option>
+                  <option value="capitalized">{t.capCapitalized}</option>
+                </select>
+              </ToolField>
+              <ToolField id={`${id}-digit`} label={t.digitLabel}>
+                <select
+                  id={`${id}-digit`}
+                  data-tool-input="add-digit"
+                  value={digit}
+                  onChange={(event) => setDigit(event.target.value as DigitMode)}
+                >
+                  <option value="no">{t.digitNo}</option>
+                  <option value="yes">{t.digitYes}</option>
+                </select>
+              </ToolField>
+            </div>
+          </details>
         </div>
         <div className="ss-tool-part ss-tool-result">
           <p className="ss-result">

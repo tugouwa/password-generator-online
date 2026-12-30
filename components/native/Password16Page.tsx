@@ -61,6 +61,7 @@ export default function Password16Page({ content }: { content: PageContent }) {
         ) : null}
         <Closing
           title={t.closingLegalTitle}
+          line="The tool above is already set to 16 characters with every character set on — copy the password it shows straight into the account it belongs to."
           action={
             <>
               <a className="ss-primary" href={primary?.href?.endsWith("/") && primary.href !== "/16-character-password-generator/" ? primary.href : "#generator"}>
