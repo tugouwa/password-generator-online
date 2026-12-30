@@ -19,7 +19,7 @@
     {
       "id": "why-local",
       "title": "Why this runs in your browser",
-      "body": "Every character comes from crypto.getRandomValues, the random source built into your browser. The generation, the strength estimate and the copy button all run on your device, so the site has no password to leak because it never receives one."
+      "body": "Every character comes from [crypto.getRandomValues](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/getRandomValues), the random source built into your browser. The generation, the strength estimate and the copy button all run on your device, so the site has no password to leak because it never receives one."
     },
     {
       "id": "how-to-choose",

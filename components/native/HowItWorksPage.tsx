@@ -5,16 +5,40 @@
 // the generator on the home page.
 import { Cards, Closing, Points, Section, inline, type Point } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { imageDerivatives } from "@/lib/images";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { PageContent, PageSection } from "@/lib/content";
+import type { PageContent, PageImage, PageSection } from "@/lib/content";
+
+function StepFigure({ image }: { image: PageImage }) {
+  const derived = imageDerivatives(image.src);
+  return (
+    <figure className="ss-figure">
+      <picture>
+        {derived?.sources.map((source) => (
+          <source key={source.type} type={source.type} srcSet={source.srcSet} />
+        ))}
+        <img src={image.src} alt={image.alt} width={derived?.width} height={derived?.height} loading="lazy" />
+      </picture>
+      {image.credit ? <figcaption>{image.credit}</figcaption> : null}
+    </figure>
+  );
+}
 
 function SectionBody({ section }: { section: PageSection }) {
   if (section.steps?.length) {
     const items: Point[] = section.steps
       .filter((step) => step.title || step.body)
       .map((step) => ({ title: step.title, text: step.body }));
-    return <Points items={items} />;
+    const figures = section.steps.filter((step) => step.image);
+    return (
+      <>
+        <Points items={items} />
+        {figures.map((step) => (
+          <StepFigure key={step.image!.src} image={step.image!} />
+        ))}
+      </>
+    );
   }
   if (section.items?.length) {
     return (

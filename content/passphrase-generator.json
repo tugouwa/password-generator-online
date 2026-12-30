@@ -19,7 +19,7 @@
     {
       "id": "when-to-use",
       "title": "When a passphrase is the better password",
-      "body": "Length is what resists guessing, and words buy length cheaply. A passphrase earns its keep exactly where a symbol-dense string fails you:",
+      "body": "Length is what resists guessing, and words buy length cheaply. A passphrase generator draws those words for you, so the phrase you end up with is always random, never something you invented under pressure. A passphrase earns its keep exactly where a symbol-dense string fails you:",
       "items": [
         {
           "title": "Screens you type on with a remote",
@@ -42,7 +42,7 @@
     {
       "id": "strength-notes",
       "title": "How strong is a word password",
-      "body": "Strength comes from how many words the tool draws from, not from cleverness in choosing them. Each random word added multiplies the possibilities, so going from 4 to 6 words adds far more entropy than swapping in special characters. The tool shows the exact entropy bits for your settings, and the result stays random: the words are drawn independently, not assembled into a sensible sentence."
+      "body": "Strength comes from how many words the tool draws from, not from cleverness in choosing them. Each random word added multiplies the possibilities, so going from 4 to 6 words adds far more entropy than swapping in special characters. A dedicated passphrase generator also beats hand-made diceware: it draws and assembles the words in a second, with none of the bias of hand-picked favourites. The tool shows the exact entropy bits for your settings, and the result stays random: the words are drawn independently, not assembled into a sensible sentence."
     },
     {
       "id": "copy-and-go",
