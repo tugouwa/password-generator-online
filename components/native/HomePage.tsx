@@ -105,6 +105,22 @@ export default function HomePage({ content }: { content: PageContent }) {
                 <div className="ss-split-prose" id="why-local">
                   <h2>{whyLocal.title}</h2>
                   {whyLocal.body ? <p>{inline(whyLocal.body)}</p> : null}
+                  {/* The trust path drawn in code: an eye-landing point in
+                      the text stretch before the crack-time table. */}
+                  <ol className="ss-localflow" aria-label="Where your password is made">
+                    <li>
+                      <strong>Your browser</strong>
+                      <span>crypto.getRandomValues draws every character locally.</span>
+                    </li>
+                    <li>
+                      <strong>Your device</strong>
+                      <span>Generation, strength estimate and copy run without a server.</span>
+                    </li>
+                    <li>
+                      <strong>Nothing is sent</strong>
+                      <span>The site never receives a password, so it has none to leak.</span>
+                    </li>
+                  </ol>
                 </div>
                 <div className="ss-split-steps" id="how-to-choose">
                   <h2>{howToChoose.title}</h2>
