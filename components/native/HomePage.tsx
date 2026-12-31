@@ -1,15 +1,15 @@
 // The home page: the generator slab is the whole first screen — one compact
 // title line above it and nothing else — and the split row below answers the
 // two questions that remain (why it is safe to trust, how to choose a length),
-// then the crack-time table, the FAQ and the closing band hand back to the
-// tool in its own verb. All words come from content/home.json and
-// lib/ui-strings.ts by key.
+// then the crack-time table, the strength checker for a password the visitor
+// already uses, the FAQ and the closing band hand back to the tool in its own
+// verb. All words come from content/home.json and lib/ui-strings.ts by key.
 import { Closing, Faq, inline, type FaqEntry } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
-import { PasswordTool } from "./GeneratorTool";
+import { PasswordTool, StrengthTool } from "./GeneratorTool";
 
 const MONTHS = [
   "January",
@@ -70,6 +70,9 @@ function CrackTable({ table }: NonNullable<PageContent["sections"][number]["tabl
 export default function HomePage({ content }: { content: PageContent }) {
   const t = uiStringsFor(siteConfig.language);
   const [whyLocal, howToChoose] = content.sections;
+  const strengthSection = content.sections.find(
+    (section) => section.id === "check-your-password",
+  );
   const secondary = content.ctas.find((cta) => !cta.primary);
   const faqEntries: FaqEntry[] = (content.faq ?? []).map((item, index) => ({
     question: item.question,
@@ -133,6 +136,15 @@ export default function HomePage({ content }: { content: PageContent }) {
                 </time>
                 .
               </p>
+            </div>
+          </section>
+        ) : null}
+        {strengthSection ? (
+          <section className="ss-section ss-lines" id="check-your-password">
+            <div className="ss-container">
+              <h2>{strengthSection.title}</h2>
+              {strengthSection.body ? <p>{inline(strengthSection.body)}</p> : null}
+              <StrengthTool strings={t} id="strength-checker" />
             </div>
           </section>
         ) : null}

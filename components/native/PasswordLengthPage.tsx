@@ -1,15 +1,14 @@
 // The /how-long-should-a-password-be/ guide: the short answer up front, then
 // the minimum lengths, the length-by-length crack-time table and the length-
-// beats-tricks steps, the in-page strength checker where the copy invites the
-// reader to check their own password, the FAQ, and one closing action back to
-// the generator. Sections render in content order; the checker is bound to its
-// own section, the FAQ items come from content.faq.
+// beats-tricks steps, and a call to action into the strength checker on the
+// home page — the guide teaches the task and hands the reader to the tool,
+// which lives in one place (its own section on the home page). Sections render
+// in content order; the FAQ items come from content.faq.
 import { Closing, Faq, inline, Section, type FaqEntry } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent, PageSection } from "@/lib/content";
-import { StrengthTool } from "./GeneratorTool";
 
 const MONTHS = [
   "January",
@@ -136,7 +135,11 @@ export default function PasswordLengthPage({ content }: { content: PageContent }
             {section.steps?.length ? <TitledList items={section.steps} ordered /> : null}
             {section.items?.length ? <TitledList items={section.items} /> : null}
             {section.id === "check-your-choice" ? (
-              <StrengthTool strings={t} id="check-your-password" />
+              <div className="ss-hero-ctas">
+                <a className="ss-primary" href="/#check-your-password">
+                  {t.checkStrengthCta}
+                </a>
+              </div>
             ) : null}
             {section.id === "faq" && faqEntries.length ? <Faq items={faqEntries} /> : null}
           </Section>
