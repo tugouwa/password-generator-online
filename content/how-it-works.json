@@ -37,7 +37,7 @@
           "image": {
             "src": "/images/slots/how-it-works-random.png",
             "alt": "Random bytes drawn locally in the browser",
-            "credit": "Illustration drawn for this site",
+            "credit": "One crypto.getRandomValues call can return up to 65,536 bytes, so even a 128-character password uses only a fraction of a single draw.",
             "sourceUrl": "https://site.example/how-it-works/"
           }
         },
