@@ -64,12 +64,13 @@ const primary = {
   verdictWords: "{words} words",
   errorWords: "Choose between 3 and 10 words.",
 
-  // Strength checker (the length guide's tool)
+  // Strength checker (the home page's tool)
   checkToolAria: "Password strength checker",
   candidateLabel: "Type or paste a password to check",
   candidateHint: "Its verdict appears here as you type.",
   checkAction: "Check strength",
   checkPrivacyLine: "Checked on this device — the password never leaves your browser.",
+  checkStrengthCta: "Open the strength checker",
 
   // Shared verdict vocabulary
   verdictBits: "{bits} bits of entropy",

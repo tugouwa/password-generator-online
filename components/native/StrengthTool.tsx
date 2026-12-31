@@ -1,6 +1,6 @@
 "use client";
-// The strength checker on the length guide: one paste field and its verdict
-// in place. estimateStrength (lib/generator.ts) infers the pool from the
+// The strength checker on the home page: one paste field and its verdict
+// in place, so the guide pages hand the reader here instead of embedding it. estimateStrength (lib/generator.ts) infers the pool from the
 // character classes present and penalises repeated characters; everything is
 // computed on this device, so the verdict is server-rendered too and a press
 // only re-checks. Labels and states are ui-strings keys passed in as props.

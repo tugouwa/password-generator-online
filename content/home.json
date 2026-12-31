@@ -80,6 +80,11 @@
         ],
         "lastCheckedAt": "2026-12-30"
       }
+    },
+    {
+      "id": "check-your-password",
+      "title": "Check the one you already use",
+      "body": "Paste any password into the strength box below to read its entropy bits and estimated crack time. The estimate runs on your device and nothing you type is sent anywhere; if a password you rely on scores in days or less, retire it and generate a replacement above."
     }
   ],
   "faq": [
