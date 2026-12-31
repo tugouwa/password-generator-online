@@ -82,11 +82,12 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 0.98rem;
-  padding: 0.5rem 0.8rem;
+  padding: 0.5rem 0.6rem;
   border-radius: var(--radius-small);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 .site-nav a:hover {
   color: var(--accent-deep);
@@ -103,8 +104,11 @@
 }
 
 /* ── Chrome: phone menu drawer ───────────────────────────────────────────
-   The desktop row carries the four nav links; below 641px the links move
-   into one <details> drawer so the header stays a single short row. */
+   The desktop row carries the five nav links only where the row provably
+   fits beside the brand wordmark: the container caps at 1200px, reached at
+   a 1272px viewport, and the row needs ~1160px of it. Below 1280px the
+   links move into one <details> drawer so the header stays a single short
+   row and no link ever wraps mid-word. */
 .site-topbar {
   position: relative;
 }
@@ -179,12 +183,7 @@
 .site-menu-panel a:hover {
   background: var(--surface);
 }
-@media (min-width: 641px) {
-  .site-menu {
-    display: none;
-  }
-}
-@media (max-width: 640px) {
+@media (max-width: 1279px) {
   .site-nav {
     display: none;
   }

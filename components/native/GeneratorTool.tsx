@@ -264,8 +264,8 @@ export function StrengthMeter({ band }: { band: StrengthBand }): ReactNode {
 
 // ── Character password generator (home + 16-character page) ─────────────────
 
-export function PasswordTool({ strings: t, id = "generator" }: { strings: UiStrings; id?: string }): ReactNode {
-  const [lengthText, setLengthText] = useState("16");
+export function PasswordTool({ strings: t, id = "generator", presetLength = "16" }: { strings: UiStrings; id?: string; presetLength?: string }): ReactNode {
+  const [lengthText, setLengthText] = useState(presetLength);
   const [sets, setSets] = useState<CharacterSets>("all");
   const [ambiguous, setAmbiguous] = useState<AmbiguousMode>("allow");
   const [outcome, setOutcome] = useState<Outcome | null>(null);
