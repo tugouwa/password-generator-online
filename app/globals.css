@@ -1039,6 +1039,17 @@ ol.ss-h3list h3::before {
   color: var(--bad-ink);
 }
 
+/* ── First screen: the tool is the hero ───────────────────────────────────
+   The kit gives a first-screen block size to hero slabs that carry a media
+   drop; this site's slabs have none, so the same kit expression (the same
+   var and cap) holds the headline line above and the intro and sections
+   below the tool's screen on desktop. */
+@media (min-width: 881px) {
+  .ss-hero-tool .ss-tool.site-tool {
+    min-block-size: min(42rem, 100svh - var(--ss-first-screen-top, 11rem));
+  }
+}
+
 /* ── Phone: the slab folds to one column, nothing overflows ────────────── */
 @media (max-width: 880px) {
   .ss-tool-body {
