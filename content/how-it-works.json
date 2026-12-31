@@ -58,7 +58,7 @@
         },
         {
           "title": "Crack time is an estimate",
-          "body": "The tool assumes an offline attack trying a billion guesses per second. A leaked database attacked differently, or a site that caps login attempts, changes the real number either way."
+          "body": "The tool assumes an offline attack trying about ten billion guesses per second, the same rate behind the length guide's crack-time table: ten characters drawn from the full 94-character pool take about 240 years to exhaust at that rate, and sixteen lowercase letters about 120,000 years. A leaked database attacked differently, or a site that caps login attempts, changes the real number either way."
         },
         {
           "title": "Why length beats tricks",

@@ -24,7 +24,7 @@
     {
       "id": "how-to-choose",
       "title": "How long should your password be",
-      "body": "Length beats cleverness. Each extra character multiplies the number of guesses a brute force attack needs, and an offline attack can test billions of guesses per second. The figures below assume the tool's full mix, about 94 characters including symbols; crack times are estimates for an offline attacker, not a promise.",
+      "body": "Length beats cleverness. Each extra character multiplies the number of guesses a brute force attack needs, and an offline attack can test billions of guesses per second. The figures below assume the tool's full mix, about 94 characters including symbols; crack times are estimates for an offline attacker, not a promise — and the official [NIST password guidance](https://pages.nist.gov/800-63-3/sp800-63b.html) puts length first too.",
       "items": [
         {
           "title": "Use at least 12 characters",
@@ -97,7 +97,7 @@
     },
     {
       "question": "What if I need something I can remember?",
-      "answer": "Use a passphrase: several random words joined by a separator, which is far easier to recall than a jumble of symbols while staying long and random. The [passphrase generator](/passphrase-generator/) makes them on the same principle."
+      "answer": "Use a passphrase: several random words joined by a separator — the [EFF Diceware](https://www.eff.org/dice) approach — which is far easier to recall than a jumble of symbols while staying long and random. The [passphrase generator](/passphrase-generator/) makes them on the same principle."
     },
     {
       "question": "How is the strength score worked out?",
@@ -108,6 +108,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Password Generator Online",
+    "dateModified": "2026-12-30",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Any modern browser",
     "offers": {

@@ -1,19 +1,81 @@
 // The home page: the generator slab is the whole first screen — one compact
 // title line above it and nothing else — and the split row below answers the
 // two questions that remain (why it is safe to trust, how to choose a length),
-// then the closing band hands back to the tool in its own verb. All words come
-// from content/home.json and lib/ui-strings.ts by key.
-import { Closing, inline } from "@/components/Layout";
+// then the crack-time table, the FAQ and the closing band hand back to the
+// tool in its own verb. All words come from content/home.json and
+// lib/ui-strings.ts by key.
+import { Closing, Faq, inline, type FaqEntry } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { PageContent } from "@/lib/content";
 import { PasswordTool } from "./GeneratorTool";
 
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** The length-by-length crack-time table: labelled rows on phones, the date
+ * the estimates were last checked stated once beside it. */
+function CrackTable({ table }: NonNullable<PageContent["sections"][number]["table"]> extends never ? never : { table: NonNullable<PageContent["sections"][number]["table"]> }) {
+  const columns = table.columns;
+  const [year, month, day] = table.lastCheckedAt?.split("-") ?? [];
+  return (
+    <div className="ss-table-block">
+      <div className="ss-scroll">
+        <table className="data-table">
+          {table.caption ? <caption>{table.caption}</caption> : null}
+          <thead>
+            <tr>
+              {columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {table.rows.map((row, index) => (
+              <tr key={row.recordKey ?? index}>
+                {row.cells.map((cell, cellIndex) => (
+                  <td key={cellIndex} data-label={columns[cellIndex]}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {year && month && day ? (
+        <p className="ss-small">
+          Estimates last checked {Number(day)} {MONTHS[Number(month) - 1]} {year}.
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export default function HomePage({ content }: { content: PageContent }) {
   const t = uiStringsFor(siteConfig.language);
   const [whyLocal, howToChoose] = content.sections;
   const secondary = content.ctas.find((cta) => !cta.primary);
+  const faqEntries: FaqEntry[] = (content.faq ?? []).map((item, index) => ({
+    question: item.question,
+    answer: inline(item.answer),
+    key: `home-faq-${index}`,
+  }));
   return (
     <>
       <SiteHeader config={siteConfig} />
@@ -23,7 +85,6 @@ export default function HomePage({ content }: { content: PageContent }) {
         <section id="generator" aria-labelledby="home-title" className="ss-hero ss-lines">
           <div className="ss-hero-head">
             <h1 id="home-title">{content.h1}</h1>
-            <p className="ss-hero-display">{siteConfig.brandName}</p>
           </div>
           <div className="ss-hero-tool">
             <PasswordTool strings={t} />
@@ -44,6 +105,7 @@ export default function HomePage({ content }: { content: PageContent }) {
                 </div>
                 <div className="ss-split-steps" id="how-to-choose">
                   <h2>{howToChoose.title}</h2>
+                  {howToChoose.body ? <p>{inline(howToChoose.body)}</p> : null}
                   {howToChoose.items?.length ? (
                     <div className="ss-steps">
                       {howToChoose.items.map((item, index) => (
@@ -58,6 +120,26 @@ export default function HomePage({ content }: { content: PageContent }) {
                   ) : null}
                 </div>
               </div>
+              {howToChoose.table ? <CrackTable table={howToChoose.table} /> : null}
+              <p className="ss-small">
+                Last updated{" "}
+                <time dateTime={howToChoose.table?.lastCheckedAt ?? undefined}>
+                  {(() => {
+                    const [year, month, day] = (howToChoose.table?.lastCheckedAt ?? "").split("-");
+                    return year && month && day
+                      ? `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`
+                      : null;
+                  })()}
+                </time>
+                .
+              </p>
+            </div>
+          </section>
+        ) : null}
+        {faqEntries.length ? (
+          <section className="ss-section ss-lines" id="faq">
+            <div className="ss-container">
+              <Faq items={faqEntries} />
             </div>
           </section>
         ) : null}
