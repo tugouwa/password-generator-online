@@ -2,7 +2,8 @@
 // instrument as the home page, opened on its 16-character default, with the
 // sections that answer why 16 characters, privacy, and what to do when a form
 // is picky. Words from content/16-character-password-generator.json, as-is.
-import { Cards, Closing, HeroTool, Points, Section, inline, type Point } from "@/components/Layout";
+import { Fragment } from "react";
+import { Cards, Closing, HeroTool, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -10,13 +11,36 @@ import type { PageContent, PageSection } from "@/lib/content";
 import { PasswordTool } from "./PasswordTool";
 
 function SectionBody({ section }: { section: PageSection }) {
+  // Long-prose galleries read best at the kit's full measure: plain reading
+  // tags in the section flow (.ss-flow caps paragraphs at its 80ch measure),
+  // not columns at ~320px. Short two-card sections stay cards.
   if (section.steps?.length) {
-    const items: Point[] = section.steps
-      .filter((step) => step.title || step.body)
-      .map((step) => ({ title: step.title, text: step.body }));
-    return <Points items={items} />;
+    return (
+      <>
+        {section.steps
+          .filter((step) => step.title || step.body)
+          .map((step, index) => (
+            <Fragment key={index}>
+              {step.title ? <h3>{step.title}</h3> : null}
+              {step.body ? <p>{inline(step.body)}</p> : null}
+            </Fragment>
+          ))}
+      </>
+    );
   }
   if (section.items?.length) {
+    if (section.items.length >= 3) {
+      return (
+        <>
+          {section.items.map((item, index) => (
+            <Fragment key={index}>
+              {item.title ? <h3>{item.title}</h3> : null}
+              {item.body ? <p>{inline(item.body)}</p> : null}
+            </Fragment>
+          ))}
+        </>
+      );
+    }
     return (
       <Cards>
         {section.items.map((item, index) => (
