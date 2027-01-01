@@ -3,7 +3,8 @@
 // footer, hero and section kit, cards for the galleries), with the FAQ from
 // content/how-it-works.json rendered as-is and one closing action back to
 // the generator on the home page.
-import { Cards, Closing, Points, Section, inline, type Point } from "@/components/Layout";
+import { Fragment } from "react";
+import { Closing, Section, inline } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { imageDerivatives } from "@/lib/images";
 import { siteConfig } from "@/lib/site-config";
@@ -26,14 +27,21 @@ function StepFigure({ image }: { image: PageImage }) {
 }
 
 function SectionBody({ section }: { section: PageSection }) {
+  // Long-prose galleries read best at the kit's full measure: plain reading
+  // tags in the section flow (.ss-flow caps paragraphs at its 80ch measure),
+  // not three-column cards at ~320px. Step figures still follow their steps.
   if (section.steps?.length) {
-    const items: Point[] = section.steps
-      .filter((step) => step.title || step.body)
-      .map((step) => ({ title: step.title, text: step.body }));
     const figures = section.steps.filter((step) => step.image);
     return (
       <>
-        <Points items={items} />
+        {section.steps
+          .filter((step) => step.title || step.body)
+          .map((step, index) => (
+            <Fragment key={index}>
+              {step.title ? <h3>{step.title}</h3> : null}
+              {step.body ? <p>{inline(step.body)}</p> : null}
+            </Fragment>
+          ))}
         {figures.map((step) => (
           <StepFigure key={step.image!.src} image={step.image!} />
         ))}
@@ -42,14 +50,14 @@ function SectionBody({ section }: { section: PageSection }) {
   }
   if (section.items?.length) {
     return (
-      <Cards>
+      <>
         {section.items.map((item, index) => (
-          <article key={index} className="ss-card">
-            <h3>{item.title}</h3>
-            <p>{inline(item.body)}</p>
-          </article>
+          <Fragment key={index}>
+            {item.title ? <h3>{item.title}</h3> : null}
+            {item.body ? <p>{inline(item.body)}</p> : null}
+          </Fragment>
         ))}
-      </Cards>
+      </>
     );
   }
   return null;

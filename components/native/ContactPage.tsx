@@ -2,7 +2,8 @@
 // own one-line intro; the sections around it answer what to write, what to
 // expect and what the site cannot help with. Words from content/contact.json;
 // the site's own words from lib/ui-strings.
-import { inline, Points, Section, type Point } from "@/components/Layout";
+import { Fragment } from "react";
+import { inline, Section } from "@/components/Layout";
 import { ContactForm } from "./ContactForm";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { siteConfig } from "@/lib/site-config";
@@ -37,12 +38,22 @@ export default function ContactPage({ content }: { content: { h1?: string; heroT
         <ContactForm strings={t} />
         {sections.map((section, index) => {
           const key = section.id ?? `section-${index}`;
-          const items: Point[] = (section.items ?? [])
-            .filter((item) => item.title || item.body)
-            .map((item) => ({ title: item.title, text: item.body }));
+          // Long-prose galleries read best at the kit's full measure: plain
+          // reading tags in the section flow (.ss-flow caps paragraphs at its
+          // 80ch measure), not columns at ~580px.
+          const items = (section.items ?? []).filter((item) => item.title || item.body);
           return (
             <Section key={key} id={key} title={section.title} lead={section.body}>
-              {items.length ? <Points items={items} /> : null}
+              {items.length ? (
+                <>
+                  {items.map((item, i) => (
+                    <Fragment key={i}>
+                      {item.title ? <h3>{item.title}</h3> : null}
+                      {item.body ? <p>{inline(item.body)}</p> : null}
+                    </Fragment>
+                  ))}
+                </>
+              ) : null}
             </Section>
           );
         })}
